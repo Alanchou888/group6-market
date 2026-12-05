@@ -31,6 +31,15 @@ A 已提供 FastAPI、PostgreSQL 19 張業務表、會員角色、場地、市�
    git push -u origin feature/vendor-booth
    ```
 
+已在 GitHub 基準開好分支的組員，可以在自己的模組分支合併新版 `main`。以團隊 Repository 為 `origin` 的情況如下。若 `origin` 指向 fork，將命令中的 `origin` 換成團隊 Repository 的遠端名稱。
+
+```powershell
+git fetch origin
+git merge origin/main
+```
+
+如果先前使用本機 Git bundle，請另從 GitHub clone 公開版本。有模組成果時，將自己的模組提交移到新的開發分支。
+
 ## 共用介面
 
 - 後端在各自的 `router.py` 接手現有回應 501 的前綴。使用 `app.db.session.DB`、`CurrentUser`、`OrganizerUser`、`require_roles`、`require_owner`、`EntityId`、`ApiError` 與共用分頁。

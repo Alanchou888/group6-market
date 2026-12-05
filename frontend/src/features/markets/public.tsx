@@ -7,6 +7,7 @@ import { formText, useResource } from "../../shared/hooks"
 import { Section } from "../../shared/layout"
 import { type EventSession, type Market, type MarketDetail, marketStatuses, type Page, statusLabel, type VenueOption } from "../../shared/types"
 import { BackLink, Button, DatePicker, Empty, Field, FilterPanel, Input, LinkButton, PageHeading, Pager, Result, Select, StatusBadge } from "../../shared/ui"
+import "./home.css"
 
 function MarketCard({ market }: { market: Market }) {
   return <article className="market-card">
@@ -17,27 +18,44 @@ function MarketCard({ market }: { market: Market }) {
   </article>
 }
 
+function MarketAgendaItem({ market }: { market: Market }) {
+  const { start_date: start, end_date: end } = market
+  const sameYear = start.slice(0, 4) === end.slice(0, 4)
+  const format = (date: string) => dateLabel(sameYear ? date.slice(5) : date)
+  return <li className="market-agenda-item">
+    <p className="market-agenda-date">
+      <time dateTime={start}>{format(start)}</time>
+      {start !== end && <>–<time dateTime={end}>{format(end)}</time></>}
+    </p>
+    <h3><Link to={`/markets/${market.market_id}`}>
+      {market.market_name}<ArrowRight size={18} aria-hidden="true" />
+    </Link></h3>
+    <p className="market-agenda-meta"><span>{market.venue.venue_name}</span><StatusBadge status={market.status}/></p>
+  </li>
+}
+
 export function Home() {
   const upcoming = useResource<Page<Market>>(`/markets${query({ date_from: taipeiToday(), page_size: 3 })}`)
-  return <>
-    <div className="hero-shell content-wrap">
-      <div className="hero">
-        <div className="hero-copy">
-          <h1>週末，<wbr/>去逛市集。</h1>
-          <p>從在地農產到創作者的手作，找一場想去的市集。</p>
-          <LinkButton to="/markets">探索市集<ArrowRight size={18} /></LinkButton>
-        </div>
-        <img src="/market-taipei.webp" width="1440" height="1080" alt="臺北市集攤位上陳列的新鮮蔬果" fetchPriority="high" />
+  return <div className="market-home content-wrap">
+    <div className="market-hero">
+      <div className="market-hero-copy">
+        <h1>週末，<wbr/>去逛市集。</h1>
+        <p>從在地農產到創作者的手作，找一場想去的市集。</p>
+        <LinkButton to="/markets">探索市集<ArrowRight size={18} aria-hidden="true" /></LinkButton>
+      </div>
+      <div className="market-hero-photos">
+        <img className="market-hero-photo" src="/market-editorial.webp" width="1536" height="1024" alt="樹蔭下的市集攤棚，攤商和訪客在陳列新鮮蔬菜的攤位前交談" fetchPriority="high" />
+        <img className="market-hero-inset" src="/market-ceramics.webp" width="640" height="427" alt="攤商手捧陶碗，桌面陳列手作陶器" />
       </div>
     </div>
-    <div className="content-wrap market-feature">
-      <Section title="近期市集" action={<Link className="text-link flex gap-2 items-center" to="/markets">查看全部<ArrowRight size={16}/></Link>}>
-        <Result resource={upcoming}>{data => data.items.length ? <div className="market-grid">
-          {data.items.map(market => <MarketCard key={market.market_id} market={market} />)}
-        </div> : <Empty title="目前沒有近期活動。" action={<LinkButton to="/markets" variant="secondary">瀏覽歷年市集</LinkButton>} />}</Result>
+    <div className="market-agenda">
+      <Section title="近期市集" action={<Link className="market-agenda-all text-link" to="/markets">查看全部<ArrowRight size={16} aria-hidden="true"/></Link>}>
+        <Result resource={upcoming}>{data => data.items.length ? <ul className="market-agenda-grid" role="list">
+          {data.items.map(market => <MarketAgendaItem key={market.market_id} market={market} />)}
+        </ul> : <Empty title="目前沒有近期活動。" action={<LinkButton to="/markets" variant="secondary">瀏覽歷年市集</LinkButton>} />}</Result>
       </Section>
     </div>
-  </>
+  </div>
 }
 
 export function MarketSearch() {

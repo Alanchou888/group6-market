@@ -1,0 +1,107 @@
+@import "@fontsource-variable/noto-serif-tc";
+
+.editorial-site {
+  --editorial-ink: #153f3d;
+  --editorial-mist: #e4ebe2;
+  --editorial-rule: #93a69a;
+  --editorial-date: #98431e;
+  --editorial-serif: "Noto Serif TC Variable", "Noto Serif TC", "PMingLiU", serif;
+  --editorial-width: min(1280px, calc(100% - clamp(32px, 9vw, 128px)));
+  color: var(--editorial-ink);
+}
+
+.editorial-site :is(.site-header-inner, .footer-inner, .market-home) { width: var(--editorial-width); }
+.editorial-site :is(.site-header, .site-footer) { border: 0; }
+.editorial-site .site-header-inner { border-bottom: 1px solid var(--editorial-ink); }
+.editorial-site .footer-inner { border-top: 1px solid var(--editorial-rule); }
+.editorial-site .logo { font: 850 clamp(1.3rem, 2.7vw, 2rem)/1 var(--editorial-serif); }
+.editorial-site .logo-symbol { background: transparent; color: var(--editorial-ink); width: auto; }
+.editorial-site .logo-symbol svg { width: clamp(23px, 3vw, 34px); height: auto; }
+.editorial-site .primary-nav a { color: var(--editorial-ink); }
+.editorial-site .nav-account .button {
+  background: transparent;
+  color: var(--editorial-ink);
+  border-color: var(--editorial-ink);
+  border-radius: 3px;
+  padding-inline: clamp(10px, 2vw, 22px);
+}
+.editorial-site .nav-account .button:hover { background: var(--editorial-mist); }
+
+.market-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(22px, 3vw, 40px);
+  margin-block: clamp(27px, 3.5vw, 44px) clamp(24px, 5vw, 68px);
+}
+.market-hero-copy h1 {
+  max-width: 6em;
+  font: 850 clamp(2.1rem, 5.15vw, 5.2rem)/1.19 var(--editorial-serif);
+  letter-spacing: -.06em;
+  word-break: keep-all;
+}
+.market-hero-copy p { max-width: 27em; margin-block: 21px 24px; line-height: 1.8; }
+.market-hero-copy .button {
+  min-height: 48px;
+  padding-inline: 20px;
+  border-radius: 3px;
+  font-size: 1rem;
+}
+.market-hero-photos { position: relative; margin: 0 14px 12px 8px; }
+.market-hero-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  object-position: center 56%;
+  box-shadow: -8px 8px var(--editorial-mist);
+}
+.market-hero-inset {
+  position: absolute;
+  right: -13px;
+  bottom: -13px;
+  width: 35%;
+  height: auto;
+  border: clamp(3px, .48vw, 6px) solid #fffcf6;
+  transform: rotate(-3deg);
+  box-shadow: 0 3px 9px #153f3d21;
+}
+
+.market-agenda .section-heading {
+  border-bottom: 1px solid var(--editorial-ink);
+  margin-bottom: 0;
+  padding-bottom: 12px;
+}
+.market-agenda .section-heading h2 { font: 800 clamp(1.65rem, 3.2vw, 2.6rem)/1.25 var(--editorial-serif); }
+.market-agenda-all { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.market-agenda-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--editorial-mist);
+  margin: 0;
+  padding: 16px 0;
+}
+.market-agenda-item { min-width: 0; padding: 8px clamp(14px, 2vw, 26px) 10px; }
+.market-agenda-item + .market-agenda-item { border-left: 1px solid var(--editorial-rule); }
+.market-agenda-date {
+  color: var(--editorial-date);
+  font: 700 clamp(1.25rem, 2.7vw, 2.1rem)/1.1 Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+}
+.market-agenda-item h3 { margin: 9px 0 7px; font: 780 clamp(1.12rem, 2.15vw, 1.65rem)/1.42 var(--editorial-serif); }
+.market-agenda-item h3 a { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; overflow-wrap: anywhere; }
+.market-agenda-item h3 svg { flex: none; align-self: center; }
+.market-agenda-item h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.market-agenda-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .86rem; }
+.market-agenda-meta .status { border: 1px solid var(--editorial-rule); background: transparent; }
+
+@media (max-width: 720px) {
+  .market-hero { grid-template-columns: 1fr; gap: 24px; }
+  .market-hero-copy h1 { font-size: clamp(2.45rem, 10vw, 4.5rem); }
+  .market-hero-copy p { margin-block: 12px 17px; }
+  .market-agenda-grid { grid-template-columns: 1fr; padding: 0 16px; }
+  .market-agenda-item { padding: 14px 0; }
+  .market-agenda-item + .market-agenda-item { border-left: 0; border-top: 1px solid var(--editorial-rule); }
+  .editorial-site .footer-inner { flex-wrap: wrap; }
+}

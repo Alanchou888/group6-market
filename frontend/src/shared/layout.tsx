@@ -46,13 +46,14 @@ function Footer() {
     <div className="footer-inner">
       <Logo />
       <Link to="/markets">探索市集</Link>
-      <a href="https://commons.wikimedia.org/wiki/File:20251121_154125_farmer_market_vegetable.jpg" target="_blank" rel="noreferrer">首頁攝影 Saimmx</a>
     </div>
   </footer>
 }
 
 export function PublicLayout() {
-  return <div className="site">
+  const { pathname } = useLocation()
+  const editorial = pathname === "/"
+  return <div className={editorial ? "site editorial-site" : "site"}>
     <a href="#main" className="skip-link">跳到主要內容</a><SiteHeader />
     <main id="main" className="public-main"><Outlet /></main><Footer />
   </div>

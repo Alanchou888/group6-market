@@ -35,6 +35,12 @@ docker compose -p group6-market exec api python -m app.seed
 
 `WEB_PORT` 預設 8080，`WEB_BIND` 預設 127.0.0.1。改埠號時同步更新 `APP_ORIGINS`。API 與 PostgreSQL 透過 Compose 私有網路連線。停止服務用 `docker compose -p group6-market down`。
 
+已啟動的環境若只需要套用前端更新，可以在取得新版程式碼後單獨重建 `web`。以下使用預設專案名稱，自訂名稱時請換成原有名稱。
+
+```powershell
+docker compose -p group6-market up -d --build --no-deps --wait web
+```
+
 ## 開發與驗證
 
 | 位置 | 內容 |
@@ -58,4 +64,4 @@ Playwright 預設測試 `http://127.0.0.1:8080`，會建立自己的驗收資料
 - [接手步驟及 B、C、D 的 Codex Prompt](docs/module-handoff.md)
 - [A 模組逐項驗收與測試證據](docs/acceptance-report.md)
 
-首頁臺北市集照片由 Saimmx 拍攝，採 CC0，網站收錄縮小的副本。[照片來源與授權](https://commons.wikimedia.org/wiki/File:20251121_154125_farmer_market_vegetable.jpg)
+首頁市集和陶器照片是 AI 生成的情境影像。網站共用米白底色，定義於 `frontend/src/style.css`。首頁標題字型 Noto Serif TC 採 SIL Open Font License。[字型授權](frontend/public/noto-serif-tc-OFL.txt)

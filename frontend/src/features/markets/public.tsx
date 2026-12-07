@@ -7,6 +7,7 @@ import { formText, useResource } from "../../shared/hooks"
 import { Section } from "../../shared/layout"
 import { type EventSession, type Market, type MarketDetail, marketStatuses, type Page, statusLabel, type VenueOption } from "../../shared/types"
 import { BackLink, Button, DatePicker, Empty, Field, FilterPanel, Input, LinkButton, PageHeading, Pager, Result, Select, StatusBadge } from "../../shared/ui"
+import { MarketInventory } from "../orders/catalogue"
 import "./home.css"
 
 function MarketCard({ market }: { market: Market }) {
@@ -138,6 +139,7 @@ export function MarketPublicDetail() {
         <div>
           {data.description && <Section title="活動介紹"><p className="description">{data.description}</p></Section>}
           <Section title="營業時段"><SessionsSummary sessions={data.sessions} /></Section>
+          <MarketInventory marketId={data.market_id} />
         </div>
         <aside className="detail-facts panel">
           <h2>場地資訊</h2><p><strong>{data.venue.venue_name}</strong></p>

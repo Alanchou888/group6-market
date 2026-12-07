@@ -6,6 +6,8 @@ import { RequireRole, SessionProvider } from "./features/auth/session"
 import { NotFound, PendingModule } from "./features/extensions/pages"
 import { MarketAdminDetail, MarketAdminList, MarketEditor, SessionAdmin } from "./features/markets/admin"
 import { Home, MarketPublicDetail, MarketSearch } from "./features/markets/public"
+import { CustomerOrders } from "./features/orders/customer"
+import { VendorInventory, VendorOrders } from "./features/orders/vendor"
 import { OrganizerHome } from "./features/organizer/home"
 import { UserAdmin } from "./features/organizer/users"
 import { VenueAdminDetail, VenueAdminList, VenueEditor } from "./features/venues/admin"
@@ -28,7 +30,7 @@ function AppRoutes() {
     <Route path="account" element={<RequireRole><WorkspaceLayout role="Customer"/></RequireRole>}>
       <Route index element={<ProfilePage/>}/>
       <Route path="settings" element={<AccountSettings/>}/>
-      <Route path="orders" element={<PendingModule title="我的訂單" owner="C"/>}/>
+      <Route path="orders" element={<CustomerOrders/>}/>
     </Route>
     <Route path="organizer" element={<RequireRole role="Organizer"><WorkspaceLayout role="Organizer"/></RequireRole>}>
       <Route index element={<OrganizerHome/>}/>
@@ -47,8 +49,8 @@ function AppRoutes() {
     </Route>
     <Route path="vendor" element={<RequireRole role="Vendor"><WorkspaceLayout role="Vendor"/></RequireRole>}>
       <Route index element={<PendingModule title="攤商工作區" owner="B"/>}/>
-      <Route path="inventory" element={<PendingModule title="商品與庫存" owner="C"/>}/>
-      <Route path="orders" element={<PendingModule title="攤位訂單" owner="C"/>}/>
+      <Route path="inventory" element={<VendorInventory/>}/>
+      <Route path="orders" element={<VendorOrders/>}/>
     </Route>
     <Route path="staff" element={<RequireRole role="Staff"><WorkspaceLayout role="Staff"/></RequireRole>}>
       <Route index element={<PendingModule title="工作人員工作區" owner="D"/>}/>

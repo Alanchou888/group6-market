@@ -71,7 +71,7 @@ const workspaceLinks: Record<Role, WorkspaceLink[]> = {
   Customer: [
     { label: "個人資料", to: "/account", end: true, icon: Users },
     { label: "帳號設定", to: "/account/settings" },
-    { label: "我的訂單", to: "/account/orders", pending: true },
+    { label: "我的訂單", to: "/account/orders" },
   ],
   Organizer: [
     { label: "總覽", to: "/organizer", end: true, icon: LayoutDashboard },
@@ -83,8 +83,8 @@ const workspaceLinks: Record<Role, WorkspaceLink[]> = {
   ],
   Vendor: [
     { label: "攤商工作區", to: "/vendor", end: true, icon: Store, pending: true },
-    { label: "商品與庫存", to: "/vendor/inventory", pending: true },
-    { label: "攤位訂單", to: "/vendor/orders", pending: true },
+    { label: "商品與庫存", to: "/vendor/inventory" },
+    { label: "攤位訂單", to: "/vendor/orders" },
   ],
   Staff: [
     { label: "工作人員工作區", to: "/staff", end: true, icon: Users, pending: true },

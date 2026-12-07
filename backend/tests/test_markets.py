@@ -150,10 +150,15 @@ def test_extension_prefixes_advertise_integration_instead_of_returning_sample_da
     registered = client.app.openapi()["paths"]
     for routes in (
         ("vendors", "products", "booths", "applications", "assignments"),
-        ("inventory", "orders"),
         ("sponsors", "staff", "equipment", "analytics"),
     ):
         for route in routes:
             response = client.get(f"{API}/{route}")
             assert response.status_code == 501 and response.json()["error"]["code"] == "module_pending"
             assert f"/api/v1/{route}" in registered
+    # Module C is implemented: the public catalogue answers and order history requires a member.
+    catalogue = client.get(f"{API}/inventory")
+    assert catalogue.status_code == 200 and set(catalogue.json()) == {"items", "page", "page_size", "total"}
+    orders = client.get(f"{API}/orders", params={"scope": "customer"})
+    assert orders.status_code == 401 and orders.json()["error"]["code"] == "authentication_required"
+    assert {f"{API}/inventory", f"{API}/orders", f"{API}/orders/{{order_id}}/cancel"} <= set(registered)

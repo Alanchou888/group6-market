@@ -1,0 +1,20 @@
+/* B 模組狀態：沿用 .status 版型，以文字與色彩區分審核、攤位與分配。 */
+.status.status--application-pending { background: #f7ecd3; color: #765017; }
+.status.status--application-approved, .status.status--booth-open, .status.status--assignment-active { background: #dcf1df; color: #135533; }
+.status.status--application-waitlisted { background: #e9edf6; color: #35466f; }
+.status.status--application-rejected, .status.status--application-cancelled, .status.status--booth-closed, .status.status--assignment-cancelled { background: #f7e9e4; color: #842923; }
+
+.tab-list { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--color-line); margin: 18px 0; }
+.tab-list button { padding: 9px 14px; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 700; color: #4b5a57; cursor: pointer; }
+.tab-list button[aria-selected="true"] { border-bottom-color: #145e51; color: #145e51; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.row-actions .button { padding: 6px 10px; font-size: .85rem; }
+.brand-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.brand-card { display: flex; flex-direction: column; gap: 8px; }
+.brand-card h2, .brand-card h3 { font-size: 1.1rem; font-weight: 760; }
+.exhibitor-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.exhibitor-list a { padding: 6px 12px; border: 1px solid var(--color-line); border-radius: 999px; background: white; font-weight: 650; }
+.exhibitor-list a:hover { border-color: #145e51; color: #145e51; }
+.summary-list { display: grid; gap: 6px; }
+.summary-list div { display: flex; gap: 12px; }
+.summary-list dt { min-width: 5.5em; color: #5d6b68; }

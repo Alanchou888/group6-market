@@ -149,7 +149,6 @@ def test_invalid_identifier_is_rejected_before_database_lookup(admin):
 def test_extension_prefixes_advertise_integration_instead_of_returning_sample_data(client):
     registered = client.app.openapi()["paths"]
     for routes in (
-        ("vendors", "products", "booths", "applications", "assignments"),
         ("inventory", "orders"),
         ("sponsors", "staff", "equipment", "analytics"),
     ):
@@ -157,3 +156,13 @@ def test_extension_prefixes_advertise_integration_instead_of_returning_sample_da
             response = client.get(f"{API}/{route}")
             assert response.status_code == 501 and response.json()["error"]["code"] == "module_pending"
             assert f"/api/v1/{route}" in registered
+
+
+def test_module_b_routes_replace_pending_placeholders(client):
+    # B 已接手 /vendors、/products、/booths、/applications、/assignments：公開讀取回資料，保護端點要求登入。
+    for route in ("vendors", "products", "products/categories"):
+        response = client.get(f"{API}/{route}")
+        assert response.status_code == 200 and "items" in response.json()
+    for route in ("booths", "applications", "assignments"):
+        response = client.get(f"{API}/{route}")
+        assert response.status_code == 401 and response.json()["error"]["code"] == "authentication_required"

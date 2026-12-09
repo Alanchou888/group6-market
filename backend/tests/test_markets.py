@@ -148,17 +148,24 @@ def test_invalid_identifier_is_rejected_before_database_lookup(admin):
 
 def test_extension_prefixes_advertise_integration_instead_of_returning_sample_data(client):
     registered = client.app.openapi()["paths"]
-    for routes in (
-        ("vendors", "products", "booths", "applications", "assignments"),
-        ("sponsors", "staff", "equipment", "analytics"),
-    ):
-        for route in routes:
-            response = client.get(f"{API}/{route}")
-            assert response.status_code == 501 and response.json()["error"]["code"] == "module_pending"
-            assert f"/api/v1/{route}" in registered
+    # Only module D still answers with the pending placeholder; B and C are implemented.
+    for route in ("sponsors", "staff", "equipment", "analytics"):
+        response = client.get(f"{API}/{route}")
+        assert response.status_code == 501 and response.json()["error"]["code"] == "module_pending"
+        assert f"/api/v1/{route}" in registered
     # Module C is implemented: the public catalogue answers and order history requires a member.
     catalogue = client.get(f"{API}/inventory")
     assert catalogue.status_code == 200 and set(catalogue.json()) == {"items", "page", "page_size", "total"}
     orders = client.get(f"{API}/orders", params={"scope": "customer"})
     assert orders.status_code == 401 and orders.json()["error"]["code"] == "authentication_required"
     assert {f"{API}/inventory", f"{API}/orders", f"{API}/orders/{{order_id}}/cancel"} <= set(registered)
+
+
+def test_module_b_routes_replace_pending_placeholders(client):
+    # B 已接手 /vendors、/products、/booths、/applications、/assignments：公開讀取回資料，保護端點要求登入。
+    for route in ("vendors", "products", "products/categories"):
+        response = client.get(f"{API}/{route}")
+        assert response.status_code == 200 and "items" in response.json()
+    for route in ("booths", "applications", "assignments"):
+        response = client.get(f"{API}/{route}")
+        assert response.status_code == 401 and response.json()["error"]["code"] == "authentication_required"

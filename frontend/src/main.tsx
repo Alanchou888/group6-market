@@ -10,6 +10,9 @@ import { CustomerOrders } from "./features/orders/customer"
 import { VendorInventory, VendorOrders } from "./features/orders/vendor"
 import { OrganizerHome } from "./features/organizer/home"
 import { UserAdmin } from "./features/organizer/users"
+import { OrganizerVendors } from "./features/vendor-booth/organizer"
+import { VendorDirectory, VendorPublicDetail } from "./features/vendor-booth/public"
+import { VendorApplications, VendorAssignments, VendorHome, VendorProducts } from "./features/vendor-booth/vendor"
 import { VenueAdminDetail, VenueAdminList, VenueEditor } from "./features/venues/admin"
 import { PublicLayout, WorkspaceLayout } from "./shared/layout"
 import { ToastProvider } from "./shared/ui"
@@ -23,6 +26,8 @@ function AppRoutes() {
       <Route index element={<Home/>}/>
       <Route path="markets" element={<MarketSearch/>}/>
       <Route path="markets/:marketId" element={<MarketPublicDetail/>}/>
+      <Route path="vendors" element={<VendorDirectory/>}/>
+      <Route path="vendors/:vendorId" element={<VendorPublicDetail/>}/>
       <Route path="login" element={<AuthPage key="login"/>}/>
       <Route path="register" element={<AuthPage key="register" register/>}/>
       <Route path="*" element={<NotFound/>}/>
@@ -44,11 +49,14 @@ function AppRoutes() {
       <Route path="markets/:marketId/edit" element={<MarketEditor/>}/>
       <Route path="markets/:marketId/sessions" element={<SessionAdmin/>}/>
       <Route path="users" element={<UserAdmin/>}/>
-      <Route path="vendors" element={<PendingModule title="攤商與攤位" owner="B"/>}/>
+      <Route path="vendors" element={<OrganizerVendors/>}/>
       <Route path="operations" element={<PendingModule title="報表與營運" owner="D"/>}/>
     </Route>
     <Route path="vendor" element={<RequireRole role="Vendor"><WorkspaceLayout role="Vendor"/></RequireRole>}>
-      <Route index element={<PendingModule title="攤商工作區" owner="B"/>}/>
+      <Route index element={<VendorHome/>}/>
+      <Route path="products" element={<VendorProducts/>}/>
+      <Route path="applications" element={<VendorApplications/>}/>
+      <Route path="assignments" element={<VendorAssignments/>}/>
       <Route path="inventory" element={<VendorInventory/>}/>
       <Route path="orders" element={<VendorOrders/>}/>
     </Route>

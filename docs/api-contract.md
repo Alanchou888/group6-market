@@ -104,8 +104,8 @@
 
 `app.main.create_app(MarketIntegrations(...))` 接受 C、D 的同步服務。共用同一個 SQLAlchemy `Session`，回呼執行時由 A 持有市集的 `FOR UPDATE` 鎖。回呼可查詢、鎖定、寫入或 flush，提交與回滾由 A 端點處理。回呼自行提交時會以 `integration_transaction_boundary` 中止該操作。
 
-- `cancel_pending_orders(db, market_id)` 由 C 依分配代號排序鎖定資料，在同一交易取消 Pending 訂單、寫入 `cancelled_time` 並回補庫存。A 會驗證原本的待處理訂單均轉成 Cancelled，並按明細對帳回補量。結果不符時整筆回滾。仍有 Pending 且未掛接 C 時，API 回 409 與 `orders_integration_required`。C 的實作為 `app.modules.orders.service.cancel_pending_market_orders`，在整合分支以 `MarketIntegrations(cancel_pending_orders=cancel_pending_market_orders)` 掛入正式 app。
-- B 取消分配時呼叫 `app.modules.orders.service.cancel_pending_assignment_orders(db, assignment_id)`，回傳取消的訂單數。B 須先鎖市集與分配，C 接著鎖該分配的 Pending 訂單與庫存，填入 `cancelled_time` 並回補一次。兩個 C 入口共用同一段取消邏輯，只 `flush` 不 `commit`，提交或回滾由 A、B 的外層交易決定。回補失敗時拋出 `ApiError(409, "order_inventory_inconsistent")`，讓外層整筆回滾。
+- `cancel_pending_orders(db, market_id)` 由 C 依分配代號排序鎖定資料，在同一交易取消 Pending 訂單、寫入 `cancelled_time` 並回補庫存。A 會驗證原本的待處理訂單均轉成 Cancelled，並按明細對帳回補量。結果不符時整筆回滾。仍有 Pending 且未掛接 C 時，API 回 409 與 `orders_integration_required`。C 的實作為 `app.modules.orders.service.cancel_pending_market_orders`，正式 app（`app.main.app`）已以 `MarketIntegrations(cancel_pending_orders=cancel_pending_market_orders)` 掛入，D 的 `validate_equipment_dates` 待 D 合併後補上。不帶參數的 `create_app()` 不掛任何回呼，供測試驗證未掛接的情形。
+- B 取消分配時呼叫 `app.modules.orders.service.cancel_pending_assignment_orders(db, assignment_id)`，回傳取消的訂單數。正式 app 已以 `VendorBoothIntegrations(cancel_pending_assignment_orders=cancel_pending_assignment_orders)` 掛入。B 須先鎖市集與分配，C 接著鎖該分配的 Pending 訂單與庫存，填入 `cancelled_time` 並回補一次。兩個 C 入口共用同一段取消邏輯，只 `flush` 不 `commit`，提交或回滾由 A、B 的外層交易決定。回補失敗時拋出 `ApiError(409, "order_inventory_inconsistent")`，讓外層整筆回滾。
 - `validate_equipment_dates(db, market, new_start, new_end)` 由 D 鎖定器材並依新的整場活動日期檢查容量。回呼執行時 `market` 仍是舊日期。有器材配置且未掛接 D 時，API 回 409 與 `equipment_integration_required`。
 - 市集編輯採市集 → 舊／新場地按主鍵 → 器材按主鍵。下單採市集 `FOR SHARE` → 分配 → 庫存按商品代號。補貨、取消與取貨確認採市集 → 分配 → 訂單 → 庫存。發現驗證錯誤時可拋出 `ApiError`，外層交易一起回滾。
 

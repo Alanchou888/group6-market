@@ -1,11 +1,11 @@
 import { execFileSync } from "node:child_process"
 import { randomUUID } from "node:crypto"
-import { type APIRequestContext, expect, type Page, request as playwrightRequest, test } from "@playwright/test"
+import { type APIRequestContext, type APIResponse, expect, type Page, request as playwrightRequest, test } from "@playwright/test"
 
 /*
- * Module C browser flows. Module B's API is not merged yet, so the booth, approved application,
- * assignment and products are inserted with psql in the Compose database. Results are read back
- * from PostgreSQL. E2E_COMPOSE_PROJECT names the Compose project behind E2E_BASE_URL.
+ * Module C browser flows. The market, booth, products, approved application and assignment are
+ * created through the A and B APIs; results are read back from PostgreSQL with psql.
+ * E2E_COMPOSE_PROJECT names the Compose project behind E2E_BASE_URL.
  */
 
 const demoPassword = "MarketDemo!2026"
@@ -37,6 +37,12 @@ async function apiAs(email: string): Promise<APIRequestContext> {
   return context
 }
 
+async function expectStatus(response: Promise<APIResponse>, status = 201) {
+  const result = await response
+  expect(result.status(), await result.text()).toBe(status)
+  return result.json()
+}
+
 const suffix = randomUUID().slice(0, 8)
 const marketName = `預訂驗收市集 ${suffix}`
 const guava = `驗收芭樂 ${suffix}`
@@ -46,37 +52,51 @@ const state = { marketId: 0, assignmentId: 0, guavaId: 0, jamId: 0, firstOrder: 
 test.describe.serial("module C inventory, ordering and pickup", () => {
   test.beforeAll(async () => {
     const organizer = await apiAs("organizer@example.com")
+    const vendor = await apiAs("vendor@example.com")
     const now = Date.now()
     const today = taipeiDate(now)
     const yesterday = taipeiDate(now - 86_400_000)
-    const venue = await organizer.post("/api/v1/venues", { data: { venue_name: `預訂驗收場地 ${suffix}`, address: "臺北市驗收路 3 號" } })
-    expect(venue.status()).toBe(201)
-    const market = await organizer.post("/api/v1/markets", { data: {
-      venue_id: (await venue.json()).venue_id, market_name: marketName, description: "C 模組瀏覽器驗收",
+    const venue = await expectStatus(organizer.post("/api/v1/venues", {
+      data: { venue_name: `預訂驗收場地 ${suffix}`, address: "臺北市驗收路 3 號" },
+    }))
+    // B accepts applications only while the window is open, so the market keeps it open for the next hour first.
+    const draft = {
+      venue_id: venue.venue_id, market_name: marketName, description: "C 模組瀏覽器驗收",
       start_date: today, end_date: today,
-      application_start: `${taipeiDate(now - 30 * 86_400_000)}T09:00:00+08:00`, application_end: `${yesterday}T18:00:00+08:00`,
-    } })
-    expect(market.status()).toBe(201)
-    state.marketId = (await market.json()).market_id
-    const session = await organizer.post(`/api/v1/markets/${state.marketId}/sessions`, {
-      data: { session_date: today, start_time: "00:00", end_time: "23:59:59" },
-    })
-    expect(session.status()).toBe(201)
-    for (const status of ["Applying", "Ready", "Ongoing"]) {
-      expect((await organizer.patch(`/api/v1/markets/${state.marketId}/status`, { data: { status } })).status()).toBe(200)
+      application_start: new Date(now - 86_400_000).toISOString(), application_end: new Date(now + 3_600_000).toISOString(),
     }
-    await organizer.dispose()
-    const ids = sql(`
-      WITH v AS (SELECT p.vendor_id FROM vendor_profile p JOIN app_user u USING (user_id) WHERE u.email = 'vendor@example.com'),
-      c AS (INSERT INTO product_category (category_name) VALUES ('驗收分類 ${suffix}') RETURNING category_id),
-      b AS (INSERT INTO booth (market_id, booth_no, rental_fee) VALUES (${state.marketId}, 'E2E', 0) RETURNING booth_id),
-      a AS (INSERT INTO booth_application (vendor_id, market_id, status) SELECT vendor_id, ${state.marketId}, 'Approved' FROM v RETURNING application_id),
-      s AS (INSERT INTO booth_assignment (application_id, booth_id) SELECT application_id, booth_id FROM a, b RETURNING assignment_id),
-      p1 AS (INSERT INTO product (vendor_id, category_id, product_name, base_price) SELECT vendor_id, category_id, '${guava}', 55 FROM v, c RETURNING product_id),
-      p2 AS (INSERT INTO product (vendor_id, category_id, product_name, base_price) SELECT vendor_id, category_id, '${jam}', 25 FROM v, c RETURNING product_id)
-      SELECT s.assignment_id || '|' || p1.product_id || '|' || p2.product_id FROM s, p1, p2;
-    `)
-    ;[state.assignmentId, state.guavaId, state.jamId] = ids.split("|").map(Number)
+    state.marketId = (await expectStatus(organizer.post("/api/v1/markets", { data: draft }))).market_id
+    await expectStatus(organizer.patch(`/api/v1/markets/${state.marketId}/status`, { data: { status: "Applying" } }), 200)
+
+    const category = await expectStatus(organizer.post("/api/v1/products/categories", { data: { category_name: `驗收分類 ${suffix}` } }))
+    const booth = await expectStatus(organizer.post("/api/v1/booths", {
+      data: { market_id: state.marketId, booth_no: "E2E", rental_fee: "0" },
+    }))
+    for (const [key, product_name, base_price] of [["guavaId", guava, "55"], ["jamId", jam, "25"]] as const) {
+      state[key] = (await expectStatus(vendor.post("/api/v1/products", {
+        data: { category_id: category.category_id, product_name, base_price },
+      }))).product_id
+    }
+    const application = await expectStatus(vendor.post("/api/v1/applications", { data: { market_id: state.marketId } }))
+    await expectStatus(organizer.patch(`/api/v1/applications/${application.application_id}/review`, { data: { status: "Approved" } }), 200)
+    state.assignmentId = (await expectStatus(organizer.post("/api/v1/assignments", {
+      data: { application_id: application.application_id, booth_id: booth.booth_id },
+    }))).assignment_id
+
+    // A requires the window to close before the first session, so close it before adding today's all-day session.
+    await expectStatus(organizer.put(`/api/v1/markets/${state.marketId}`, {
+      data: {
+        ...draft,
+        application_start: `${taipeiDate(now - 2 * 86_400_000)}T09:00:00+08:00`, application_end: `${yesterday}T18:00:00+08:00`,
+      },
+    }), 200)
+    await expectStatus(organizer.post(`/api/v1/markets/${state.marketId}/sessions`, {
+      data: { session_date: today, start_time: "00:00", end_time: "23:59:59" },
+    }))
+    for (const status of ["Ready", "Ongoing"]) {
+      await expectStatus(organizer.patch(`/api/v1/markets/${state.marketId}/status`, { data: { status } }), 200)
+    }
+    await Promise.all([organizer.dispose(), vendor.dispose()])
   })
 
   test.afterAll(async () => {

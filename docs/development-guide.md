@@ -90,4 +90,4 @@ API image 只安裝執行所需的套件，也不含測試原碼。以下做法�
      group6-market-api-test python -m pytest -q -p no:cacheprovider
    ```
 
-使用其他 Compose 專案名稱或資料庫帳密時，請同步替換 image 名稱、網路名稱 `<專案>_default` 與 `TEST_DATABASE_URL`。C 模組的 Playwright 測試會用 `docker compose exec db psql` 建立尚未由 B 提供的攤位資料並核對結果，預設專案為 `group6-market`。對上方第二套專案執行時，另設 `$env:E2E_COMPOSE_PROJECT = "group6-market-e2e"`。
+使用其他 Compose 專案名稱或資料庫帳密時，請同步替換 image 名稱、網路名稱 `<專案>_default` 與 `TEST_DATABASE_URL`。C 模組的 Playwright 測試透過 A、B 的 API 建立市集、攤位、商品、核准申請與分配，再用 `docker compose exec db psql` 核對庫存與訂單結果，預設專案為 `group6-market`。對上方第二套專案執行時，另設 `$env:E2E_COMPOSE_PROJECT = "group6-market-e2e"`。C 的測試每次會留下一場當日的公開市集，A 的市集列表測試假設示範市集在第一頁，因此重複執行時請用上方第二套專案，或先以 `down -v` 重建其資料庫。

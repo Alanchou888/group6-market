@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronDown, Compass, LayoutDashboard, MapPin, Menu, Store, Users, X } from "lucide-react"
+import { CalendarDays, ChevronDown, ClipboardList, Compass, LayoutDashboard, MapPin, Menu, Package, Store, Tent, Users, X } from "lucide-react"
 import { type ReactNode, useState } from "react"
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom"
 import { useSession } from "../features/auth/session"
@@ -19,6 +19,7 @@ function SiteHeader() {
       <Logo />
       <nav className="primary-nav" aria-label="網站導覽">
         <NavLink to="/markets"><Compass size={17} />探索市集</NavLink>
+        <NavLink to="/vendors"><Store size={17} />攤商品牌</NavLink>
         {user && activeRole && activeRole !== "Customer" && <NavLink to={workspacePath[activeRole]}>
           <LayoutDashboard size={17}/>{activeRole === "Organizer" ? "主辦後台" : `${roleLabel[activeRole]}工作區`}
         </NavLink>}
@@ -78,11 +79,14 @@ const workspaceLinks: Record<Role, WorkspaceLink[]> = {
     { label: "市集活動", to: "/organizer/markets", icon: CalendarDays },
     { label: "場地管理", to: "/organizer/venues", icon: MapPin },
     { label: "使用者與角色", to: "/organizer/users", icon: Users },
-    { label: "攤商與攤位", to: "/organizer/vendors", pending: true },
+    { label: "攤商與攤位", to: "/organizer/vendors", icon: Tent },
     { label: "報表與營運", to: "/organizer/operations", pending: true },
   ],
   Vendor: [
-    { label: "攤商工作區", to: "/vendor", end: true, icon: Store, pending: true },
+    { label: "攤商工作區", to: "/vendor", end: true, icon: Store },
+    { label: "商品管理", to: "/vendor/products", icon: Package },
+    { label: "攤位申請", to: "/vendor/applications", icon: ClipboardList },
+    { label: "分配結果", to: "/vendor/assignments", icon: Tent },
     { label: "商品與庫存", to: "/vendor/inventory", pending: true },
     { label: "攤位訂單", to: "/vendor/orders", pending: true },
   ],

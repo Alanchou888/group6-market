@@ -64,7 +64,7 @@ test("a multi-role member can switch workspace and retains authorized routes", a
   const roles = page.getByLabel("切換角色")
   await roles.selectOption("Vendor")
   await expect(page.getByRole("heading", { name: "攤商工作區" })).toBeVisible()
-  await expect(page.getByText("此功能由 B 模組開發，目前待整合。")).toBeVisible()
+  await expect(page.getByRole("heading", { name: /品牌資料/ })).toBeVisible()
   await roles.selectOption("Staff")
   await expect(page.getByRole("heading", { name: "工作人員工作區" })).toBeVisible()
   await roles.selectOption("Organizer")

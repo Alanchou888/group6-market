@@ -12,6 +12,7 @@ from app.modules.markets.integrations import MarketIntegrations
 from app.modules.markets.router import router as markets
 from app.modules.operations.router import router as operations
 from app.modules.orders.router import router as orders
+from app.modules.vendor_booth.integrations import VendorBoothIntegrations
 from app.modules.vendor_booth.router import router as vendor_booth
 from app.modules.venues.router import router as venues
 
@@ -26,7 +27,10 @@ async def lifespan(application: FastAPI):
         engine.dispose()
 
 
-def create_app(integrations: MarketIntegrations | None = None) -> FastAPI:
+def create_app(
+    integrations: MarketIntegrations | None = None,
+    vendor_booth_integrations: VendorBoothIntegrations | None = None,
+) -> FastAPI:
     application = FastAPI(
         title="集日市集管理 API",
         version="1.0.0",
@@ -36,6 +40,7 @@ def create_app(integrations: MarketIntegrations | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     application.state.market_integrations = integrations or MarketIntegrations()
+    application.state.vendor_booth_integrations = vendor_booth_integrations or VendorBoothIntegrations()
     install_error_handlers(application)
 
     @application.middleware("http")

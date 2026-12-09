@@ -7,6 +7,7 @@ import { formText, useResource } from "../../shared/hooks"
 import { Section } from "../../shared/layout"
 import { type EventSession, type Market, type MarketDetail, marketStatuses, type Page, statusLabel, type VenueOption } from "../../shared/types"
 import { BackLink, Button, DatePicker, Empty, Field, FilterPanel, Input, LinkButton, PageHeading, Pager, Result, Select, StatusBadge } from "../../shared/ui"
+import { MarketExhibitors } from "../vendor-booth/public"
 import "./home.css"
 
 function MarketCard({ market }: { market: Market }) {
@@ -138,12 +139,14 @@ export function MarketPublicDetail() {
         <div>
           {data.description && <Section title="活動介紹"><p className="description">{data.description}</p></Section>}
           <Section title="營業時段"><SessionsSummary sessions={data.sessions} /></Section>
+          <MarketExhibitors marketId={data.market_id}/>
         </div>
         <aside className="detail-facts panel">
           <h2>場地資訊</h2><p><strong>{data.venue.venue_name}</strong></p>
           <p>{data.venue.postal_code && `${data.venue.postal_code} `}{data.venue.address}</p>
           {data.status === "Applying" && <><h2>攤商申請</h2>
             <p>{timestampLabel(data.application_start)} 至<br/>{timestampLabel(data.application_end)}</p>
+            <p><Link className="text-link" to="/vendor/applications">前往攤商工作區申請</Link></p>
           </>}
         </aside>
       </div>

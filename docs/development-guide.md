@@ -59,3 +59,35 @@ $env:E2E_BASE_URL = "http://127.0.0.1:18080"
 npm --prefix frontend run test:e2e
 docker compose -p group6-market-e2e down
 ```
+
+## 用 Compose 的 PostgreSQL 執行 pytest
+
+API image 只安裝執行所需的套件，也不含測試原碼。以下做法在 API image 上加裝 `requirements-dev.txt`，執行時掛載整個 Repository，並連到 Compose 私有網路中的 `db`，不需要本機 Python 或另外的 PostgreSQL。先依 [README](../README.md) 啟動 `group6-market`。以下指令都從 Repository 根目錄執行。
+
+1. 建立測試 image。之後修改程式碼不必重建，只有依賴變更時才需重跑。
+
+   ```powershell
+   @'
+   FROM group6-market-api
+   USER root
+   RUN pip install --no-cache-dir -r requirements-dev.txt
+   USER market
+   '@ | docker build -t group6-market-api-test -f - backend
+   ```
+
+2. 建立專用的 `market_test` 資料庫。已存在時不會重複建立。pytest 每次會在其中建立隨機命名的 schema，結束後清除。
+
+   ```powershell
+   "SELECT 'CREATE DATABASE market_test' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'market_test')\gexec" |
+     docker compose -p group6-market exec -T db psql -U market -d market
+   ```
+
+3. 執行測試。`-p no:cacheprovider` 避免在掛載的原始碼目錄留下 `.pytest_cache`。
+
+   ```powershell
+   docker run --rm --network group6-market_default -v "${PWD}:/repo" -w /repo/backend `
+     -e TEST_DATABASE_URL=postgresql+psycopg://market:market_dev@db:5432/market_test `
+     group6-market-api-test python -m pytest -q -p no:cacheprovider
+   ```
+
+使用其他 Compose 專案名稱或資料庫帳密時，請同步替換 image 名稱、網路名稱 `<專案>_default` 與 `TEST_DATABASE_URL`。C 模組的 Playwright 測試會用 `docker compose exec db psql` 建立尚未由 B 提供的攤位資料並核對結果，預設專案為 `group6-market`。對上方第二套專案執行時，另設 `$env:E2E_COMPOSE_PROJECT = "group6-market-e2e"`。

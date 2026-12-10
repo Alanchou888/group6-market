@@ -80,7 +80,7 @@ const workspaceLinks: Record<Role, WorkspaceLink[]> = {
     { label: "場地管理", to: "/organizer/venues", icon: MapPin },
     { label: "使用者與角色", to: "/organizer/users", icon: Users },
     { label: "攤商與攤位", to: "/organizer/vendors", icon: Tent },
-    { label: "報表與營運", to: "/organizer/operations", pending: true },
+    { label: "報表與營運", to: "/organizer/operations" },
   ],
   Vendor: [
     { label: "攤商工作區", to: "/vendor", end: true, icon: Store },
@@ -88,11 +88,12 @@ const workspaceLinks: Record<Role, WorkspaceLink[]> = {
     { label: "攤位申請", to: "/vendor/applications", icon: ClipboardList },
     { label: "分配結果", to: "/vendor/assignments", icon: Tent },
     { label: "商品與庫存", to: "/vendor/inventory" },
+    { label: "品牌銷售統計", to: "/vendor/analytics" },
     { label: "攤位訂單", to: "/vendor/orders" },
   ],
   Staff: [
-    { label: "工作人員工作區", to: "/staff", end: true, icon: Users, pending: true },
-    { label: "市集工作安排", to: "/staff/assignments", pending: true },
+    { label: "工作人員工作區", to: "/staff", end: true, icon: Users },
+    { label: "市集工作安排", to: "/staff/assignments" },
   ],
 }
 

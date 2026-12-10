@@ -12,6 +12,7 @@ from app.modules.markets.integrations import MarketIntegrations
 from app.modules.markets.router import router as markets
 from app.modules.operations.router import router as operations
 from app.modules.orders.router import router as orders
+from app.modules.orders.service import cancel_pending_assignment_orders, cancel_pending_market_orders
 from app.modules.vendor_booth.integrations import VendorBoothIntegrations
 from app.modules.vendor_booth.router import router as vendor_booth
 from app.modules.venues.router import router as venues
@@ -69,4 +70,10 @@ def create_app(
     return application
 
 
-app = create_app()
+# The served app wires the module C callbacks into A's market cancellation and B's assignment
+# release. create_app() itself stays without callbacks so tests can exercise the unwired paths.
+# D's validate_equipment_dates is added here once module D is merged.
+app = create_app(
+    MarketIntegrations(cancel_pending_orders=cancel_pending_market_orders),
+    VendorBoothIntegrations(cancel_pending_assignment_orders=cancel_pending_assignment_orders),
+)

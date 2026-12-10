@@ -1,0 +1,36 @@
+.order-window { display: flex; align-items: center; gap: 9px; border: 1px solid var(--color-line); border-radius: 7px; padding: 11px 13px; margin-bottom: 15px; background: #fff; font-size: .93rem; }
+.order-window svg { flex: none; }
+.order-window--open { border-color: #b8dcc0; background: #f0f8f1; color: #135533; }
+.order-window--upcoming { border-color: #ead9b0; background: #fdf8ec; color: #765017; }
+.order-window--closed { color: var(--color-muted); }
+
+.product-list { display: grid; gap: 10px; }
+.product-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 18px; border: 1px solid var(--color-line); border-radius: 7px; background: #fff; padding: 13px 15px; }
+.product-row h3 { font-size: 1.02rem; }
+.product-row p { color: var(--color-muted); font-size: .88rem; margin-top: 3px; overflow-wrap: anywhere; }
+.product-price { font-weight: 800; color: var(--color-ink); }
+.product-buy { display: flex; align-items: center; gap: 8px; }
+.product-buy .control { width: 76px; }
+.product-row--chosen { border-color: #7fae98; box-shadow: inset 3px 0 0 var(--color-petrol); }
+
+.order-basket { margin-top: 15px; display: grid; gap: 10px; }
+.order-basket ul { display: grid; gap: 4px; font-size: .92rem; }
+.order-basket li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.order-basket li > span:last-child { display: inline-flex; align-items: center; gap: 4px; }
+.order-basket li .button { min-height: 30px; padding: 4px 6px; }
+.order-sum { display: flex; justify-content: space-between; font-weight: 800; border-top: 1px solid var(--color-line); padding-top: 8px; }
+
+.order-list { display: grid; gap: 14px; }
+.order-card { display: grid; gap: 12px; }
+.order-card-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 14px; }
+.order-card-heading h2 { font-size: 1.08rem; }
+.order-card-meta { color: var(--color-muted); font-size: .88rem; }
+.order-deadline { color: #765017; }
+.order-warning { color: #842923; font-weight: 700; }
+.order-total td { font-weight: 800; background: #f6faf6; }
+.order-success { display: grid; gap: 6px; border: 1px solid #b8dcc0; border-radius: 7px; background: #f0f8f1; padding: 13px 15px; color: #135533; margin-top: 15px; }
+.qty-cell { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 650px) {
+  .product-row { grid-template-columns: 1fr; }
+}

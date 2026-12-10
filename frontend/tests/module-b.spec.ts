@@ -138,7 +138,7 @@ test("vendor manages brand and products, applies; organizer builds booths, revie
   await adminDialog.getByRole("button", { name: "確認分配" }).click()
   await expect(admin.getByText("已重新分配攤位")).toBeVisible()
   await expect(admin.getByRole("row", { name: new RegExp(`F${unique}.*生效中`) })).toBeVisible()
-  await expect(admin.getByRole("row", { name: /已取消/ })).toHaveCount(2)
+  await expect(admin.getByRole("row", { name: new RegExp(`E${unique}.*已取消`) })).toHaveCount(2)
 
   await admin.getByRole("tab", { name: "攤位" }).click()
   await admin.getByRole("row", { name: new RegExp(`E${unique}`) }).getByRole("button", { name: "關閉" }).click()

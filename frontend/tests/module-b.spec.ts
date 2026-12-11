@@ -30,6 +30,15 @@ async function organizerPage(browser: Browser) {
   await login(page, "organizer@example.com")
   await page.goto("/organizer/vendors")
   await expect(page.getByRole("heading", { name: "攤商與攤位" })).toBeVisible()
+  const label = `${marketName}（開放報名）`
+  while (await page.getByRole("option", { name: label, exact: true }).count() === 0) {
+    const next = page.getByRole("group", { name: "市集分頁" }).getByRole("button", { name: "下一頁", exact: true })
+    await expect(next).toBeEnabled()
+    const first = page.getByLabel("市集", { exact: true }).locator("option").first()
+    const previous = await first.getAttribute("value")
+    await next.click()
+    await expect.poll(async () => (await first.getAttribute("value")) !== previous).toBe(true)
+  }
   await page.getByLabel("市集", { exact: true }).selectOption({ label: `${marketName}（開放報名）` })
   return page
 }
@@ -155,8 +164,9 @@ test("vendor manages brand and products, applies; organizer builds booths, revie
   await expect(page.getByRole("heading", { name: `藍染手帕 ${unique}` })).toBeVisible()
   await page.goto("/markets")
   await page.getByLabel("關鍵字").fill("松菸手作")
+  await page.getByRole("combobox", { name: "狀態", exact: true }).selectOption("Applying")
   await page.getByRole("button", { name: "搜尋", exact: true }).click()
-  await page.getByRole("link", { name: marketName }).click()
+  await page.getByRole("link", { name: marketName, exact: true }).click()
   await expect(page.getByRole("heading", { name: "參展攤商" })).toBeVisible()
   await expect(page.getByRole("link", { name: brand })).toBeVisible()
 })

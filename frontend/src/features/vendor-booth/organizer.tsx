@@ -23,11 +23,12 @@ type Tab = (typeof tabs)[number]["key"]
 
 export function OrganizerVendors() {
   const [params, setParams] = useSearchParams()
-  const markets = useResource<Page<Market>>("/markets?internal=true&page_size=100")
+  const marketPage = Math.max(1, Number(params.get("market_page")) || 1)
+  const markets = useResource<Page<Market>>(`/markets${query({ internal: true, page_size: 100, page: marketPage })}`)
   const tab = (tabs.find(item => item.key === params.get("tab"))?.key ?? "booths") as Tab
   const selected = params.get("market")
   function update(values: Record<string, string>) {
-    setParams(query({ market: selected, tab, ...values }).slice(1), { replace: true })
+    setParams(query({ market: selected, tab, market_page: marketPage, ...values }).slice(1), { replace: true })
   }
   return <>
     <PageHeading title="攤商與攤位" detail="依市集管理攤位、審核攤商申請並分配攤位。"/>
@@ -42,6 +43,8 @@ export function OrganizerVendors() {
           </Select></Field>
           {market && <p className="muted">{dateRange(market.start_date, market.end_date)}・{market.venue.venue_name}・<StatusBadge status={market.status}/></p>}
         </FilterPanel>
+        <div role="group" aria-label="市集分頁"><Pager page={list.page} pageSize={list.page_size} total={list.total}
+          onChange={page => update({ market_page: String(page), market: "" })}/></div>
         <div className="tab-list" role="tablist" aria-label="攤商與攤位管理">
           {tabs.map(item => <button key={item.key} type="button" role="tab" aria-selected={tab === item.key}
             onClick={() => update({ tab: item.key })}>{item.label}</button>)}

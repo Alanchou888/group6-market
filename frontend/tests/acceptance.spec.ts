@@ -116,7 +116,7 @@ test("mobile organizer navigation opens and shows registered extension destinati
   await mobileMenu.click()
   await page.getByRole("link", { name: /報表與營運/ }).click()
   await expect(page.getByRole("heading", { name: "報表與營運" })).toBeVisible()
-  await expect(page.getByText("此功能由 D 模組開發，目前待整合。")).toBeVisible()
+  await expect(page.getByLabel("選擇市集")).toBeVisible()
   await page.getByLabel("切換角色").selectOption("Vendor")
   await page.getByRole("button", { name: "攤商工作區" }).click()
   await page.getByRole("link", { name: /商品與庫存/ }).click()

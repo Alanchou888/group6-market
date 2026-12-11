@@ -33,8 +33,8 @@ def test_served_app_attaches_c_callbacks_and_create_app_stays_bare():
     vendor_booth = served_app.state.vendor_booth_integrations
     assert market.cancel_pending_orders is cancel_pending_market_orders
     assert vendor_booth.cancel_pending_assignment_orders is cancel_pending_assignment_orders
-    # D's equipment check is attached once module D is merged.
-    assert market.validate_equipment_dates is None
+    from app.modules.operations.service import validate_equipment_dates
+    assert market.validate_equipment_dates is validate_equipment_dates
     bare = create_app()
     assert bare.state.market_integrations.cancel_pending_orders is None
     assert bare.state.vendor_booth_integrations.cancel_pending_assignment_orders is None

@@ -110,3 +110,9 @@
 - 市集編輯採市集 → 舊／新場地按主鍵 → 器材按主鍵。下單採市集 `FOR SHARE` → 分配 → 庫存按商品代號。補貨、取消與取貨確認採市集 → 分配 → 訂單 → 庫存。發現驗證錯誤時可拋出 `ApiError`，外層交易一起回滾。
 
 B 的 `/vendors`、`/products`、`/booths`、`/applications`、`/assignments` 已由 B 實作，C 的 `/inventory`、`/orders` 已由 C 實作，端點分別見上方兩節。D 的 `/sponsors`、`/staff`、`/equipment`、`/analytics` 已掛入 `router.py`，整合時由 D 在自己的 Router 替換相同前綴的待整合路由。
+
+## D 營運與報表
+
+Organizer 使用 `GET/POST /sponsors`、`GET/POST /equipment`、`PUT /{sponsors|equipment}/{id}` 編輯主檔，`PATCH /{sponsors|equipment}/{id}/status` 啟停。主檔 GET 回傳共用分頁。依市集使用 `GET /{sponsors|equipment|staff}/markets/{market_id}`，以及同路徑加上資源或人員代號的 PUT、DELETE。Finished、Cancelled 的關聯唯讀。沒有容量或角色資格、停用資源的新增配置回 409。無現金也無實物的贊助回 422。
+
+`GET /staff/eligible` 供主辦人選擇合資格帳號。`GET /staff/me` 只列登入 Staff 或 Organizer 的指派。`GET /analytics/markets/{market_id}/overview` 供 Organizer；`GET /analytics/vendors/me/sales` 供 Vendor 並由伺服器依帳號限制品牌。兩路徑接受含首尾日的 start、end；Vendor 另接受 market_id、product_id、page 及 page_size。[口徑、測試資料與 Demo](module-d.md)

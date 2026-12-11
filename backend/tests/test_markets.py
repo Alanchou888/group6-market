@@ -148,11 +148,9 @@ def test_invalid_identifier_is_rejected_before_database_lookup(admin):
 
 def test_extension_prefixes_advertise_integration_instead_of_returning_sample_data(client):
     registered = client.app.openapi()["paths"]
-    # Only module D still answers with the pending placeholder; B and C are implemented.
-    for route in ("sponsors", "staff", "equipment", "analytics"):
-        response = client.get(f"{API}/{route}")
-        assert response.status_code == 501 and response.json()["error"]["code"] == "module_pending"
-        assert f"/api/v1/{route}" in registered
+    for route in ("sponsors", "staff/eligible", "equipment", "analytics/vendors/me/sales"):
+        assert client.get(f"{API}/{route}").status_code == 401
+        assert f"{API}/{route}" in registered
     # Module C is implemented: the public catalogue answers and order history requires a member.
     catalogue = client.get(f"{API}/inventory")
     assert catalogue.status_code == 200 and set(catalogue.json()) == {"items", "page", "page_size", "total"}

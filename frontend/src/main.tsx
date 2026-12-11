@@ -3,11 +3,12 @@ import { createRoot } from "react-dom/client"
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom"
 import { AccountSettings, AuthPage, ProfilePage } from "./features/auth/pages"
 import { RequireRole, SessionProvider } from "./features/auth/session"
-import { NotFound, PendingModule } from "./features/extensions/pages"
+import { NotFound } from "./features/extensions/pages"
 import { MarketAdminDetail, MarketAdminList, MarketEditor, SessionAdmin } from "./features/markets/admin"
 import { Home, MarketPublicDetail, MarketSearch } from "./features/markets/public"
 import { CustomerOrders } from "./features/orders/customer"
 import { VendorInventory, VendorOrders } from "./features/orders/vendor"
+import { Operations, StaffAssignments, VendorAnalytics } from "./features/operations/pages"
 import { OrganizerHome } from "./features/organizer/home"
 import { UserAdmin } from "./features/organizer/users"
 import { OrganizerVendors } from "./features/vendor-booth/organizer"
@@ -50,10 +51,11 @@ function AppRoutes() {
       <Route path="markets/:marketId/sessions" element={<SessionAdmin/>}/>
       <Route path="users" element={<UserAdmin/>}/>
       <Route path="vendors" element={<OrganizerVendors/>}/>
-      <Route path="operations" element={<PendingModule title="報表與營運" owner="D"/>}/>
+      <Route path="operations" element={<Operations/>}/>
     </Route>
     <Route path="vendor" element={<RequireRole role="Vendor"><WorkspaceLayout role="Vendor"/></RequireRole>}>
       <Route index element={<VendorHome/>}/>
+      <Route path="analytics" element={<VendorAnalytics/>}/>
       <Route path="products" element={<VendorProducts/>}/>
       <Route path="applications" element={<VendorApplications/>}/>
       <Route path="assignments" element={<VendorAssignments/>}/>
@@ -61,8 +63,8 @@ function AppRoutes() {
       <Route path="orders" element={<VendorOrders/>}/>
     </Route>
     <Route path="staff" element={<RequireRole role="Staff"><WorkspaceLayout role="Staff"/></RequireRole>}>
-      <Route index element={<PendingModule title="工作人員工作區" owner="D"/>}/>
-      <Route path="assignments" element={<PendingModule title="市集工作安排" owner="D"/>}/>
+      <Route index element={<StaffAssignments/>}/>
+      <Route path="assignments" element={<StaffAssignments/>}/>
     </Route>
   </Routes>
 }

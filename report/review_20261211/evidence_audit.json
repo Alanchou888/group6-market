@@ -1,0 +1,79 @@
+{
+  "q01": {
+    "markets": 104,
+    "comparable": 96,
+    "top_revenue": "868800.00",
+    "top_orders": 1545,
+    "total_completed": 89767,
+    "total_revenue": "39689130.00"
+  },
+  "q02": {
+    "products": 3000,
+    "categories": {
+      "生活陶器": {
+        "revenue": "15070240.00",
+        "share": "37.9707"
+      },
+      "織物小物": {
+        "revenue": "9481350.00",
+        "share": "23.8890"
+      },
+      "日常烘焙": {
+        "revenue": "4059830.00",
+        "share": "10.2291"
+      },
+      "手作飲品": {
+        "revenue": "4971240.00",
+        "share": "12.5254"
+      },
+      "當季蔬果": {
+        "revenue": "6106470.00",
+        "share": "15.3857"
+      }
+    }
+  },
+  "q03": {
+    "physical_booths": 2668,
+    "active_booths": 2044,
+    "ever_allocated_booths": 2148,
+    "zero_sales_booths": 104
+  },
+  "q04": {
+    "groups": 16,
+    "peak": {
+      "weekday": "6",
+      "hour": "12",
+      "orders": 10751,
+      "revenue": "4303945.00",
+      "completed_pct": "92.08",
+      "cancelled_pct": "7.92"
+    }
+  },
+  "q05": {
+    "buyers": 4837,
+    "returning": 4389,
+    "max_recency": 87
+  },
+  "q06": {
+    "searches": 49428,
+    "zero_results": 7135
+  },
+  "q07": {
+    "groups": 122,
+    "peak": {
+      "_id": {
+        "action": "place_order",
+        "weekday": 6,
+        "hour": 12
+      },
+      "events": 10751
+    }
+  },
+  "q08": {
+    "products": 3000,
+    "with_views": 2994,
+    "median": 2.4508064516129036,
+    "max": 14.0
+  },
+  "method": "Read previously measured JSON only, no query execution or regeneration"
+}

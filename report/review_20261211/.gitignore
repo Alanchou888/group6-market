@@ -1,0 +1,8 @@
+*.aux
+*.out
+*.log
+*.synctex.gz
+*.xdv
+*.fls
+*.fdb_latexmk
+final_report_source.zip

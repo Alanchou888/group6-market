@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Stealth,box/.style={draw=black!65,rounded corners=1pt,align=center,inner sep=5pt,font=\sffamily\fontsize{8.4}{10.6}\selectfont,fill=white},font=\sffamily\fontsize{8}{10}\selectfont]
+\node[box,text width=3.8cm] (ui) at (0,0) {React + TypeScript\\多個獨立瀏覽器 context};
+\node[box,text width=4.7cm] (api) at (0,-1.3) {nginx / REST JSON\\FastAPI 模組 A、B、C、D、E};
+\node[box,text width=3.7cm] (pg) at (-3,-3) {SQLAlchemy 連線池\\PostgreSQL 17\\交易、庫存、角色};
+\node[box,text width=3.7cm] (mongo) at (3,-3) {共用 PyMongo client\\MongoDB 8.0.17\\搜尋、瀏覽、成功事件};
+\node[box,text width=3.7cm] (expiry) at (-3,-4.7) {Order Expirer\\十分鐘逾時取消};
+\node[box,text width=3.7cm] (analysis) at (3,-4.7) {Analysis / Benchmark\\分析者直接讀取資料};
+\draw[->] (ui)--node[right]{HTTP API}(api);
+\draw[->] (api)--(pg);\draw[->] (api)--(mongo);
+\draw[->] (expiry)--(pg);\draw[->] (analysis)--(pg);\draw[->] (analysis)--(mongo);
+\end{tikzpicture}

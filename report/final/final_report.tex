@@ -1,0 +1,569 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.55cm]{geometry}
+\usepackage{fontspec,xeCJK,booktabs,tabularx,array,graphicx,tikz,hyperref,listings,enumitem}
+\usetikzlibrary{shapes.geometric,arrows.meta,calc,positioning}
+\setmainfont{Times New Roman}
+\setCJKmainfont{PMingLiU}[AutoFakeBold=2]
+\setCJKsansfont{Microsoft JhengHei}
+\setmonofont{Consolas}[Scale=.85]
+\hypersetup{hidelinks}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.8em}
+\emergencystretch=3em
+\renewcommand{\baselinestretch}{1.08}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{black!20}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\rel}[1]{\nolinkurl{#1}}
+\newcommand{\mrel}[1]{\text{\texttt{\detokenize{#1}}}}
+\usepackage{amsmath,xcolor}
+\setlist{nosep,leftmargin=1.5em}
+\begin{document}
+\begin{center}
+{\Large 資料庫管理（115-1）期末完整報告}\par\bigskip
+{\LARGE\bfseries 集日｜市集營運與攤商管理系統}\par\bigskip
+第 6 組\par
+b13701136 周世倫\quad b13705051 周孟承\par
+b13705054 陳允直\quad b13705057 黃妍僖\par\medskip
+\url{https://github.com/Alanchou888/group6-market}\par
+YouTube 展示影片連結：待組員錄製與補入\par
+實驗日期 2026 年 12 月 11 日
+\end{center}
+\section*{1 系統分析}
+集日供市集主辦人員、攤商、消費者與工作人員共用。每場活動綁定場地與日期，攤商申請核准後分配攤位，再依當場備貨量接單。消費者在預訂後十分鐘內現場付款取貨，取消或逾時由同一筆交易補回庫存。主辦端安排贊助、人員及器材，依成交結果決定資源投入。
+
+一個帳號可以兼具多種角色，前端切換工作區，後端每次重新驗證角色和資源擁有者。公開註冊僅授予 Customer。Vendor 維護自己品牌、商品與庫存，Staff 查本人工作，Organizer 維護與查詢整體營運。
+
+資料分析直接連接資料庫，SQL 使用定點金額與歷史成交價，MongoDB 保存搜尋與瀏覽事件，兩者共同支持營運判斷。書面所用數據皆為實際執行的合成資料結果，呈現查詢方法與資料特徵。
+\begin{center}\includegraphics[width=.85\linewidth,height=.27\textheight,keepaspectratio]{figures/system.png}\end{center}
+\clearpage\section*{1.1 業務流程與系統架構}
+
+主辦建立場地、活動與時段，依序切換 Planning、Applying、Ready、Ongoing、Finished。可進行狀態可取消。攤商在報名期間申請，主辦審核並分配。Active 分配才能上架，商品必須屬相同品牌。Customer 預訂同攤位商品，攤商確認付款取貨後轉 Completed。歷史申請、訂單與分配以狀態保留。
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.3cm, every node/.style={draw,align=center,rounded corners=2pt,minimum height=1cm,font=\small}]
+\node (browser) {React + TypeScript\\多個獨立瀏覽器 context};
+\node[below=of browser] (api) {nginx / REST JSON\\FastAPI 認證與 A、B、C、D、E};
+\node[below left=1.4cm and .2cm of api] (pg) {SQLAlchemy 連線池\\PostgreSQL 17\\交易、庫存、角色};
+\node[below right=1.4cm and .2cm of api] (mongo) {共用 PyMongo client\\MongoDB 8.0.17\\搜尋、瀏覽、成功事件};
+\node[below=of pg] (expiry) {Order Expirer\\十分鐘逾時取消};
+\node[below=of mongo] (analysis) {Analysis / Benchmark\\分析者直接讀資料庫};
+\draw[-{Latex}] (browser)--node[right,draw=none]{HTTP API}(api);
+\draw[-{Latex}] (api)--(pg);\draw[-{Latex}] (api)--(mongo);
+\draw[-{Latex}] (expiry)--(pg);\draw[-{Latex}] (analysis)--(mongo);
+\draw[-{Latex}] (analysis)--(pg);
+\end{tikzpicture}
+\end{center}
+Cookie 為 HttpOnly、SameSite=Lax，伺服器以摘要保存登入 session，停用或改密碼會撤銷。寫入驗證來源，SQL 使用綁定參數。瀏覽器不直接連到資料庫，MongoDB 亦未對外開 port。
+
+前端以米白底色與共用版型組成，公開市集提供搜尋、詳情和商品預訂。會員、攤商、工作人員與主辦工作區分別呈現本人授權的操作，所有資料經 API 寫入。
+
+
+\clearpage\section*{2.1 ER Diagram：會員與活動}
+課堂 ER 符號沿用提案，矩形為實體、菱形為關係、橢圓為屬性，主鍵有底線。分圖的相同實體代表同一張表。
+\begin{center}\resizebox{.94\linewidth}{!}{\input{../market_proposal/figures/er_accounts.tex}}\end{center}
+\begin{center}\resizebox{.94\linewidth}{!}{\input{../market_proposal/figures/er_events.tex}}\end{center}
+
+
+\clearpage\section*{2.1 ER Diagram：攤位與商品}
+課堂 ER 符號沿用提案，矩形為實體、菱形為關係、橢圓為屬性，主鍵有底線。分圖的相同實體代表同一張表。
+\begin{center}\resizebox{.94\linewidth}{!}{\input{../market_proposal/figures/er_registration.tex}}\end{center}
+\begin{center}\resizebox{.94\linewidth}{!}{\input{../market_proposal/figures/er_products.tex}}\end{center}
+
+
+\clearpage\section*{2.1 ER Diagram：交易與營運}
+課堂 ER 符號沿用提案，矩形為實體、菱形為關係、橢圓為屬性，主鍵有底線。分圖的相同實體代表同一張表。
+\begin{center}\resizebox{.94\linewidth}{!}{\input{../market_proposal/figures/er_sales.tex}}\end{center}
+\begin{center}\resizebox{.94\linewidth}{!}{\input{../market_proposal/figures/er_resources.tex}}\end{center}
+
+
+\clearpage\section*{2.2 Relational Schema Diagram}
+業務表共 19 張。FK 的 ON DELETE、ON UPDATE 皆 RESTRICT，保留被交易參考的歷史資料。圖中的欄位名稱對應實作 snake\_case。
+\begin{center}\resizebox{\linewidth}{!}{\input{../market_proposal/figures/schema_registration.tex}}\end{center}
+技術表 auth\_session 另存 token 摘要、user\_id 與 expires\_at，alembic\_version 保存目前 revision。MongoDB 文件以 event\_id 與 UTC timestamp 識別事件，沒有關聯式 FK。
+
+\clearpage\section*{2.2 Relational Schema Diagram}
+業務表共 19 張。FK 的 ON DELETE、ON UPDATE 皆 RESTRICT，保留被交易參考的歷史資料。圖中的欄位名稱對應實作 snake\_case。
+\begin{center}\resizebox{\linewidth}{!}{\input{../market_proposal/figures/schema_sales_resources.tex}}\end{center}
+技術表 auth\_session 另存 token 摘要、user\_id 與 expires\_at，alembic\_version 保存目前 revision。MongoDB 文件以 event\_id 與 UTC timestamp 識別事件，沒有關聯式 FK。
+
+\clearpage\section*{2.3 Data Dictionary}
+欄位除明列 NULL 外皆 NOT NULL。所有 FK 的 ON UPDATE 與 ON DELETE 為 RESTRICT。金額 numeric 排除負數及 NaN。
+\subsection*{APP\_USER 使用者}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+user\_\allowbreak id & 使用者代號 & bigint & PK & 自動產生 \\
+user\_\allowbreak name & 使用者姓名 & varchar(50) &  & 非空白 \\
+email & 登入信箱 & varchar(100) & UQ & 忽略大小寫後唯一 \\
+password\_\allowbreak hash & 密碼雜湊 & varchar(255) &  & 僅保存雜湊值 \\
+status & 帳號狀態 & varchar(15) &  & Active, Inactive \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{USER\_ROLE 使用者角色}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+user\_\allowbreak id & 使用者代號 & bigint & PK, FK APP\_\allowbreak USER &  \\
+role & 角色名稱 & varchar(20) & PK & Customer, Vendor, Staff, Organizer \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{VENDOR\_PROFILE 攤商品牌}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+vendor\_\allowbreak id & 攤商代號 & bigint & PK & 自動產生 \\
+user\_\allowbreak id & 帳號擁有者 & bigint & FK APP\_\allowbreak USER, UQ &  \\
+brand\_\allowbreak name & 品牌名稱 & varchar(50) &  & 非空白 \\
+description & 品牌介紹 & varchar(500) &  & NULL \\
+phone & 聯絡電話 & varchar(20) &  & 非空白 \\
+status & 攤商狀態 & varchar(15) &  & Active, Inactive \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{VENUE 活動場地}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+venue\_\allowbreak id & 場地代號 & bigint & PK & 自動產生 \\
+venue\_\allowbreak name & 場地名稱 & varchar(100) &  & 非空白 \\
+postal\_\allowbreak code & 郵遞區號 & varchar(6) &  & NULL \\
+address & 場地地址 & varchar(200) &  & 非空白 \\
+status & 場地狀態 & varchar(15) &  & Active, Inactive \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{MARKET\_EVENT 市集活動}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+market\_\allowbreak id & 市集代號 & bigint & PK & 自動產生 \\
+venue\_\allowbreak id & 舉辦場地 & bigint & FK VENUE &  \\
+market\_\allowbreak name & 市集名稱 & varchar(100) &  & 非空白 \\
+description & 活動介紹 & varchar(1000) &  & NULL \\
+start\_\allowbreak date & 活動開始日 & date &  &  \\
+end\_\allowbreak date & 活動結束日 & date &  & 不早於 Start\_\allowbreak date \\
+application\_\allowbreak start & 開放申請時間 & timestamptz &  &  \\
+application\_\allowbreak end & 申請截止時間 & timestamptz &  & 不早於 Application\_\allowbreak start \\
+status & 市集狀態 & varchar(20) &  & Planning, Applying, Ready, Ongoing, Finished, Cancelled \\
+\bottomrule\end{tabularx}\par\smallskip}
+
+
+\clearpage\section*{2.3 Data Dictionary}
+欄位除明列 NULL 外皆 NOT NULL。所有 FK 的 ON UPDATE 與 ON DELETE 為 RESTRICT。金額 numeric 排除負數及 NaN。
+\subsection*{EVENT\_SESSION 市集營業時段}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+session\_\allowbreak id & 時段代號 & bigint & PK & 自動產生 \\
+market\_\allowbreak id & 所屬市集 & bigint & FK MARKET\_\allowbreak EVENT &  \\
+session\_\allowbreak date & 營業日期 & date &  &  \\
+start\_\allowbreak time & 開始時間 & time &  &  \\
+end\_\allowbreak time & 結束時間 & time &  & 大於 Start\_\allowbreak time \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{BOOTH 市集實體攤位}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+booth\_\allowbreak id & 攤位代號 & bigint & PK & 自動產生 \\
+market\_\allowbreak id & 所屬市集 & bigint & FK MARKET\_\allowbreak EVENT & UQ(Market\_\allowbreak id, Booth\_\allowbreak no) \\
+booth\_\allowbreak no & 市集內攤位編號 & varchar(20) &  & 非空白 \\
+area & 所在區域 & varchar(50) &  & NULL \\
+rental\_\allowbreak fee & 整場市集租金 & numeric(10,2) &  & 大於等於 0 \\
+status & 是否可供使用 & varchar(15) &  & Open, Closed \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{BOOTH\_APPLICATION 攤商申請}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+application\_\allowbreak id & 申請代號 & bigint & PK & 自動產生 \\
+vendor\_\allowbreak id & 申請攤商 & bigint & FK VENDOR\_\allowbreak PROFILE & UQ(Vendor\_\allowbreak id, Market\_\allowbreak id) \\
+market\_\allowbreak id & 申請市集 & bigint & FK MARKET\_\allowbreak EVENT &  \\
+apply\_\allowbreak time & 申請送出時間 & timestamptz &  &  \\
+application\_\allowbreak note & 申請說明與需求 & varchar(500) &  & NULL \\
+status & 審核狀態 & varchar(20) &  & Pending, Approved, Waitlisted, Rejected, Cancelled \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{BOOTH\_ASSIGNMENT 實際攤位分配}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+assignment\_\allowbreak id & 分配紀錄代號 & bigint & PK & 自動產生 \\
+application\_\allowbreak id & 對應申請 & bigint & FK BOOTH\_\allowbreak APPLICATION & Active 時唯一 \\
+booth\_\allowbreak id & 分配的實體攤位 & bigint & FK BOOTH & Active 時唯一 \\
+assigned\_\allowbreak time & 分配時間 & timestamptz &  &  \\
+status & 分配狀態 & varchar(15) &  & Active, Cancelled \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{PRODUCT\_CATEGORY 商品分類}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+category\_\allowbreak id & 分類代號 & bigint & PK & 自動產生 \\
+category\_\allowbreak name & 分類名稱 & varchar(50) & UQ & 非空白 \\
+\bottomrule\end{tabularx}\par\smallskip}
+
+
+\clearpage\section*{2.3 Data Dictionary}
+欄位除明列 NULL 外皆 NOT NULL。所有 FK 的 ON UPDATE 與 ON DELETE 為 RESTRICT。金額 numeric 排除負數及 NaN。
+\subsection*{PRODUCT 商品主檔}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+product\_\allowbreak id & 商品代號 & bigint & PK & 自動產生 \\
+vendor\_\allowbreak id & 所屬攤商 & bigint & FK VENDOR\_\allowbreak PROFILE &  \\
+category\_\allowbreak id & 商品分類 & bigint & FK PRODUCT\_\allowbreak CATEGORY &  \\
+product\_\allowbreak name & 商品名稱 & varchar(100) &  & 非空白 \\
+description & 商品說明 & varchar(500) &  & NULL \\
+base\_\allowbreak price & 建議基本售價 & numeric(10,2) &  & 大於等於 0 \\
+status & 商品狀態 & varchar(15) &  & Active, Inactive \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{INVENTORY 每次設攤的商品與庫存}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+assignment\_\allowbreak id & 攤位分配代號 & bigint & PK, FK BOOTH\_\allowbreak ASSIGNMENT &  \\
+product\_\allowbreak id & 商品代號 & bigint & PK, FK PRODUCT &  \\
+stocked\_\allowbreak qty & 累計備貨量 & integer &  & 大於等於 0 \\
+remaining\_\allowbreak qty & 目前可售量 & integer &  & 0 至 Stocked\_\allowbreak qty \\
+selling\_\allowbreak price & 此場市集售價 & numeric(10,2) &  & 大於等於 0 \\
+status & 此場商品上架狀態 & varchar(15) &  & OnSale, OffSale \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{CUSTOMER\_ORDER 單一攤位訂單}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+order\_\allowbreak id & 訂單代號 & bigint & PK & 自動產生 \\
+user\_\allowbreak id & 購買者 & bigint & FK APP\_\allowbreak USER &  \\
+assignment\_\allowbreak id & 購買的攤位分配 & bigint & FK BOOTH\_\allowbreak ASSIGNMENT &  \\
+order\_\allowbreak time & 建立時間 & timestamptz &  &  \\
+completed\_\allowbreak time & 訂單完成時間 & timestamptz &  & Completed 時必填，其餘為 NULL \\
+cancelled\_\allowbreak time & 訂單取消時間 & timestamptz &  & Cancelled 時必填，其餘為 NULL \\
+status & 訂單狀態 & varchar(15) &  & Pending, Completed, Cancelled \\
+total\_\allowbreak amount & 成交總金額 & numeric(12,2) &  & 大於等於 0 \\
+request\_\allowbreak token & 送單識別碼 & uuid &  & UQ(User\_\allowbreak id, Request\_\allowbreak token) \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{ORDER\_ITEM 訂單商品明細}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+order\_\allowbreak id & 訂單代號 & bigint & PK, FK CUSTOMER\_\allowbreak ORDER &  \\
+product\_\allowbreak id & 成交商品 & bigint & PK, FK PRODUCT &  \\
+unit\_\allowbreak price & 當時成交單價 & numeric(10,2) &  & 大於等於 0 \\
+qty & 購買數量 & integer &  & 大於 0 \\
+\bottomrule\end{tabularx}\par\smallskip}
+
+
+\clearpage\section*{2.3 Data Dictionary}
+欄位除明列 NULL 外皆 NOT NULL。所有 FK 的 ON UPDATE 與 ON DELETE 為 RESTRICT。金額 numeric 排除負數及 NaN。
+\subsection*{SPONSOR 贊助廠商}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+sponsor\_\allowbreak id & 贊助商代號 & bigint & PK & 自動產生 \\
+sponsor\_\allowbreak name & 贊助商名稱 & varchar(100) &  & 非空白 \\
+contact\_\allowbreak name & 聯絡人 & varchar(50) &  & NULL \\
+phone & 聯絡電話 & varchar(20) &  & NULL \\
+email & 聯絡信箱 & varchar(100) &  & NULL \\
+status & 贊助商狀態 & varchar(15) &  & Active, Inactive \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{EVENT\_SPONSOR 市集贊助}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+market\_\allowbreak id & 受贊助市集 & bigint & PK, FK MARKET\_\allowbreak EVENT &  \\
+sponsor\_\allowbreak id & 贊助商 & bigint & PK, FK SPONSOR &  \\
+sponsor\_\allowbreak amount & 現金贊助金額 & numeric(12,2) &  & 大於等於 0，預設 0 \\
+sponsor\_\allowbreak content & 實物或其他贊助 & varchar(500) &  & NULL \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{STAFF\_ASSIGNMENT 市集工作人員}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+market\_\allowbreak id & 所屬市集 & bigint & PK, FK MARKET\_\allowbreak EVENT &  \\
+user\_\allowbreak id & 工作人員帳號 & bigint & PK, FK APP\_\allowbreak USER &  \\
+duty & 該場工作內容 & varchar(100) &  & 非空白 \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{EQUIPMENT 共用器材}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+equipment\_\allowbreak id & 器材種類代號 & bigint & PK & 自動產生 \\
+equipment\_\allowbreak name & 器材名稱 & varchar(100) &  & 非空白 \\
+total\_\allowbreak qty & 可調度總數量 & integer &  & 大於等於 0 \\
+status & 器材狀態 & varchar(15) &  & Active, Inactive \\
+\bottomrule\end{tabularx}\par\smallskip}
+\subsection*{EVENT\_EQUIPMENT 市集器材配置}
+{\fontsize{7.4}{9}\selectfont
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{p{3cm}p{2.1cm}p{2cm}p{2.3cm}Y}\toprule 欄位 & 意義 & 型別 & 鍵 & 預設／值域／限制 \\\midrule
+market\_\allowbreak id & 配置市集 & bigint & PK, FK MARKET\_\allowbreak EVENT &  \\
+equipment\_\allowbreak id & 器材種類 & bigint & PK, FK EQUIPMENT &  \\
+qty & 整場配置數量 & integer &  & 大於 0 \\
+\bottomrule\end{tabularx}\par\smallskip}
+
+\subsection*{技術表}
+\small auth\_session 的 token\_digest 為 varchar(64) PK，user\_id 為 bigint FK 指向 app\_user，expires\_at 為 timestamptz，三者均 NOT NULL。登入摘要與到期時間支援撤銷及清理，FK 為 RESTRICT。alembic\_version 的 version\_num 為 varchar(32) PK、NOT NULL，用於遷移版本，兩者均不列入 19 張業務表。\normalsize
+
+
+\clearpage\section*{2.4 正規化、限制與歷史策略}
+
+\textbf{1NF 與候選鍵。}使用者角色獨立為 user\_role，營業時段獨立 event\_session。單欄代號為各實體的候選鍵。vendor\_profile 的 user\_id 也是候選鍵。booth 的 (market\_id,booth\_no)、booth\_application 的 (vendor\_id,market\_id)、customer\_order 的 (user\_id,request\_token) 也是候選鍵，email 的唯一性按 lower(email) 定義。
+
+\textbf{2NF 與 3NF。}inventory 的 (assignment\_id,product\_id) 決定 stocked\_qty、remaining\_qty、selling\_price 與狀態，單一商品不能決定當場所售價格。order\_item 的 (order\_id,product\_id) 決定單價快照與數量。event\_sponsor、staff\_assignment、event\_equipment 的數量、內容或職務均屬整個關係，未將品牌或場地名稱重複存在交易明細。
+
+product\_category 的 category\_name 也是候選鍵。event\_session 的 (market\_id,session\_date,start\_time) 為額外候選鍵。其餘單欄主鍵均決定該表其餘屬性，關係表的全部複合主鍵決定其非鍵屬性。user\_role 只有兩個鍵屬性。
+
+\textbf{BCNF 與 4NF。}依本次明定業務語意，多數單表的非平凡 FD 由候選鍵決定。角色集合被拆為獨立關係，沒有把一個會員的不同角色與品牌／訂單組成笛卡兒積。沒有證據支持其他獨立非平凡 MVD，故限定於目前已明定的相依關係判讀，未對未知規則無條件宣稱 4NF。
+
+\textbf{冗餘取捨。}total\_amount 是跨明細可推導的聚合，remaining\_qty 是備貨減去 Pending 與 Completed 的數量。它們使下單與列表能快速查驗，必須靠同一交易和資料品質腳本維持一致。成交 unit\_price 是歷史事實，商品後來改價不應改寫該快照。狀態依附相應實體或關係，屬於正常非鍵屬性。
+
+\textbf{條件唯一與日期。}booth\_assignment 的 application\_id、booth\_id 只在 Active 時分別唯一，取消後的新分配以新主鍵保留歷史。這是狀態條件下的限制，無法作全表一般 FD。場地日期 daterange 排斥重疊，時段用 tsrange 防重疊，trigger 重驗活動日期與申請截止。Completed／Cancelled 各自必須有對應時間，且不早於下單時間。
+
+\textbf{刪除與權限。}交易、會員與商品以取消或停用保留，FK RESTRICT 阻止連帶破壞。D 的尚可編輯配置關係可解除，已結束的配置供查詢。密碼使用 Argon2id，角色在每次受保護操作中查 PostgreSQL，Vendor 僅能處理自己的分配和商品。
+
+
+\clearpage\section*{3.1 使用者功能與實際 SQL}
+等價 SQL 使用綁定參數，角色與狀態由同一 Session 驗證。以下步驟在各 API 的交易中一起完成，錯誤時 rollback。完整服務位置與前置驗證見 docs/functional-sql.md。
+\subsection*{公開市集搜尋}
+日期篩選採交集，訪客排除 Planning，列表分頁另查總筆數。
+\begin{lstlisting}
+SELECT m.*,v.venue_name FROM market_event m JOIN venue v USING(venue_id)
+WHERE m.status <> 'Planning'
+  AND m.end_date >= :date_from AND m.start_date <= :date_to
+  AND (m.market_name ILIKE :keyword OR v.venue_name ILIKE :keyword)
+ORDER BY m.start_date,m.market_id LIMIT :page_size OFFSET :offset;
+\end{lstlisting}
+\subsection*{Vendor 申請市集}
+持市集鎖驗證 Applying 與申請期間，品牌從登入者追溯；同品牌同場衝突回 409。
+\begin{lstlisting}
+SELECT * FROM market_event WHERE market_id=:market_id FOR UPDATE;
+SELECT vendor_id FROM vendor_profile WHERE user_id=:user_id AND status='Active';
+INSERT INTO booth_application(vendor_id,market_id,application_note)
+VALUES(:vendor_id,:market_id,:note) RETURNING application_id;
+\end{lstlisting}
+\subsection*{Organizer 核准後分配}
+依市集、申請、攤位取鎖，持鎖後驗 Approved、Open 及同場；條件唯一索引保護最後防線。
+\begin{lstlisting}
+SELECT * FROM market_event WHERE market_id=:market_id FOR UPDATE;
+SELECT * FROM booth_application WHERE application_id=:application_id FOR UPDATE;
+SELECT * FROM booth WHERE booth_id=:booth_id FOR UPDATE;
+SELECT * FROM booth_assignment
+WHERE status='Active' AND (application_id=:application_id OR booth_id=:booth_id);
+INSERT INTO booth_assignment(application_id,booth_id)
+VALUES(:application_id,:booth_id) RETURNING assignment_id;
+\end{lstlisting}
+\subsection*{Customer 下單與扣庫存}
+先驗 request\_token，再依市集、分配、庫存排序取鎖。持鎖驗營業時段與餘量，明細快照和總額一起 commit。
+\begin{lstlisting}
+SELECT * FROM customer_order WHERE user_id=:user_id AND request_token=:token;
+SELECT * FROM market_event WHERE market_id=:market_id FOR SHARE;
+SELECT * FROM booth_assignment WHERE assignment_id=:assignment_id FOR UPDATE;
+SELECT * FROM inventory WHERE assignment_id=:assignment_id
+AND product_id=ANY(:product_ids) ORDER BY product_id FOR UPDATE;
+INSERT INTO customer_order(user_id,assignment_id,request_token,order_time,total_amount)
+VALUES(:user_id,:assignment_id,:token,:now,0) RETURNING order_id;
+INSERT INTO order_item(order_id,product_id,unit_price,qty)
+VALUES(:order_id,:product_id,:selling_price,:qty);
+UPDATE inventory SET remaining_qty=remaining_qty-:qty
+WHERE assignment_id=:assignment_id AND product_id=:product_id;
+UPDATE customer_order SET total_amount=:calculated_total WHERE order_id=:order_id;
+\end{lstlisting}
+
+
+\clearpage\section*{3.1 使用者功能與實際 SQL}
+等價 SQL 使用綁定參數，角色與狀態由同一 Session 驗證。以下步驟在各 API 的交易中一起完成，錯誤時 rollback。完整服務位置與前置驗證見 docs/functional-sql.md。
+\subsection*{取消及庫存回補}
+先鎖市集、分配、訂單與庫存，只對 Pending 改終態和回補，重送保留原時間。
+\begin{lstlisting}
+SELECT * FROM customer_order WHERE order_id=:order_id FOR UPDATE;
+SELECT product_id,qty FROM order_item WHERE order_id=:order_id ORDER BY product_id;
+SELECT * FROM inventory WHERE assignment_id=:assignment_id
+AND product_id=ANY(:product_ids) ORDER BY product_id FOR UPDATE;
+UPDATE customer_order SET status='Cancelled',cancelled_time=:now
+WHERE order_id=:order_id AND status='Pending';
+UPDATE inventory SET remaining_qty=remaining_qty+:qty
+WHERE assignment_id=:assignment_id AND product_id=:product_id;
+\end{lstlisting}
+\subsection*{Vendor 確認付款取貨}
+持鎖以資料庫時間重核十分鐘期限；逾時先取消回補，Completed 再送回原訂單。
+\begin{lstlisting}
+SELECT * FROM customer_order WHERE order_id=:order_id FOR UPDATE;
+SELECT clock_timestamp();
+UPDATE customer_order SET status='Completed',completed_time=:now
+WHERE order_id=:order_id AND status='Pending';
+\end{lstlisting}
+\subsection*{Organizer 配置器材}
+先鎖市集與器材，再依日期區間掃描最大同日需求。超容量回 409，整筆 rollback。
+\begin{lstlisting}
+SELECT * FROM market_event WHERE market_id=:market_id FOR UPDATE;
+SELECT * FROM equipment WHERE equipment_id=:equipment_id FOR UPDATE;
+SELECT m.start_date,m.end_date,e.qty FROM event_equipment e
+JOIN market_event m USING(market_id)
+WHERE equipment_id=:equipment_id AND m.status<>'Cancelled';
+INSERT INTO event_equipment(market_id,equipment_id,qty)
+VALUES(:market_id,:equipment_id,:qty)
+ON CONFLICT(market_id,equipment_id) DO UPDATE SET qty=excluded.qty;
+\end{lstlisting}
+\subsection*{背景逾時取消}
+候選列仍需按市集、分配、訂單重鎖後核對。C 的共同取消函式在同交易回補，MongoDB 成功事件另於 commit 後記錄。
+\begin{lstlisting}
+SELECT order_id,assignment_id FROM customer_order
+WHERE status='Pending' AND order_time < clock_timestamp()-interval '10 minutes'
+ORDER BY assignment_id,order_id;
+\end{lstlisting}
+
+
+\clearpage\section*{3.2 營運分析與實測結果}
+資料中金額僅計 Completed。以下查詢實際在展示資料庫成功執行，CSV、JSON 保存在 analysis/results。
+\subsection*{Q01\_market\_performance}
+\begin{lstlisting}
+WITH sales AS (
+ SELECT b.market_id, count(*) AS orders, sum(o.total_amount) AS revenue,
+ count(DISTINCT o.user_id) AS buyers
+ FROM customer_order o JOIN booth_assignment a USING(assignment_id) JOIN booth b USING(booth_id)
+ WHERE o.status='Completed' GROUP BY b.market_id
+), capacity AS (
+ SELECT b.market_id, count(*) AS booths, count(a.assignment_id) AS assigned
+ FROM booth b LEFT JOIN booth_assignment a ON a.booth_id=b.booth_id AND a.status='Active'
+ GROUP BY b.market_id
+)
+SELECT m.market_id,m.market_name,m.venue_id,m.start_date,coalesce(s.orders,0) AS completed_orders,
+ coalesce(s.revenue,0) AS revenue, round(s.revenue/nullif(s.orders,0),2) AS basket,
+ coalesce(s.buyers,0) AS buyers, c.booths,c.assigned,
+ round(100.0*c.assigned/nullif(c.booths,0),2) AS utilization_pct,
+ round(100.0*(s.revenue/NULLIF(lag(s.revenue) OVER(PARTITION BY m.venue_id ORDER BY m.start_date,m.market_id),0)-1),2) AS venue_growth_pct
+FROM market_event m LEFT JOIN sales s USING(market_id) LEFT JOIN capacity c USING(market_id)
+ORDER BY revenue DESC,m.market_id;
+\end{lstlisting}
+結果共 108 列，首列摘要為 {'market\_id': 78, 'market\_name': '資料實驗集 full 071', 'venue\_id': 15, 'start\_date': '2025-01-18', 'completed\_orders': 1759, 'revenue': '1584390.00', 'basket': '900.73', 'buyers': 770, 'booths': 10, 'assigned': 10, 'utilization\_pct': '100.00', 'venue\_growth\_pct': '178.78'}。
+\subsection*{Q02\_product\_ranking}
+\begin{lstlisting}
+WITH sales AS (
+ SELECT p.category_id,p.product_id,p.product_name,sum(i.qty) AS qty,sum(i.qty*i.unit_price) AS revenue
+ FROM order_item i JOIN customer_order o USING(order_id) JOIN product p USING(product_id)
+ WHERE o.status='Completed' GROUP BY p.category_id,p.product_id,p.product_name
+)
+SELECT c.category_name,s.*,rank() OVER(PARTITION BY s.category_id ORDER BY revenue DESC) AS category_rank,
+ round(100.0*revenue/nullif(sum(revenue) OVER(),0),3) AS total_share_pct
+FROM sales s JOIN product_category c USING(category_id) ORDER BY revenue DESC,product_id;
+\end{lstlisting}
+結果共 1501 列，首列摘要為 {'category\_name': '實驗分類 陶器', 'category\_id': 5, 'product\_id': 305, 'product\_name': '合成商品 32-3', 'qty': 510, 'revenue': '233580.00', 'category\_rank': 1, 'total\_share\_pct': '0.306'}。
+\subsection*{Q03\_booth\_utilization}
+\begin{lstlisting}
+WITH sales AS (
+ SELECT assignment_id,sum(total_amount) AS revenue FROM customer_order WHERE status='Completed' GROUP BY assignment_id
+)
+SELECT b.market_id,count(*) AS physical_booths,count(a.assignment_id) AS active_booths,
+ round(100.0*count(a.assignment_id)/nullif(count(*),0),2) AS allocated_pct,
+ round(coalesce(sum(s.revenue),0)/nullif(count(a.assignment_id),0),2) AS revenue_per_active_booth,
+ count(*) FILTER(WHERE a.assignment_id IS NOT NULL AND s.assignment_id IS NULL) AS zero_sales_booths
+FROM booth b LEFT JOIN booth_assignment a ON a.booth_id=b.booth_id AND a.status='Active'
+ LEFT JOIN sales s USING(assignment_id) GROUP BY b.market_id ORDER BY b.market_id;
+\end{lstlisting}
+結果共 103 列，首列摘要為 {'market\_id': 4, 'physical\_booths': 1, 'active\_booths': 1, 'allocated\_pct': '100.00', 'revenue\_per\_active\_booth': '150.00', 'zero\_sales\_booths': 0}。
+
+
+\clearpage\section*{3.2 營運分析與實測結果}
+資料中金額僅計 Completed。以下查詢實際在展示資料庫成功執行，CSV、JSON 保存在 analysis/results。
+\subsection*{Q04\_hourly\_orders}
+\begin{lstlisting}
+SELECT extract(isodow FROM order_time AT TIME ZONE 'Asia/Taipei') AS weekday,
+ extract(hour FROM order_time AT TIME ZONE 'Asia/Taipei') AS hour,count(*) AS orders,
+ sum(total_amount) FILTER(WHERE status='Completed') AS revenue,
+ round(100.0*count(*) FILTER(WHERE status='Completed')/count(*),2) AS completed_pct,
+ round(100.0*count(*) FILTER(WHERE status='Cancelled')/count(*),2) AS cancelled_pct
+FROM customer_order GROUP BY 1,2 ORDER BY 1,2;
+\end{lstlisting}
+結果共 17 列，首列摘要為 {'weekday': '5', 'hour': '10', 'orders': 1, 'revenue': '150.00', 'completed\_pct': '100.00', 'cancelled\_pct': '0.00'}。
+\subsection*{Q05\_customer\_rfm}
+\begin{lstlisting}
+WITH activity AS (
+ SELECT user_id,count(*) AS frequency,sum(total_amount) AS monetary,max(completed_time) AS latest
+ FROM customer_order WHERE status='Completed' GROUP BY user_id
+)
+SELECT *,ntile(4) OVER(ORDER BY monetary,user_id) AS monetary_quartile,
+ ntile(4) OVER(ORDER BY frequency,user_id) AS frequency_quartile,
+ round(100.0*monetary/sum(monetary) OVER(),3) AS revenue_share_pct,
+ (max(latest) OVER() AT TIME ZONE 'Asia/Taipei')::date-(latest AT TIME ZONE 'Asia/Taipei')::date AS days_since_last_in_dataset
+FROM activity ORDER BY monetary DESC,user_id;
+\end{lstlisting}
+結果共 4998 列，首列摘要為 {'user\_id': 36, 'frequency': 2407, 'monetary': '2069558.00', 'latest': '2025-01-26 09:18:00+00:00', 'monetary\_quartile': 4, 'frequency\_quartile': 4, 'revenue\_share\_pct': '2.710', 'days\_since\_last\_in\_dataset': 663}。
+
+
+\clearpage\section*{3.3 NoSQL 與跨資料庫分析}
+Q06 按搜尋字詞彙總次數、distinct session 與零結果比，供招商及搜尋改善。Q07 把 BSON UTC 時間以 Asia/Taipei 轉成星期與小時，決定通知或維護時段。
+\begin{lstlisting}
+[
+  {"$match": {"action": {"$in": ["search_product", "search_market"]}}},
+  {"$group": {"_id": "$keyword", "searches": {"$sum": 1}, "sessions": {"$addToSet": "$session_id"}, "zero_results": {"$sum": {"$cond": [{"$eq": ["$result_count", 0]}, 1, 0]}}}},
+  {"$project": {"searches": 1, "unique_sessions": {"$size": "$sessions"}, "zero_results": 1, "zero_result_ratio": {"$divide": ["$zero_results", "$searches"]}}},
+  {"$sort": {"searches": -1, "_id": 1}}, {"$limit": 30}
+]
+\end{lstlisting}
+{'\_id': '芭樂', 'searches': 38814, 'zero\_results': 15592, 'unique\_sessions': 27988, 'zero\_result\_ratio': 0.40171072293502347}
+
+\begin{lstlisting}
+[
+  {"$group": {"_id": {"action": "$action", "weekday": {"$isoDayOfWeek": {"date": "$timestamp", "timezone": "Asia/Taipei"}}, "hour": {"$hour": {"date": "$timestamp", "timezone": "Asia/Taipei"}}}, "events": {"$sum": 1}}},
+  {"$sort": {"events": -1, "_id.action": 1, "_id.weekday": 1, "_id.hour": 1}}
+]
+\end{lstlisting}
+{'\_id': {'action': 'view\_product', 'weekday': 6, 'hour': 18}, 'events': 2795}
+
+Q08 先由 MongoDB 統計 2025 年 UTC 視窗的商品瀏覽次數，再以 PostgreSQL 的相同視窗 Completed 明細按商品計數，左連瀏覽結果。定義為完成訂單數除瀏覽事件數；沒有瀏覽的商品比值為 NULL。不同生成來源沒有使用者層級歸因，故只提供瀏覽成交比。結果為 1500 個商品。
+
+
+\clearpage\section*{3.4 Query Optimization 與 Indexing}
+相同資料集與參數，每種配置暖機一次，正式 EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) 五次。
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{Yrrr}\toprule 實驗 & 中位 ms & 平均 ms & 標準差 ms \\\midrule
+01\_correlated & 165.290 & 166.317 & 13.154 \\
+01\_grouped & 19.736 & 19.958 & 0.644 \\
+02\_existing\_keys & 0.906 & 0.944 & 0.114 \\
+02\_single & 1.022 & 1.030 & 0.124 \\
+02\_composite & 0.039 & 0.042 & 0.004 \\
+03\_baseline & 1.395 & 1.402 & 0.157 \\
+03\_covering & 0.037 & 0.039 & 0.004 \\
+03\_partial\_covering & 0.034 & 0.038 & 0.007 \\
+04\_optimizer & 61.076 & 61.845 & 2.561 \\
+04\_educational\_nestloop & 113.492 & 111.614 & 11.378 \\
+04\_educational\_hashjoin & 58.020 & 57.519 & 1.297 \\
+04\_educational\_mergejoin & 88.785 & 88.821 & 5.295 \\
+\bottomrule\end{tabularx}\par\smallskip
+\begin{center}\includegraphics[width=.85\linewidth,height=3.8cm,keepaspectratio]{figures/performance.png}\end{center}
+MongoDB 同一搜尋 aggregation 以 natural 與索引 hint 各實測五次，中位時間從 84 ms 降至 2 ms，documents examined 由 350,004 降為 1,471。兩種結果逐列相等，完整 executionStats 保存在 benchmark/results。
+相關子查詢與預先聚合經逐列相等驗證。高頻顧客依成交量最大選定，複合索引依 user\_id 篩選與 order\_time、order\_id 降冪排序，透過 0003 加到正式 schema。部分 covering 索引僅作實驗，保留在交易 rollback 中，避免額外寫入負擔。PK、UNIQUE 全程保留。低頻顧客的原有複合唯一鍵已可快速查找，高頻個案效益較顯著。
+JOIN 的預設 optimizer 與強制 Nested Loop、Hash、Merge 分別保存，強制項目為教學對照。原始計畫包含 actual rows、loops、Scan、Join 和 shared buffers，完整記錄在 benchmark/results。實驗環境為 Windows Docker Desktop Linux 容器，資料在 VM 快取中。
+
+
+\clearpage\section*{3.5 資料、交易與驗收}
+alembic\_version 共 1 筆。
+app\_user 共 5305 筆。
+auth\_session 共 4 筆。
+booth 共 1003 筆。
+booth\_application 共 1003 筆。
+booth\_assignment 共 1003 筆。
+customer\_order 共 100001 筆。
+equipment 共 1 筆。
+event\_equipment 共 1 筆。
+event\_session 共 110 筆。
+event\_sponsor 共 2 筆。
+inventory 共 5003 筆。
+market\_event 共 108 筆。
+order\_item 共 200011 筆。
+product 共 3003 筆。
+product\_category 共 8 筆。
+sponsor 共 2 筆。
+staff\_assignment 共 2 筆。
+user\_role 共 5608 筆。
+vendor\_profile 共 301 筆。
+venue 共 35 筆。
+
+MongoDB 合成行為共 350,000 筆。花博場地與地址參考農業部公開資料，所有交易、顧客、品牌與日期均合成。固定亂數種子及偏態分布避免完全均勻生成。資料品質腳本檢查金額、狀態時間、營業時段、庫存、分配、攤商、器材及 MongoDB 引用，第一輪皆零違規。
+
+下單鎖定市集 FOR SHARE、分配與按商品代號排序的庫存。取消或取貨再鎖訂單，A 的市集取消和 B 的分配取消接用 C 同一 Session。A 持市集 FOR UPDATE 後，D 在同交易中驗器材容量。相同資源依主鍵排序，降低反向鎖定造成的 deadlock。資料庫鎖於 commit／rollback 釋放。
+
+基準測試 81 項 PostgreSQL pytest、22 項 Chromium E2E 通過。追加 MongoDB 與固定資料分析後，全套 86 項 pytest 通過，涵蓋匿名、登入、BSON 時間、去重、拒絕偽造交易事件、MongoDB 離線仍成功下單、失敗訂單與完成事件。交易測試用獨立連線與 barrier／持鎖同步驗證最後一件商品、重送 token、取消與完成競爭、器材容量及整筆回滾。瀏覽器測試用多 context 同時送出，驗 201 與 409 並對帳成交。
+
+備份 pg\_dump 與 mongodump 分別保存交易及行為，SHA-256 與版本寫入 manifest。還原到全新的 PostgreSQL 與空 MongoDB namespace，重新執行品質與八項分析，筆數一致且 alembic check 沒有模型差異。auth\_session 的登入摘要從備份排除。
+
+
+\clearpage\section*{4 分工資訊與 5 個別心得}
+
+\par\smallskip\noindent\begin{tabularx}{\linewidth}{lY}\toprule 模組 & 工作及提交紀錄 \\\midrule
+A & 周世倫，帳號、多角色、場地、市集、時段、共用架構與首次交接。GitHub Alanchou888。\\
+B & 攤商、商品、申請、攤位與歷史分配。提交作者 Lynn903221，姓名對應待組員確認。\\
+C & 庫存、訂單、取貨、取消、逾時與 A/B 回呼。提交作者 wan，姓名對應待組員確認。\\
+D & 贊助、工作指派、器材容量、報表與跨模組整合。提交作者 LeoChou2005，姓名對應待組員確認。\\
+E 最終整合 & 本分支新增 MongoDB、資料生成、分析、效能量測、備份還原、文件與展示準備。\\\bottomrule
+\end{tabularx}\par\smallskip
+
+以上職責由實際 Git 紀錄與原分工文件核對。原提案四位組員姓名學號列於封面，B/C/D 的姓名與帳號對應以及實際共同貢獻請組員最後確認。
+
+\subsection*{周世倫 b13701136}
+待本人撰寫在架構、資料庫與整合中學到的內容及遇到的困難。
+\subsection*{周孟承 b13705051}
+待本人補入心得。
+\subsection*{陳允直 b13705054}
+待本人補入心得。
+\subsection*{黃妍僖 b13705057}
+待本人補入心得。
+
+\subsection*{展示影片及繳交}
+10 至 15 分鐘的旁白稿、時間表、操作手冊與問答放在 docs/final。由組員錄製真人講解、上傳 YouTube 後，補入封面連結。提交前核對 FINAL\_CHECKLIST.md，最後一次回歸結果與所有實測資料以分支檔案為準。
+
+
+\end{document}

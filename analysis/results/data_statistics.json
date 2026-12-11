@@ -1,0 +1,75 @@
+{
+  "postgresql": {
+    "alembic_version": 1,
+    "app_user": 5305,
+    "auth_session": 4,
+    "booth": 1003,
+    "booth_application": 1003,
+    "booth_assignment": 1003,
+    "customer_order": 100001,
+    "equipment": 1,
+    "event_equipment": 1,
+    "event_session": 110,
+    "event_sponsor": 2,
+    "inventory": 5003,
+    "market_event": 108,
+    "order_item": 200011,
+    "product": 3003,
+    "product_category": 8,
+    "sponsor": 2,
+    "staff_assignment": 2,
+    "user_role": 5608,
+    "vendor_profile": 301,
+    "venue": 35
+  },
+  "mongo": 350004,
+  "failures": {
+    "order_amount": 0,
+    "state_clock": 0,
+    "business_hours": 0,
+    "inventory": 0,
+    "vendor": 0,
+    "assignment": 0,
+    "duplicate_booths": 0,
+    "equipment": 0,
+    "unvalidated_fk": 0,
+    "mongo_market_id": 0,
+    "mongo_product_id": 0,
+    "mongo_vendor_id": 0,
+    "mongo_user_id": 0,
+    "mongo_category_id": 0
+  },
+  "indexes": [
+    {
+      "v": 2,
+      "key": {
+        "_id": 1
+      },
+      "name": "_id_"
+    },
+    {
+      "v": 2,
+      "key": {
+        "event_id": 1
+      },
+      "name": "event_id_1",
+      "unique": true
+    },
+    {
+      "v": 2,
+      "key": {
+        "action": 1,
+        "timestamp": 1
+      },
+      "name": "action_1_timestamp_1"
+    },
+    {
+      "v": 2,
+      "key": {
+        "product_id": 1,
+        "timestamp": 1
+      },
+      "name": "product_id_1_timestamp_1"
+    }
+  ]
+}

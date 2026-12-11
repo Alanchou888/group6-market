@@ -1,5 +1,7 @@
 # B、C、D 模組交接
 
+2026-12-11 更新。GitHub `main` 已整合 B、C、D，下文保留最初模組交接契約與開發提示作為歷史參考。最終整合分支 `feature/final-integration` 補上 E 模組與正式交付，最新實作和證據以根目錄 `FINAL_CHECKLIST.md` 為準。
+
 A 已提供 FastAPI、PostgreSQL 19 張業務表、會員角色、場地、市集與營業時段，以及 React 工作區。共用基礎來自 `feature/core-market`，Alembic 基準 head 是 `0002`。[A 模組驗收](acceptance-report.md)
 
 ## 每位組員的起點

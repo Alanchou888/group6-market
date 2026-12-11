@@ -1,4 +1,16 @@
 services:
+  mongo:
+    image: mongo:8.0.17
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-market}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?set MONGO_PASSWORD in .env}
+    volumes:
+      - market_mongo:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' --username \"$$MONGO_INITDB_ROOT_USERNAME\" --password \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
   db:
     image: postgres:17-alpine
     environment:
@@ -24,6 +36,10 @@ services:
       APP_ORIGINS: ${APP_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
       APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-false}
       DEMO_SEED: ${DEMO_SEED:-false}
+      MONGO_HOST: mongo
+      MONGO_USER: ${MONGO_USER:-market}
+      MONGO_PASSWORD: ${MONGO_PASSWORD:?set MONGO_PASSWORD in .env}
+      MONGO_DATABASE: ${MONGO_DATABASE:-market_behavior}
     depends_on:
       db:
         condition: service_healthy
@@ -69,3 +85,4 @@ services:
 
 volumes:
   market_pg:
+  market_mongo:

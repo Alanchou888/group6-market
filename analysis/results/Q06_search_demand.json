@@ -1,0 +1,44 @@
+[
+  {
+    "_id": "芭樂",
+    "searches": 38814,
+    "zero_results": 15592,
+    "unique_sessions": 27988,
+    "zero_result_ratio": 0.40171072293502347
+  },
+  {
+    "_id": "咖啡",
+    "searches": 31058,
+    "zero_results": 12533,
+    "unique_sessions": 23943,
+    "zero_result_ratio": 0.40353532101229955
+  },
+  {
+    "_id": "陶器",
+    "searches": 23442,
+    "zero_results": 9383,
+    "unique_sessions": 19207,
+    "zero_result_ratio": 0.4002644825526832
+  },
+  {
+    "_id": "無麩質",
+    "searches": 15642,
+    "zero_results": 6355,
+    "unique_sessions": 13683,
+    "zero_result_ratio": 0.40627796956910883
+  },
+  {
+    "_id": "手作",
+    "searches": 7826,
+    "zero_results": 3175,
+    "unique_sessions": 7303,
+    "zero_result_ratio": 0.4056989522105801
+  },
+  {
+    "_id": "",
+    "searches": 1,
+    "zero_results": 0,
+    "unique_sessions": 1,
+    "zero_result_ratio": 0.0
+  }
+]

@@ -1,0 +1,187 @@
+[
+  {
+    "tablename": "alembic_version",
+    "indexname": "alembic_version_pkc",
+    "indexdef": "CREATE UNIQUE INDEX alembic_version_pkc ON public.alembic_version USING btree (version_num)"
+  },
+  {
+    "tablename": "app_user",
+    "indexname": "pk_app_user",
+    "indexdef": "CREATE UNIQUE INDEX pk_app_user ON public.app_user USING btree (user_id)"
+  },
+  {
+    "tablename": "app_user",
+    "indexname": "uq_app_user_email_lower",
+    "indexdef": "CREATE UNIQUE INDEX uq_app_user_email_lower ON public.app_user USING btree (lower((email)::text))"
+  },
+  {
+    "tablename": "auth_session",
+    "indexname": "ix_auth_session_expires_at",
+    "indexdef": "CREATE INDEX ix_auth_session_expires_at ON public.auth_session USING btree (expires_at)"
+  },
+  {
+    "tablename": "auth_session",
+    "indexname": "ix_auth_session_user_id",
+    "indexdef": "CREATE INDEX ix_auth_session_user_id ON public.auth_session USING btree (user_id)"
+  },
+  {
+    "tablename": "auth_session",
+    "indexname": "pk_auth_session",
+    "indexdef": "CREATE UNIQUE INDEX pk_auth_session ON public.auth_session USING btree (token_digest)"
+  },
+  {
+    "tablename": "booth",
+    "indexname": "pk_booth",
+    "indexdef": "CREATE UNIQUE INDEX pk_booth ON public.booth USING btree (booth_id)"
+  },
+  {
+    "tablename": "booth",
+    "indexname": "uq_booth_market_id_booth_no",
+    "indexdef": "CREATE UNIQUE INDEX uq_booth_market_id_booth_no ON public.booth USING btree (market_id, booth_no)"
+  },
+  {
+    "tablename": "booth_application",
+    "indexname": "pk_booth_application",
+    "indexdef": "CREATE UNIQUE INDEX pk_booth_application ON public.booth_application USING btree (application_id)"
+  },
+  {
+    "tablename": "booth_application",
+    "indexname": "uq_booth_application_vendor_id_market_id",
+    "indexdef": "CREATE UNIQUE INDEX uq_booth_application_vendor_id_market_id ON public.booth_application USING btree (vendor_id, market_id)"
+  },
+  {
+    "tablename": "booth_assignment",
+    "indexname": "ix_booth_assignment_booth_id",
+    "indexdef": "CREATE INDEX ix_booth_assignment_booth_id ON public.booth_assignment USING btree (booth_id)"
+  },
+  {
+    "tablename": "booth_assignment",
+    "indexname": "pk_booth_assignment",
+    "indexdef": "CREATE UNIQUE INDEX pk_booth_assignment ON public.booth_assignment USING btree (assignment_id)"
+  },
+  {
+    "tablename": "booth_assignment",
+    "indexname": "uq_booth_assignment_active_application",
+    "indexdef": "CREATE UNIQUE INDEX uq_booth_assignment_active_application ON public.booth_assignment USING btree (application_id) WHERE ((status)::text = 'Active'::text)"
+  },
+  {
+    "tablename": "booth_assignment",
+    "indexname": "uq_booth_assignment_active_booth",
+    "indexdef": "CREATE UNIQUE INDEX uq_booth_assignment_active_booth ON public.booth_assignment USING btree (booth_id) WHERE ((status)::text = 'Active'::text)"
+  },
+  {
+    "tablename": "customer_order",
+    "indexname": "ix_customer_order_assignment_time",
+    "indexdef": "CREATE INDEX ix_customer_order_assignment_time ON public.customer_order USING btree (assignment_id, order_time)"
+  },
+  {
+    "tablename": "customer_order",
+    "indexname": "pk_customer_order",
+    "indexdef": "CREATE UNIQUE INDEX pk_customer_order ON public.customer_order USING btree (order_id)"
+  },
+  {
+    "tablename": "customer_order",
+    "indexname": "uq_customer_order_user_id_request_token",
+    "indexdef": "CREATE UNIQUE INDEX uq_customer_order_user_id_request_token ON public.customer_order USING btree (user_id, request_token)"
+  },
+  {
+    "tablename": "equipment",
+    "indexname": "pk_equipment",
+    "indexdef": "CREATE UNIQUE INDEX pk_equipment ON public.equipment USING btree (equipment_id)"
+  },
+  {
+    "tablename": "event_equipment",
+    "indexname": "pk_event_equipment",
+    "indexdef": "CREATE UNIQUE INDEX pk_event_equipment ON public.event_equipment USING btree (market_id, equipment_id)"
+  },
+  {
+    "tablename": "event_session",
+    "indexname": "ex_event_session_market_time",
+    "indexdef": "CREATE INDEX ex_event_session_market_time ON public.event_session USING gist (market_id, tsrange((session_date + start_time), (session_date + end_time), '[)'::text))"
+  },
+  {
+    "tablename": "event_session",
+    "indexname": "pk_event_session",
+    "indexdef": "CREATE UNIQUE INDEX pk_event_session ON public.event_session USING btree (session_id)"
+  },
+  {
+    "tablename": "event_session",
+    "indexname": "uq_event_session_market_id_session_date_start_time",
+    "indexdef": "CREATE UNIQUE INDEX uq_event_session_market_id_session_date_start_time ON public.event_session USING btree (market_id, session_date, start_time)"
+  },
+  {
+    "tablename": "event_sponsor",
+    "indexname": "pk_event_sponsor",
+    "indexdef": "CREATE UNIQUE INDEX pk_event_sponsor ON public.event_sponsor USING btree (market_id, sponsor_id)"
+  },
+  {
+    "tablename": "inventory",
+    "indexname": "pk_inventory",
+    "indexdef": "CREATE UNIQUE INDEX pk_inventory ON public.inventory USING btree (assignment_id, product_id)"
+  },
+  {
+    "tablename": "market_event",
+    "indexname": "ex_market_event_venue_dates",
+    "indexdef": "CREATE INDEX ex_market_event_venue_dates ON public.market_event USING gist (venue_id, daterange(start_date, end_date, '[]'::text)) WHERE ((status)::text <> 'Cancelled'::text)"
+  },
+  {
+    "tablename": "market_event",
+    "indexname": "ix_market_event_venue_id",
+    "indexdef": "CREATE INDEX ix_market_event_venue_id ON public.market_event USING btree (venue_id)"
+  },
+  {
+    "tablename": "market_event",
+    "indexname": "pk_market_event",
+    "indexdef": "CREATE UNIQUE INDEX pk_market_event ON public.market_event USING btree (market_id)"
+  },
+  {
+    "tablename": "order_item",
+    "indexname": "pk_order_item",
+    "indexdef": "CREATE UNIQUE INDEX pk_order_item ON public.order_item USING btree (order_id, product_id)"
+  },
+  {
+    "tablename": "product",
+    "indexname": "pk_product",
+    "indexdef": "CREATE UNIQUE INDEX pk_product ON public.product USING btree (product_id)"
+  },
+  {
+    "tablename": "product_category",
+    "indexname": "pk_product_category",
+    "indexdef": "CREATE UNIQUE INDEX pk_product_category ON public.product_category USING btree (category_id)"
+  },
+  {
+    "tablename": "product_category",
+    "indexname": "uq_product_category_category_name",
+    "indexdef": "CREATE UNIQUE INDEX uq_product_category_category_name ON public.product_category USING btree (category_name)"
+  },
+  {
+    "tablename": "sponsor",
+    "indexname": "pk_sponsor",
+    "indexdef": "CREATE UNIQUE INDEX pk_sponsor ON public.sponsor USING btree (sponsor_id)"
+  },
+  {
+    "tablename": "staff_assignment",
+    "indexname": "pk_staff_assignment",
+    "indexdef": "CREATE UNIQUE INDEX pk_staff_assignment ON public.staff_assignment USING btree (market_id, user_id)"
+  },
+  {
+    "tablename": "user_role",
+    "indexname": "pk_user_role",
+    "indexdef": "CREATE UNIQUE INDEX pk_user_role ON public.user_role USING btree (user_id, role)"
+  },
+  {
+    "tablename": "vendor_profile",
+    "indexname": "pk_vendor_profile",
+    "indexdef": "CREATE UNIQUE INDEX pk_vendor_profile ON public.vendor_profile USING btree (vendor_id)"
+  },
+  {
+    "tablename": "vendor_profile",
+    "indexname": "uq_vendor_profile_user_id",
+    "indexdef": "CREATE UNIQUE INDEX uq_vendor_profile_user_id ON public.vendor_profile USING btree (user_id)"
+  },
+  {
+    "tablename": "venue",
+    "indexname": "pk_venue",
+    "indexdef": "CREATE UNIQUE INDEX pk_venue ON public.venue USING btree (venue_id)"
+  }
+]

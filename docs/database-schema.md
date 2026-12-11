@@ -63,3 +63,7 @@ Revision `0002` 補上時段的唯一鍵與時間值域，並新增認證用的�
 | `event_equipment` | `market_id bigint`、`equipment_id bigint`、`qty integer` | PK `(market_id,equipment_id)`，FK 連 `market_event` 與 `equipment`。配置量大於 0。按活動重疊日期檢查總量由 D 處理。 |
 
 用 `alembic check` 檢查模型與遷移的一致性。新規則以新 revision 追加，並在 PostgreSQL 驗證遷移及實際寫入。
+
+Revision `0003` 新增 `ix_customer_order_user_history(user_id, order_time DESC, order_id DESC)`，對應 Customer 訂單歷史的篩選和排序。五次實測與隔離索引比較位於 `benchmark/results`。技術表數量及 19 張業務表的欄位均沿用既有定義。
+
+MongoDB 的 `user_actions` 與關聯式表獨立，以 BSON UTC timestamp、唯一 event_id 與按 action 彈性欄位保存觀測。[NoSQL 設計](final/nosql-design.md)

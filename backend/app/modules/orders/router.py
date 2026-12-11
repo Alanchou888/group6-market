@@ -1,7 +1,7 @@
 from decimal import Decimal
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, Response, status
+from fastapi import APIRouter, Depends, Query, Request, Response, status
 
 from app.core.enums import Role
 from app.core.http import MAX_BIGINT, EntityId, Page, Paging, paging
@@ -71,10 +71,12 @@ def restock_inventory(assignment_id: EntityId, product_id: EntityId, payload: Re
 
 @router.post("/orders", response_model=OrderView, status_code=status.HTTP_201_CREATED,
              responses={200: {"description": "相同 request_token 與內容的重送，回傳原訂單"}})
-def place_order(payload: OrderDraft, response: Response, db: DB, customer: CustomerUser):
+def place_order(payload: OrderDraft, response: Response, request: Request, db: DB, customer: CustomerUser):
     order, created = service.place_order(db, customer, payload)
     if not created:
         response.status_code = status.HTTP_200_OK
+    request.app.state.behavior.record(f"place_order:{order.order_id}", "place_order", f"user:{order.user_id}",
+                                     order.user_id, order_id=order.order_id, assignment_id=order.assignment_id)
     return service.order_view(db, order.order_id)
 
 
@@ -92,8 +94,10 @@ def read_order(order_id: EntityId, db: DB, user: CurrentUser, scope: Scope):
 
 
 @router.post("/orders/{order_id}/complete", response_model=OrderView)
-def complete_order(order_id: EntityId, db: DB, vendor: VendorUser):
+def complete_order(order_id: EntityId, request: Request, db: DB, vendor: VendorUser):
     order = service.complete_order(db, vendor, order_id)
+    request.app.state.behavior.record(f"complete_order:{order.order_id}", "complete_order", f"user:{order.user_id}",
+                                     order.user_id, order_id=order.order_id, assignment_id=order.assignment_id)
     return service.order_view(db, order.order_id)
 
 

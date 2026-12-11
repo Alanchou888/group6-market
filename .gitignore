@@ -15,3 +15,8 @@ test-results/
 tmp/
 output/
 *.log
+report/final/*.aux
+report/final/*.out
+report/final/*.toc
+report/final/*.nav
+report/final/*.snm

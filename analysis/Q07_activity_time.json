@@ -1,0 +1,4 @@
+[
+  {"$group": {"_id": {"action": "$action", "weekday": {"$isoDayOfWeek": {"date": "$timestamp", "timezone": "Asia/Taipei"}}, "hour": {"$hour": {"date": "$timestamp", "timezone": "Asia/Taipei"}}}, "events": {"$sum": 1}}},
+  {"$sort": {"events": -1, "_id.action": 1, "_id.weekday": 1, "_id.hour": 1}}
+]

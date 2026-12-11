@@ -1,0 +1,14 @@
+[
+  {
+    "configuration": "natural",
+    "median_ms": 84,
+    "documents_examined": 350004,
+    "keys_examined": 0
+  },
+  {
+    "configuration": "index",
+    "median_ms": 2,
+    "documents_examined": 1471,
+    "keys_examined": 1471
+  }
+]

@@ -1,0 +1,826 @@
+[
+  {
+    "market_id": 4,
+    "physical_booths": 1,
+    "active_booths": 1,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "150.00",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 7,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "21271.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 8,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "56885.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 9,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "76756.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 10,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "153563.50",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 11,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "18057.40",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 12,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "57230.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 13,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "80625.40",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 14,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "150062.70",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 15,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "18525.70",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 16,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "54509.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 17,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "75359.70",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 18,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "152229.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 19,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "17832.90",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 20,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "60402.70",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 21,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "76928.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 22,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "150625.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 23,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "18354.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 24,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "55788.50",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 25,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "74153.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 26,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "150525.90",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 27,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "17612.70",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 28,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "54955.30",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 29,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "79712.30",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 30,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "151536.70",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 31,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "18422.00",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 32,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "56445.40",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 33,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "77544.90",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 34,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "152976.00",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 35,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "19833.30",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 36,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "56874.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 37,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "75097.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 38,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "158007.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 39,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "19551.40",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 40,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "59846.40",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 41,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "74499.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 42,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "157164.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 43,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "20126.20",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 44,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "56348.70",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 45,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "80089.20",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 46,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "152371.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 47,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "19528.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 48,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "56833.50",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 49,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "79664.90",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 50,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "147586.30",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 51,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "21343.20",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 52,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "57816.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 53,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "76572.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 54,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "150636.90",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 55,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "18648.00",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 56,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "59584.00",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 57,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "75434.70",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 58,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "154992.90",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 59,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "18386.20",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 60,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "56154.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 61,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "73729.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 62,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "152847.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 63,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "19164.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 64,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "57954.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 65,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "75840.00",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 66,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "152283.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 67,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "19720.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 68,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "56400.30",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 69,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "76412.90",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 70,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "151241.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 71,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "19053.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 72,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "56333.00",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 73,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "79333.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 74,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "146326.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 75,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "19481.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 76,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "59317.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 77,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "75928.30",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 78,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "158439.00",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 79,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "18064.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 80,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "58119.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 81,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "80889.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 82,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "154943.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 83,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "16364.50",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 84,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "58039.20",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 85,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "76014.50",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 86,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "156641.40",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 87,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "19195.50",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 88,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "57557.40",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 89,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "75033.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 90,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "150574.90",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 91,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "19551.40",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 92,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "59534.00",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 93,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "74815.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 94,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "153157.70",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 95,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "18443.30",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 96,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "56808.50",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 97,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "76707.70",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 98,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "145725.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 99,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "18405.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 100,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "59245.10",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 101,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "75973.80",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 102,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "156609.60",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 103,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "19031.30",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 104,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "58136.70",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 105,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "74168.30",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 106,
+    "physical_booths": 10,
+    "active_booths": 10,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "146689.30",
+    "zero_sales_booths": 0
+  },
+  {
+    "market_id": 107,
+    "physical_booths": 1,
+    "active_booths": 1,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "0.00",
+    "zero_sales_booths": 1
+  },
+  {
+    "market_id": 108,
+    "physical_booths": 1,
+    "active_booths": 1,
+    "allocated_pct": "100.00",
+    "revenue_per_active_booth": "0.00",
+    "zero_sales_booths": 1
+  }
+]

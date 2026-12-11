@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-11T11:34:24.888172+00:00",
+  "dataset": "group6-final-60061211",
+  "postgres_db": "final_demo",
+  "mongo_db": "market_behavior",
+  "counts": {
+    "alembic_version": 1,
+    "app_user": 5305,
+    "auth_session": 0,
+    "booth": 1003,
+    "booth_application": 1003,
+    "booth_assignment": 1003,
+    "customer_order": 100001,
+    "equipment": 1,
+    "event_equipment": 1,
+    "event_session": 110,
+    "event_sponsor": 2,
+    "inventory": 5003,
+    "market_event": 108,
+    "order_item": 200011,
+    "product": 3003,
+    "product_category": 8,
+    "sponsor": 2,
+    "staff_assignment": 2,
+    "user_role": 5608,
+    "vendor_profile": 301,
+    "venue": 35
+  },
+  "postgres_version": "postgres (PostgreSQL) 17.12",
+  "mongo_version": "db version v8.0.17",
+  "files": {
+    "postgresql.dump": {
+      "bytes": 4466053,
+      "sha256": "7367da12d0910663c84c6189e435ba9ebab793461495aeb1ba77bf94259a3599"
+    },
+    "mongodb.archive.gz": {
+      "bytes": 7225706,
+      "sha256": "b033ce7c37a889e919c644671f1978c4cd13d5bcc423097d390cc42ffae2c351"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # API 契約
 
+E 模組新增 `POST /api/v1/behavior/events`，成功回 204。可記錄公開搜尋與查看行為，伺服器從共用登入狀態取得 user_id。訂單成功、完成事件由 C 端點在 PostgreSQL commit 後寫入，前端不得用此端點提交交易事件。MongoDB 故障記錄日誌後讓主要交易繼續。[事件結構與去重](final/nosql-design.md)
+
 ## 共用格式
 
 前端與 API 同來源，由 nginx 或 Vite 轉送。API 前綴為 `/api/v1`，JSON 欄位用 snake_case。年月日用 `YYYY-MM-DD`，帶時區時間戳用 ISO 8601，營業開始及結束時間使用臺北當地的 `HH:MM[:SS]`。成功時回傳物件或清單，新增使用 201，無內容操作使用 204。

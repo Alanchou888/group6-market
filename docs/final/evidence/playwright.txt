@@ -1,0 +1,31 @@
+
+> group6-market-web@1.0.0 test:e2e
+> playwright test
+
+
+Running 22 tests using 1 worker
+
+  ok  1 tests\acceptance.spec.ts:14:1 › clear resets unsubmitted and submitted venue, date and status filters (658ms)
+  ok  2 tests\acceptance.spec.ts:46:1 › public results paginate records loaded from the back end (793ms)
+  ok  3 tests\acceptance.spec.ts:76:1 › an organizer cannot remove a session with orders and can dismiss the message (723ms)
+  ok  4 tests\acceptance.spec.ts:90:1 › an invalidated session returns a signed-in browser to login (601ms)
+  ok  5 tests\acceptance.spec.ts:111:1 › mobile organizer navigation opens and shows registered extension destinations (761ms)
+  ok  6 tests\acceptance.spec.ts:131:1 › organizer status buttons and a venue date conflict appear correctly in the UI (1.2s)
+  ok  7 tests\module-a.spec.ts:14:1 › visitors can browse, filter and view actual market sessions (647ms)
+  ok  8 tests\module-a.spec.ts:31:1 › registration, profile updates, password change and login (1.5s)
+  ok  9 tests\module-a.spec.ts:61:1 › a multi-role member can switch workspace and retains authorized routes (500ms)
+  ok 10 tests\module-a.spec.ts:74:1 › an Organizer manages venues, markets, sessions and cancellation in the UI (2.4s)
+  ok 11 tests\module-a.spec.ts:148:1 › an Organizer changes account state and grants roles through the UI (806ms)
+  ok 12 tests\module-a.spec.ts:167:1 › the market directory uses a phone viewport without page overflow (362ms)
+  ok 13 tests\module-b.spec.ts:37:1 › vendor manages brand and products, applies; organizer builds booths, reviews, assigns, cancels and reassigns (4.6s)
+  ok 14 tests\module-b.spec.ts:164:1 › vendors cannot see or change another vendor's data (1.2s)
+  ok 15 tests\module-c.spec.ts:109:3 › module C inventory, ordering and pickup › a vendor stocks, prices and restocks products for the assigned booth (1.2s)
+  ok 16 tests\module-c.spec.ts:136:3 › module C inventory, ordering and pickup › a customer reserves from the public market page and sees a stock conflict (2.0s)
+  ok 17 tests\module-c.spec.ts:186:3 › module C inventory, ordering and pickup › the customer cancels a reservation from the order page (965ms)
+  ok 18 tests\module-c.spec.ts:203:3 › module C inventory, ordering and pickup › the vendor confirms pickup and filters orders by state (966ms)
+  ok 19 tests\module-c.spec.ts:221:3 › module C inventory, ordering and pickup › workspaces refuse the other role and closed markets cannot be ordered (986ms)
+  ok 20 tests\module-d.spec.ts:11:1 › Organizer assigns resources, sees capacity conflict and reads sales (1.2s)
+  ok 21 tests\module-d.spec.ts:42:1 › Staff and Vendor inspect their own assignments and sales (731ms)
+  ok 22 tests\operations-integration.spec.ts:15:1 › two organizers claim one booth, two buyers reserve one item, D reconciles the sale (1.2s)
+
+  22 passed (27.7s)

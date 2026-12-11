@@ -2,7 +2,7 @@ from datetime import datetime
 from decimal import Decimal
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint, DateTime, Index, Numeric, String, UniqueConstraint, Uuid, func
+from sqlalchemy import CheckConstraint, DateTime, Index, Numeric, String, UniqueConstraint, Uuid, func, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, identity_pk, nonnegative_amount, one_of, ref
@@ -42,6 +42,7 @@ class CustomerOrder(Base):
         ),
         nonnegative_amount("total_amount"),
         Index("ix_customer_order_assignment_time", "assignment_id", "order_time"),
+        Index("ix_customer_order_user_history", "user_id", text("order_time DESC"), text("order_id DESC")),
     )
 
     order_id: Mapped[int] = identity_pk()

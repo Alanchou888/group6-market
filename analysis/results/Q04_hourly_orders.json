@@ -1,0 +1,138 @@
+[
+  {
+    "weekday": "5",
+    "hour": "10",
+    "orders": 1,
+    "revenue": "150.00",
+    "completed_pct": "100.00",
+    "cancelled_pct": "0.00"
+  },
+  {
+    "weekday": "6",
+    "hour": "10",
+    "orders": 3356,
+    "revenue": "2567212.00",
+    "completed_pct": "87.16",
+    "cancelled_pct": "12.84"
+  },
+  {
+    "weekday": "6",
+    "hour": "11",
+    "orders": 10087,
+    "revenue": "7676904.00",
+    "completed_pct": "86.99",
+    "cancelled_pct": "13.01"
+  },
+  {
+    "weekday": "6",
+    "hour": "12",
+    "orders": 15506,
+    "revenue": "11776619.00",
+    "completed_pct": "86.82",
+    "cancelled_pct": "13.18"
+  },
+  {
+    "weekday": "6",
+    "hour": "13",
+    "orders": 13783,
+    "revenue": "10474056.00",
+    "completed_pct": "86.93",
+    "cancelled_pct": "13.07"
+  },
+  {
+    "weekday": "6",
+    "hour": "14",
+    "orders": 10421,
+    "revenue": "8028972.00",
+    "completed_pct": "87.22",
+    "cancelled_pct": "12.78"
+  },
+  {
+    "weekday": "6",
+    "hour": "15",
+    "orders": 7243,
+    "revenue": "5497217.00",
+    "completed_pct": "86.79",
+    "cancelled_pct": "13.21"
+  },
+  {
+    "weekday": "6",
+    "hour": "16",
+    "orders": 4274,
+    "revenue": "3325567.00",
+    "completed_pct": "88.58",
+    "cancelled_pct": "11.42"
+  },
+  {
+    "weekday": "6",
+    "hour": "17",
+    "orders": 1080,
+    "revenue": "817233.00",
+    "completed_pct": "86.02",
+    "cancelled_pct": "13.98"
+  },
+  {
+    "weekday": "7",
+    "hour": "10",
+    "orders": 1709,
+    "revenue": "1317578.00",
+    "completed_pct": "87.77",
+    "cancelled_pct": "12.23"
+  },
+  {
+    "weekday": "7",
+    "hour": "11",
+    "orders": 5242,
+    "revenue": "3893308.00",
+    "completed_pct": "85.77",
+    "cancelled_pct": "14.23"
+  },
+  {
+    "weekday": "7",
+    "hour": "12",
+    "orders": 8167,
+    "revenue": "6347458.00",
+    "completed_pct": "87.12",
+    "cancelled_pct": "12.88"
+  },
+  {
+    "weekday": "7",
+    "hour": "13",
+    "orders": 7187,
+    "revenue": "5528910.00",
+    "completed_pct": "87.24",
+    "cancelled_pct": "12.76"
+  },
+  {
+    "weekday": "7",
+    "hour": "14",
+    "orders": 5413,
+    "revenue": "4174307.00",
+    "completed_pct": "87.42",
+    "cancelled_pct": "12.58"
+  },
+  {
+    "weekday": "7",
+    "hour": "15",
+    "orders": 3791,
+    "revenue": "2850313.00",
+    "completed_pct": "85.83",
+    "cancelled_pct": "14.17"
+  },
+  {
+    "weekday": "7",
+    "hour": "16",
+    "orders": 2203,
+    "revenue": "1690609.00",
+    "completed_pct": "88.20",
+    "cancelled_pct": "11.80"
+  },
+  {
+    "weekday": "7",
+    "hour": "17",
+    "orders": 538,
+    "revenue": "395091.00",
+    "completed_pct": "87.55",
+    "cancelled_pct": "12.45"
+  }
+]

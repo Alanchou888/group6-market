@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { api, errorMessage } from "./api"
 
 export interface Resource<T> {
@@ -10,14 +10,18 @@ export interface Resource<T> {
 
 export function useResource<T>(path: string | null): Resource<T> {
   const [revision, setRevision] = useState(0)
+  const observedPath = useRef<string | null>(null)
   const [result, setResult] = useState<{ key: string; data?: T; error?: string }>()
   const key = `${path}:${revision}`
   useEffect(() => {
     if (!path) return
     const controller = new AbortController()
-    api<T>(path, { signal: controller.signal })
+    api<T>(path, { signal: controller.signal, trackRead: observedPath.current !== path })
       .then(data => {
-        if (!controller.signal.aborted) setResult({ key, data })
+        if (!controller.signal.aborted) {
+          observedPath.current = path
+          setResult({ key, data })
+        }
       })
       .catch((error: unknown) => {
         if (!controller.signal.aborted) setResult({ key, error: errorMessage(error) })

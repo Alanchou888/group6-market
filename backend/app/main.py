@@ -17,15 +17,20 @@ from app.modules.orders.service import cancel_pending_assignment_orders, cancel_
 from app.modules.vendor_booth.integrations import VendorBoothIntegrations
 from app.modules.vendor_booth.router import router as vendor_booth
 from app.modules.venues.router import router as venues
+from app.modules.behavior.store import BehaviorStore
+from app.modules.behavior.router import router as behavior
 
 @asynccontextmanager
 async def lifespan(application: FastAPI):
     application.state.settings = Settings.from_environment()
     engine = make_engine()
     application.state.session_factory = make_session_factory(engine)
+    application.state.behavior = BehaviorStore()
+    application.state.behavior.initialize()
     try:
         yield
     finally:
+        application.state.behavior.close()
         engine.dispose()
 
 
@@ -65,7 +70,7 @@ def create_app(
         db.execute(text("SELECT 1"))
         return {"status": "ok"}
 
-    for router in (auth, users, venues, markets, vendor_booth, orders, operations):
+    for router in (auth, users, venues, markets, vendor_booth, orders, operations, behavior):
         api.include_router(router)
     application.include_router(api)
     return application

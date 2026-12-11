@@ -1,0 +1,16 @@
+[
+  {
+    "table_name": "event_session",
+    "tgname": "check_event_session_schedule",
+    "tgisinternal": false,
+    "definition": "CREATE TRIGGER check_event_session_schedule BEFORE INSERT OR UPDATE OF market_id, session_date, start_time ON event_session FOR EACH ROW EXECUTE FUNCTION enforce_event_session_schedule()",
+    "function": "CREATE OR REPLACE FUNCTION public.enforce_event_session_schedule()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\n        DECLARE\n            event market_event%ROWTYPE;\n        BEGIN\n            SELECT * INTO event FROM market_event WHERE market_id = NEW.market_id FOR UPDATE;\n            IF NOT FOUND THEN\n                RETURN NEW;\n            END IF;\n            IF NEW.session_date NOT BETWEEN event.start_date AND event.end_date THEN\n                RAISE EXCEPTION 'session outside the market dates'\n                    USING ERRCODE = '23514', CONSTRAINT = 'ck_event_session_market_dates';\n            END IF;\n            IF event.application_end >= timezone('Asia/Taipei', NEW.session_date + NEW.start_time) THEN\n                RAISE EXCEPTION 'applications must close before the first session'\n                    USING ERRCODE = '23514', CONSTRAINT = 'ck_event_session_application_deadline';\n            END IF;\n            RETURN NEW;\n        END;\n        $function$\n"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "check_market_session_schedule",
+    "tgisinternal": false,
+    "definition": "CREATE TRIGGER check_market_session_schedule BEFORE UPDATE OF start_date, end_date, application_end ON market_event FOR EACH ROW EXECUTE FUNCTION enforce_market_session_schedule()",
+    "function": "CREATE OR REPLACE FUNCTION public.enforce_market_session_schedule()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\n        BEGIN\n            IF EXISTS (\n                SELECT 1 FROM event_session\n                WHERE market_id = NEW.market_id\n                  AND session_date NOT BETWEEN NEW.start_date AND NEW.end_date\n            ) THEN\n                RAISE EXCEPTION 'market dates exclude an existing session'\n                    USING ERRCODE = '23514', CONSTRAINT = 'ck_event_session_market_dates';\n            END IF;\n            IF EXISTS (\n                SELECT 1 FROM event_session\n                WHERE market_id = NEW.market_id\n                  AND NEW.application_end >= timezone('Asia/Taipei', session_date + start_time)\n            ) THEN\n                RAISE EXCEPTION 'application deadline reaches an existing session'\n                    USING ERRCODE = '23514', CONSTRAINT = 'ck_event_session_application_deadline';\n            END IF;\n            RETURN NEW;\n        END;\n        $function$\n"
+  }
+]

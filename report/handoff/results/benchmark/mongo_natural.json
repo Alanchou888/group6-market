@@ -1,0 +1,1352 @@
+[
+  {
+    "explainVersion": "2",
+    "stages": [
+      {
+        "$cursor": {
+          "queryPlanner": {
+            "namespace": "history_v2_behavior.user_actions",
+            "parsedQuery": {
+              "$and": [
+                {
+                  "action": {
+                    "$eq": "search_product"
+                  }
+                },
+                {
+                  "dataset": {
+                    "$eq": "history-v2"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$lt": "2026-10-10 16:00:00"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$gte": "2026-10-09 16:00:00"
+                  }
+                }
+              ]
+            },
+            "indexFilterSet": false,
+            "queryHash": "D436BE4B",
+            "planCacheShapeHash": "D436BE4B",
+            "planCacheKey": "4723DDEC",
+            "optimizationTimeMillis": 0,
+            "maxIndexedOrSolutionsReached": false,
+            "maxIndexedAndSolutionsReached": false,
+            "maxScansToExplodeReached": false,
+            "prunedSimilarIndexes": false,
+            "winningPlan": {
+              "isCached": false,
+              "queryPlan": {
+                "stage": "GROUP",
+                "planNodeId": 3,
+                "inputStage": {
+                  "stage": "COLLSCAN",
+                  "planNodeId": 1,
+                  "filter": {
+                    "$and": [
+                      {
+                        "action": {
+                          "$eq": "search_product"
+                        }
+                      },
+                      {
+                        "dataset": {
+                          "$eq": "history-v2"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$lt": "2026-10-10 16:00:00"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$gte": "2026-10-09 16:00:00"
+                        }
+                      }
+                    ]
+                  },
+                  "direction": "forward"
+                }
+              },
+              "slotBasedPlan": {
+                "slots": "$$RESULT=s11 env: {  }",
+                "stages": "[3] project [s11 = newObj(\"_id\", s8, \"count\", s10)] \n[3] project [s10 = (convert ( s9, int32) ?: s9)] \n[3] group [s8] [s9 = count()] spillSlots[s7] mergingExprs[sum(s7)] \n[3] project [s8 = (s1 ?: null)] \n[1] filter {((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false)))} \n[1] scan s5 s6 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = dataset, s4 = timestamp] @\"59078d5b-6067-442d-b05d-f6c86ac6a08d\" true false "
+              }
+            },
+            "rejectedPlans": []
+          },
+          "executionStats": {
+            "executionSuccess": true,
+            "nReturned": 7,
+            "executionTimeMillis": 68,
+            "totalKeysExamined": 0,
+            "totalDocsExamined": 350000,
+            "executionStages": {
+              "stage": "project",
+              "planNodeId": 3,
+              "nReturned": 7,
+              "executionTimeMillisEstimate": 65,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 4,
+              "restoreState": 4,
+              "isEOF": 1,
+              "projections": {
+                "11": "newObj(\"_id\", s8, \"count\", s10) "
+              },
+              "inputStage": {
+                "stage": "project",
+                "planNodeId": 3,
+                "nReturned": 7,
+                "executionTimeMillisEstimate": 65,
+                "opens": 1,
+                "closes": 1,
+                "saveState": 4,
+                "restoreState": 4,
+                "isEOF": 1,
+                "projections": {
+                  "10": "(convert ( s9, int32) ?: s9) "
+                },
+                "inputStage": {
+                  "stage": "group",
+                  "planNodeId": 3,
+                  "nReturned": 7,
+                  "executionTimeMillisEstimate": 65,
+                  "opens": 1,
+                  "closes": 1,
+                  "saveState": 4,
+                  "restoreState": 4,
+                  "isEOF": 1,
+                  "groupBySlots": [
+                    8
+                  ],
+                  "expressions": {
+                    "9": "count() ",
+                    "initExprs": {
+                      "9": null
+                    }
+                  },
+                  "mergingExprs": {
+                    "7": "sum(s7) "
+                  },
+                  "usedDisk": false,
+                  "spills": 0,
+                  "spilledBytes": 0,
+                  "spilledRecords": 0,
+                  "spilledDataStorageSize": 0,
+                  "inputStage": {
+                    "stage": "project",
+                    "planNodeId": 3,
+                    "nReturned": 1683,
+                    "executionTimeMillisEstimate": 65,
+                    "opens": 1,
+                    "closes": 1,
+                    "saveState": 4,
+                    "restoreState": 4,
+                    "isEOF": 1,
+                    "projections": {
+                      "8": "(s1 ?: null) "
+                    },
+                    "inputStage": {
+                      "stage": "filter",
+                      "planNodeId": 1,
+                      "nReturned": 1683,
+                      "executionTimeMillisEstimate": 65,
+                      "opens": 1,
+                      "closes": 1,
+                      "saveState": 4,
+                      "restoreState": 4,
+                      "isEOF": 1,
+                      "numTested": 350000,
+                      "filter": "((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false))) ",
+                      "inputStage": {
+                        "stage": "scan",
+                        "planNodeId": 1,
+                        "nReturned": 350000,
+                        "executionTimeMillisEstimate": 55,
+                        "opens": 1,
+                        "closes": 1,
+                        "saveState": 4,
+                        "restoreState": 4,
+                        "isEOF": 1,
+                        "numReads": 350000,
+                        "recordSlot": 5,
+                        "recordIdSlot": 6,
+                        "scanFieldNames": [
+                          "keyword",
+                          "action",
+                          "dataset",
+                          "timestamp"
+                        ],
+                        "scanFieldSlots": [
+                          1,
+                          2,
+                          3,
+                          4
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 65
+      },
+      {
+        "$sort": {
+          "sortKey": {
+            "_id": 1
+          }
+        },
+        "totalDataSizeSortedBytesEstimate": 1771,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledDataStorageSize": 0,
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 65
+      }
+    ],
+    "queryShapeHash": "0BABE8CEA5A54315FF20D3CEB152DF71D15B172A4C46E26E1336E3CDDE249EBC",
+    "serverInfo": {
+      "host": "75b7b075429a",
+      "port": 27017,
+      "version": "8.0.17",
+      "gitVersion": "b20e43625b72f4bb43cc15107f80ac966ae13b6d"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "command": {
+      "aggregate": "user_actions",
+      "pipeline": [
+        {
+          "$match": {
+            "dataset": "history-v2",
+            "action": "search_product",
+            "timestamp": {
+              "$gte": "2026-10-09 16:00:00",
+              "$lt": "2026-10-10 16:00:00"
+            }
+          }
+        },
+        {
+          "$group": {
+            "_id": "$keyword",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "cursor": {},
+      "hint": {
+        "$natural": 1
+      },
+      "$db": "history_v2_behavior"
+    },
+    "ok": 1.0
+  },
+  {
+    "explainVersion": "2",
+    "stages": [
+      {
+        "$cursor": {
+          "queryPlanner": {
+            "namespace": "history_v2_behavior.user_actions",
+            "parsedQuery": {
+              "$and": [
+                {
+                  "action": {
+                    "$eq": "search_product"
+                  }
+                },
+                {
+                  "dataset": {
+                    "$eq": "history-v2"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$lt": "2026-10-10 16:00:00"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$gte": "2026-10-09 16:00:00"
+                  }
+                }
+              ]
+            },
+            "indexFilterSet": false,
+            "queryHash": "D436BE4B",
+            "planCacheShapeHash": "D436BE4B",
+            "planCacheKey": "4723DDEC",
+            "optimizationTimeMillis": 0,
+            "maxIndexedOrSolutionsReached": false,
+            "maxIndexedAndSolutionsReached": false,
+            "maxScansToExplodeReached": false,
+            "prunedSimilarIndexes": false,
+            "winningPlan": {
+              "isCached": false,
+              "queryPlan": {
+                "stage": "GROUP",
+                "planNodeId": 3,
+                "inputStage": {
+                  "stage": "COLLSCAN",
+                  "planNodeId": 1,
+                  "filter": {
+                    "$and": [
+                      {
+                        "action": {
+                          "$eq": "search_product"
+                        }
+                      },
+                      {
+                        "dataset": {
+                          "$eq": "history-v2"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$lt": "2026-10-10 16:00:00"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$gte": "2026-10-09 16:00:00"
+                        }
+                      }
+                    ]
+                  },
+                  "direction": "forward"
+                }
+              },
+              "slotBasedPlan": {
+                "slots": "$$RESULT=s11 env: {  }",
+                "stages": "[3] project [s11 = newObj(\"_id\", s8, \"count\", s10)] \n[3] project [s10 = (convert ( s9, int32) ?: s9)] \n[3] group [s8] [s9 = count()] spillSlots[s7] mergingExprs[sum(s7)] \n[3] project [s8 = (s1 ?: null)] \n[1] filter {((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false)))} \n[1] scan s5 s6 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = dataset, s4 = timestamp] @\"59078d5b-6067-442d-b05d-f6c86ac6a08d\" true false "
+              }
+            },
+            "rejectedPlans": []
+          },
+          "executionStats": {
+            "executionSuccess": true,
+            "nReturned": 7,
+            "executionTimeMillis": 65,
+            "totalKeysExamined": 0,
+            "totalDocsExamined": 350000,
+            "executionStages": {
+              "stage": "project",
+              "planNodeId": 3,
+              "nReturned": 7,
+              "executionTimeMillisEstimate": 63,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 4,
+              "restoreState": 4,
+              "isEOF": 1,
+              "projections": {
+                "11": "newObj(\"_id\", s8, \"count\", s10) "
+              },
+              "inputStage": {
+                "stage": "project",
+                "planNodeId": 3,
+                "nReturned": 7,
+                "executionTimeMillisEstimate": 63,
+                "opens": 1,
+                "closes": 1,
+                "saveState": 4,
+                "restoreState": 4,
+                "isEOF": 1,
+                "projections": {
+                  "10": "(convert ( s9, int32) ?: s9) "
+                },
+                "inputStage": {
+                  "stage": "group",
+                  "planNodeId": 3,
+                  "nReturned": 7,
+                  "executionTimeMillisEstimate": 63,
+                  "opens": 1,
+                  "closes": 1,
+                  "saveState": 4,
+                  "restoreState": 4,
+                  "isEOF": 1,
+                  "groupBySlots": [
+                    8
+                  ],
+                  "expressions": {
+                    "9": "count() ",
+                    "initExprs": {
+                      "9": null
+                    }
+                  },
+                  "mergingExprs": {
+                    "7": "sum(s7) "
+                  },
+                  "usedDisk": false,
+                  "spills": 0,
+                  "spilledBytes": 0,
+                  "spilledRecords": 0,
+                  "spilledDataStorageSize": 0,
+                  "inputStage": {
+                    "stage": "project",
+                    "planNodeId": 3,
+                    "nReturned": 1683,
+                    "executionTimeMillisEstimate": 63,
+                    "opens": 1,
+                    "closes": 1,
+                    "saveState": 4,
+                    "restoreState": 4,
+                    "isEOF": 1,
+                    "projections": {
+                      "8": "(s1 ?: null) "
+                    },
+                    "inputStage": {
+                      "stage": "filter",
+                      "planNodeId": 1,
+                      "nReturned": 1683,
+                      "executionTimeMillisEstimate": 63,
+                      "opens": 1,
+                      "closes": 1,
+                      "saveState": 4,
+                      "restoreState": 4,
+                      "isEOF": 1,
+                      "numTested": 350000,
+                      "filter": "((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false))) ",
+                      "inputStage": {
+                        "stage": "scan",
+                        "planNodeId": 1,
+                        "nReturned": 350000,
+                        "executionTimeMillisEstimate": 53,
+                        "opens": 1,
+                        "closes": 1,
+                        "saveState": 4,
+                        "restoreState": 4,
+                        "isEOF": 1,
+                        "numReads": 350000,
+                        "recordSlot": 5,
+                        "recordIdSlot": 6,
+                        "scanFieldNames": [
+                          "keyword",
+                          "action",
+                          "dataset",
+                          "timestamp"
+                        ],
+                        "scanFieldSlots": [
+                          1,
+                          2,
+                          3,
+                          4
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 63
+      },
+      {
+        "$sort": {
+          "sortKey": {
+            "_id": 1
+          }
+        },
+        "totalDataSizeSortedBytesEstimate": 1771,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledDataStorageSize": 0,
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 63
+      }
+    ],
+    "queryShapeHash": "0BABE8CEA5A54315FF20D3CEB152DF71D15B172A4C46E26E1336E3CDDE249EBC",
+    "serverInfo": {
+      "host": "75b7b075429a",
+      "port": 27017,
+      "version": "8.0.17",
+      "gitVersion": "b20e43625b72f4bb43cc15107f80ac966ae13b6d"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "command": {
+      "aggregate": "user_actions",
+      "pipeline": [
+        {
+          "$match": {
+            "dataset": "history-v2",
+            "action": "search_product",
+            "timestamp": {
+              "$gte": "2026-10-09 16:00:00",
+              "$lt": "2026-10-10 16:00:00"
+            }
+          }
+        },
+        {
+          "$group": {
+            "_id": "$keyword",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "cursor": {},
+      "hint": {
+        "$natural": 1
+      },
+      "$db": "history_v2_behavior"
+    },
+    "ok": 1.0
+  },
+  {
+    "explainVersion": "2",
+    "stages": [
+      {
+        "$cursor": {
+          "queryPlanner": {
+            "namespace": "history_v2_behavior.user_actions",
+            "parsedQuery": {
+              "$and": [
+                {
+                  "action": {
+                    "$eq": "search_product"
+                  }
+                },
+                {
+                  "dataset": {
+                    "$eq": "history-v2"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$lt": "2026-10-10 16:00:00"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$gte": "2026-10-09 16:00:00"
+                  }
+                }
+              ]
+            },
+            "indexFilterSet": false,
+            "queryHash": "D436BE4B",
+            "planCacheShapeHash": "D436BE4B",
+            "planCacheKey": "4723DDEC",
+            "optimizationTimeMillis": 0,
+            "maxIndexedOrSolutionsReached": false,
+            "maxIndexedAndSolutionsReached": false,
+            "maxScansToExplodeReached": false,
+            "prunedSimilarIndexes": false,
+            "winningPlan": {
+              "isCached": false,
+              "queryPlan": {
+                "stage": "GROUP",
+                "planNodeId": 3,
+                "inputStage": {
+                  "stage": "COLLSCAN",
+                  "planNodeId": 1,
+                  "filter": {
+                    "$and": [
+                      {
+                        "action": {
+                          "$eq": "search_product"
+                        }
+                      },
+                      {
+                        "dataset": {
+                          "$eq": "history-v2"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$lt": "2026-10-10 16:00:00"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$gte": "2026-10-09 16:00:00"
+                        }
+                      }
+                    ]
+                  },
+                  "direction": "forward"
+                }
+              },
+              "slotBasedPlan": {
+                "slots": "$$RESULT=s11 env: {  }",
+                "stages": "[3] project [s11 = newObj(\"_id\", s8, \"count\", s10)] \n[3] project [s10 = (convert ( s9, int32) ?: s9)] \n[3] group [s8] [s9 = count()] spillSlots[s7] mergingExprs[sum(s7)] \n[3] project [s8 = (s1 ?: null)] \n[1] filter {((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false)))} \n[1] scan s5 s6 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = dataset, s4 = timestamp] @\"59078d5b-6067-442d-b05d-f6c86ac6a08d\" true false "
+              }
+            },
+            "rejectedPlans": []
+          },
+          "executionStats": {
+            "executionSuccess": true,
+            "nReturned": 7,
+            "executionTimeMillis": 66,
+            "totalKeysExamined": 0,
+            "totalDocsExamined": 350000,
+            "executionStages": {
+              "stage": "project",
+              "planNodeId": 3,
+              "nReturned": 7,
+              "executionTimeMillisEstimate": 66,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 5,
+              "restoreState": 5,
+              "isEOF": 1,
+              "projections": {
+                "11": "newObj(\"_id\", s8, \"count\", s10) "
+              },
+              "inputStage": {
+                "stage": "project",
+                "planNodeId": 3,
+                "nReturned": 7,
+                "executionTimeMillisEstimate": 66,
+                "opens": 1,
+                "closes": 1,
+                "saveState": 5,
+                "restoreState": 5,
+                "isEOF": 1,
+                "projections": {
+                  "10": "(convert ( s9, int32) ?: s9) "
+                },
+                "inputStage": {
+                  "stage": "group",
+                  "planNodeId": 3,
+                  "nReturned": 7,
+                  "executionTimeMillisEstimate": 66,
+                  "opens": 1,
+                  "closes": 1,
+                  "saveState": 5,
+                  "restoreState": 5,
+                  "isEOF": 1,
+                  "groupBySlots": [
+                    8
+                  ],
+                  "expressions": {
+                    "9": "count() ",
+                    "initExprs": {
+                      "9": null
+                    }
+                  },
+                  "mergingExprs": {
+                    "7": "sum(s7) "
+                  },
+                  "usedDisk": false,
+                  "spills": 0,
+                  "spilledBytes": 0,
+                  "spilledRecords": 0,
+                  "spilledDataStorageSize": 0,
+                  "inputStage": {
+                    "stage": "project",
+                    "planNodeId": 3,
+                    "nReturned": 1683,
+                    "executionTimeMillisEstimate": 66,
+                    "opens": 1,
+                    "closes": 1,
+                    "saveState": 5,
+                    "restoreState": 5,
+                    "isEOF": 1,
+                    "projections": {
+                      "8": "(s1 ?: null) "
+                    },
+                    "inputStage": {
+                      "stage": "filter",
+                      "planNodeId": 1,
+                      "nReturned": 1683,
+                      "executionTimeMillisEstimate": 66,
+                      "opens": 1,
+                      "closes": 1,
+                      "saveState": 5,
+                      "restoreState": 5,
+                      "isEOF": 1,
+                      "numTested": 350000,
+                      "filter": "((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false))) ",
+                      "inputStage": {
+                        "stage": "scan",
+                        "planNodeId": 1,
+                        "nReturned": 350000,
+                        "executionTimeMillisEstimate": 40,
+                        "opens": 1,
+                        "closes": 1,
+                        "saveState": 5,
+                        "restoreState": 5,
+                        "isEOF": 1,
+                        "numReads": 350000,
+                        "recordSlot": 5,
+                        "recordIdSlot": 6,
+                        "scanFieldNames": [
+                          "keyword",
+                          "action",
+                          "dataset",
+                          "timestamp"
+                        ],
+                        "scanFieldSlots": [
+                          1,
+                          2,
+                          3,
+                          4
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 67
+      },
+      {
+        "$sort": {
+          "sortKey": {
+            "_id": 1
+          }
+        },
+        "totalDataSizeSortedBytesEstimate": 1771,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledDataStorageSize": 0,
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 67
+      }
+    ],
+    "queryShapeHash": "0BABE8CEA5A54315FF20D3CEB152DF71D15B172A4C46E26E1336E3CDDE249EBC",
+    "serverInfo": {
+      "host": "75b7b075429a",
+      "port": 27017,
+      "version": "8.0.17",
+      "gitVersion": "b20e43625b72f4bb43cc15107f80ac966ae13b6d"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "command": {
+      "aggregate": "user_actions",
+      "pipeline": [
+        {
+          "$match": {
+            "dataset": "history-v2",
+            "action": "search_product",
+            "timestamp": {
+              "$gte": "2026-10-09 16:00:00",
+              "$lt": "2026-10-10 16:00:00"
+            }
+          }
+        },
+        {
+          "$group": {
+            "_id": "$keyword",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "cursor": {},
+      "hint": {
+        "$natural": 1
+      },
+      "$db": "history_v2_behavior"
+    },
+    "ok": 1.0
+  },
+  {
+    "explainVersion": "2",
+    "stages": [
+      {
+        "$cursor": {
+          "queryPlanner": {
+            "namespace": "history_v2_behavior.user_actions",
+            "parsedQuery": {
+              "$and": [
+                {
+                  "action": {
+                    "$eq": "search_product"
+                  }
+                },
+                {
+                  "dataset": {
+                    "$eq": "history-v2"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$lt": "2026-10-10 16:00:00"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$gte": "2026-10-09 16:00:00"
+                  }
+                }
+              ]
+            },
+            "indexFilterSet": false,
+            "queryHash": "D436BE4B",
+            "planCacheShapeHash": "D436BE4B",
+            "planCacheKey": "4723DDEC",
+            "optimizationTimeMillis": 0,
+            "maxIndexedOrSolutionsReached": false,
+            "maxIndexedAndSolutionsReached": false,
+            "maxScansToExplodeReached": false,
+            "prunedSimilarIndexes": false,
+            "winningPlan": {
+              "isCached": false,
+              "queryPlan": {
+                "stage": "GROUP",
+                "planNodeId": 3,
+                "inputStage": {
+                  "stage": "COLLSCAN",
+                  "planNodeId": 1,
+                  "filter": {
+                    "$and": [
+                      {
+                        "action": {
+                          "$eq": "search_product"
+                        }
+                      },
+                      {
+                        "dataset": {
+                          "$eq": "history-v2"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$lt": "2026-10-10 16:00:00"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$gte": "2026-10-09 16:00:00"
+                        }
+                      }
+                    ]
+                  },
+                  "direction": "forward"
+                }
+              },
+              "slotBasedPlan": {
+                "slots": "$$RESULT=s11 env: {  }",
+                "stages": "[3] project [s11 = newObj(\"_id\", s8, \"count\", s10)] \n[3] project [s10 = (convert ( s9, int32) ?: s9)] \n[3] group [s8] [s9 = count()] spillSlots[s7] mergingExprs[sum(s7)] \n[3] project [s8 = (s1 ?: null)] \n[1] filter {((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false)))} \n[1] scan s5 s6 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = dataset, s4 = timestamp] @\"59078d5b-6067-442d-b05d-f6c86ac6a08d\" true false "
+              }
+            },
+            "rejectedPlans": []
+          },
+          "executionStats": {
+            "executionSuccess": true,
+            "nReturned": 7,
+            "executionTimeMillis": 67,
+            "totalKeysExamined": 0,
+            "totalDocsExamined": 350000,
+            "executionStages": {
+              "stage": "project",
+              "planNodeId": 3,
+              "nReturned": 7,
+              "executionTimeMillisEstimate": 67,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 4,
+              "restoreState": 4,
+              "isEOF": 1,
+              "projections": {
+                "11": "newObj(\"_id\", s8, \"count\", s10) "
+              },
+              "inputStage": {
+                "stage": "project",
+                "planNodeId": 3,
+                "nReturned": 7,
+                "executionTimeMillisEstimate": 67,
+                "opens": 1,
+                "closes": 1,
+                "saveState": 4,
+                "restoreState": 4,
+                "isEOF": 1,
+                "projections": {
+                  "10": "(convert ( s9, int32) ?: s9) "
+                },
+                "inputStage": {
+                  "stage": "group",
+                  "planNodeId": 3,
+                  "nReturned": 7,
+                  "executionTimeMillisEstimate": 67,
+                  "opens": 1,
+                  "closes": 1,
+                  "saveState": 4,
+                  "restoreState": 4,
+                  "isEOF": 1,
+                  "groupBySlots": [
+                    8
+                  ],
+                  "expressions": {
+                    "9": "count() ",
+                    "initExprs": {
+                      "9": null
+                    }
+                  },
+                  "mergingExprs": {
+                    "7": "sum(s7) "
+                  },
+                  "usedDisk": false,
+                  "spills": 0,
+                  "spilledBytes": 0,
+                  "spilledRecords": 0,
+                  "spilledDataStorageSize": 0,
+                  "inputStage": {
+                    "stage": "project",
+                    "planNodeId": 3,
+                    "nReturned": 1683,
+                    "executionTimeMillisEstimate": 67,
+                    "opens": 1,
+                    "closes": 1,
+                    "saveState": 4,
+                    "restoreState": 4,
+                    "isEOF": 1,
+                    "projections": {
+                      "8": "(s1 ?: null) "
+                    },
+                    "inputStage": {
+                      "stage": "filter",
+                      "planNodeId": 1,
+                      "nReturned": 1683,
+                      "executionTimeMillisEstimate": 67,
+                      "opens": 1,
+                      "closes": 1,
+                      "saveState": 4,
+                      "restoreState": 4,
+                      "isEOF": 1,
+                      "numTested": 350000,
+                      "filter": "((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false))) ",
+                      "inputStage": {
+                        "stage": "scan",
+                        "planNodeId": 1,
+                        "nReturned": 350000,
+                        "executionTimeMillisEstimate": 57,
+                        "opens": 1,
+                        "closes": 1,
+                        "saveState": 4,
+                        "restoreState": 4,
+                        "isEOF": 1,
+                        "numReads": 350000,
+                        "recordSlot": 5,
+                        "recordIdSlot": 6,
+                        "scanFieldNames": [
+                          "keyword",
+                          "action",
+                          "dataset",
+                          "timestamp"
+                        ],
+                        "scanFieldSlots": [
+                          1,
+                          2,
+                          3,
+                          4
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 67
+      },
+      {
+        "$sort": {
+          "sortKey": {
+            "_id": 1
+          }
+        },
+        "totalDataSizeSortedBytesEstimate": 1771,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledDataStorageSize": 0,
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 67
+      }
+    ],
+    "queryShapeHash": "0BABE8CEA5A54315FF20D3CEB152DF71D15B172A4C46E26E1336E3CDDE249EBC",
+    "serverInfo": {
+      "host": "75b7b075429a",
+      "port": 27017,
+      "version": "8.0.17",
+      "gitVersion": "b20e43625b72f4bb43cc15107f80ac966ae13b6d"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "command": {
+      "aggregate": "user_actions",
+      "pipeline": [
+        {
+          "$match": {
+            "dataset": "history-v2",
+            "action": "search_product",
+            "timestamp": {
+              "$gte": "2026-10-09 16:00:00",
+              "$lt": "2026-10-10 16:00:00"
+            }
+          }
+        },
+        {
+          "$group": {
+            "_id": "$keyword",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "cursor": {},
+      "hint": {
+        "$natural": 1
+      },
+      "$db": "history_v2_behavior"
+    },
+    "ok": 1.0
+  },
+  {
+    "explainVersion": "2",
+    "stages": [
+      {
+        "$cursor": {
+          "queryPlanner": {
+            "namespace": "history_v2_behavior.user_actions",
+            "parsedQuery": {
+              "$and": [
+                {
+                  "action": {
+                    "$eq": "search_product"
+                  }
+                },
+                {
+                  "dataset": {
+                    "$eq": "history-v2"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$lt": "2026-10-10 16:00:00"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$gte": "2026-10-09 16:00:00"
+                  }
+                }
+              ]
+            },
+            "indexFilterSet": false,
+            "queryHash": "D436BE4B",
+            "planCacheShapeHash": "D436BE4B",
+            "planCacheKey": "4723DDEC",
+            "optimizationTimeMillis": 0,
+            "maxIndexedOrSolutionsReached": false,
+            "maxIndexedAndSolutionsReached": false,
+            "maxScansToExplodeReached": false,
+            "prunedSimilarIndexes": false,
+            "winningPlan": {
+              "isCached": false,
+              "queryPlan": {
+                "stage": "GROUP",
+                "planNodeId": 3,
+                "inputStage": {
+                  "stage": "COLLSCAN",
+                  "planNodeId": 1,
+                  "filter": {
+                    "$and": [
+                      {
+                        "action": {
+                          "$eq": "search_product"
+                        }
+                      },
+                      {
+                        "dataset": {
+                          "$eq": "history-v2"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$lt": "2026-10-10 16:00:00"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$gte": "2026-10-09 16:00:00"
+                        }
+                      }
+                    ]
+                  },
+                  "direction": "forward"
+                }
+              },
+              "slotBasedPlan": {
+                "slots": "$$RESULT=s11 env: {  }",
+                "stages": "[3] project [s11 = newObj(\"_id\", s8, \"count\", s10)] \n[3] project [s10 = (convert ( s9, int32) ?: s9)] \n[3] group [s8] [s9 = count()] spillSlots[s7] mergingExprs[sum(s7)] \n[3] project [s8 = (s1 ?: null)] \n[1] filter {((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false)))} \n[1] scan s5 s6 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = dataset, s4 = timestamp] @\"59078d5b-6067-442d-b05d-f6c86ac6a08d\" true false "
+              }
+            },
+            "rejectedPlans": []
+          },
+          "executionStats": {
+            "executionSuccess": true,
+            "nReturned": 7,
+            "executionTimeMillis": 72,
+            "totalKeysExamined": 0,
+            "totalDocsExamined": 350000,
+            "executionStages": {
+              "stage": "project",
+              "planNodeId": 3,
+              "nReturned": 7,
+              "executionTimeMillisEstimate": 71,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 5,
+              "restoreState": 5,
+              "isEOF": 1,
+              "projections": {
+                "11": "newObj(\"_id\", s8, \"count\", s10) "
+              },
+              "inputStage": {
+                "stage": "project",
+                "planNodeId": 3,
+                "nReturned": 7,
+                "executionTimeMillisEstimate": 71,
+                "opens": 1,
+                "closes": 1,
+                "saveState": 5,
+                "restoreState": 5,
+                "isEOF": 1,
+                "projections": {
+                  "10": "(convert ( s9, int32) ?: s9) "
+                },
+                "inputStage": {
+                  "stage": "group",
+                  "planNodeId": 3,
+                  "nReturned": 7,
+                  "executionTimeMillisEstimate": 71,
+                  "opens": 1,
+                  "closes": 1,
+                  "saveState": 5,
+                  "restoreState": 5,
+                  "isEOF": 1,
+                  "groupBySlots": [
+                    8
+                  ],
+                  "expressions": {
+                    "9": "count() ",
+                    "initExprs": {
+                      "9": null
+                    }
+                  },
+                  "mergingExprs": {
+                    "7": "sum(s7) "
+                  },
+                  "usedDisk": false,
+                  "spills": 0,
+                  "spilledBytes": 0,
+                  "spilledRecords": 0,
+                  "spilledDataStorageSize": 0,
+                  "inputStage": {
+                    "stage": "project",
+                    "planNodeId": 3,
+                    "nReturned": 1683,
+                    "executionTimeMillisEstimate": 71,
+                    "opens": 1,
+                    "closes": 1,
+                    "saveState": 5,
+                    "restoreState": 5,
+                    "isEOF": 1,
+                    "projections": {
+                      "8": "(s1 ?: null) "
+                    },
+                    "inputStage": {
+                      "stage": "filter",
+                      "planNodeId": 1,
+                      "nReturned": 1683,
+                      "executionTimeMillisEstimate": 71,
+                      "opens": 1,
+                      "closes": 1,
+                      "saveState": 5,
+                      "restoreState": 5,
+                      "isEOF": 1,
+                      "numTested": 350000,
+                      "filter": "((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false))) ",
+                      "inputStage": {
+                        "stage": "scan",
+                        "planNodeId": 1,
+                        "nReturned": 350000,
+                        "executionTimeMillisEstimate": 41,
+                        "opens": 1,
+                        "closes": 1,
+                        "saveState": 5,
+                        "restoreState": 5,
+                        "isEOF": 1,
+                        "numReads": 350000,
+                        "recordSlot": 5,
+                        "recordIdSlot": 6,
+                        "scanFieldNames": [
+                          "keyword",
+                          "action",
+                          "dataset",
+                          "timestamp"
+                        ],
+                        "scanFieldSlots": [
+                          1,
+                          2,
+                          3,
+                          4
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 71
+      },
+      {
+        "$sort": {
+          "sortKey": {
+            "_id": 1
+          }
+        },
+        "totalDataSizeSortedBytesEstimate": 1771,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledDataStorageSize": 0,
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 71
+      }
+    ],
+    "queryShapeHash": "0BABE8CEA5A54315FF20D3CEB152DF71D15B172A4C46E26E1336E3CDDE249EBC",
+    "serverInfo": {
+      "host": "75b7b075429a",
+      "port": 27017,
+      "version": "8.0.17",
+      "gitVersion": "b20e43625b72f4bb43cc15107f80ac966ae13b6d"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "command": {
+      "aggregate": "user_actions",
+      "pipeline": [
+        {
+          "$match": {
+            "dataset": "history-v2",
+            "action": "search_product",
+            "timestamp": {
+              "$gte": "2026-10-09 16:00:00",
+              "$lt": "2026-10-10 16:00:00"
+            }
+          }
+        },
+        {
+          "$group": {
+            "_id": "$keyword",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "cursor": {},
+      "hint": {
+        "$natural": 1
+      },
+      "$db": "history_v2_behavior"
+    },
+    "ok": 1.0
+  }
+]

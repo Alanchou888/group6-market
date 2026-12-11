@@ -1,0 +1,37 @@
+[
+  {
+    "dataset": "demo",
+    "status": "Applying",
+    "markets": 1
+  },
+  {
+    "dataset": "demo",
+    "status": "Cancelled",
+    "markets": 1
+  },
+  {
+    "dataset": "demo",
+    "status": "Finished",
+    "markets": 1
+  },
+  {
+    "dataset": "demo",
+    "status": "Ongoing",
+    "markets": 1
+  },
+  {
+    "dataset": "demo",
+    "status": "Planning",
+    "markets": 1
+  },
+  {
+    "dataset": "demo",
+    "status": "Ready",
+    "markets": 1
+  },
+  {
+    "dataset": "history-v2",
+    "status": "Finished",
+    "markets": 104
+  }
+]

@@ -1,0 +1,13 @@
+﻿_id,searches,zero_results,unique_sessions,zero_result_ratio
+"{'action': 'search_product', 'keyword': '咖啡'}",9902,0,8936,0.0
+"{'action': 'search_product', 'keyword': '芭樂'}",7750,95,7151,0.012258064516129033
+"{'action': 'search_product', 'keyword': '司康'}",5879,37,5544,0.006293587344786528
+"{'action': 'search_product', 'keyword': '棉'}",3942,111,3792,0.02815829528158295
+"{'action': 'search_product', 'keyword': '無麩質'}",3908,3908,3764,1.0
+"{'action': 'search_product', 'keyword': '陶'}",3800,78,3660,0.020526315789473684
+"{'action': 'search_market', 'keyword': '圓山'}",3736,0,3607,0.0
+"{'action': 'search_market', 'keyword': '松菸'}",2838,0,2750,0.0
+"{'action': 'search_market', 'keyword': '華山'}",2825,0,2759,0.0
+"{'action': 'search_market', 'keyword': '北平'}",1942,0,1911,0.0
+"{'action': 'search_product', 'keyword': '無糖果醬'}",1915,1915,1865,1.0
+"{'action': 'search_market', 'keyword': '夜市'}",991,991,974,1.0

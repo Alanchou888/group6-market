@@ -1,0 +1,44 @@
+[
+  {
+    "category_name": "手作飲品",
+    "products": 730,
+    "min_price": "50.00",
+    "max_price": "145.00",
+    "mean_price": "92.9383561643835616"
+  },
+  {
+    "category_name": "日常烘焙",
+    "products": 570,
+    "min_price": "45.00",
+    "max_price": "170.00",
+    "mean_price": "102.0964912280701754"
+  },
+  {
+    "category_name": "生活陶器",
+    "products": 440,
+    "min_price": "160.00",
+    "max_price": "785.00",
+    "mean_price": "435.0795454545454545"
+  },
+  {
+    "category_name": "當季蔬果",
+    "products": 860,
+    "min_price": "45.00",
+    "max_price": "160.00",
+    "mean_price": "95.1220930232558140"
+  },
+  {
+    "category_name": "織物小物",
+    "products": 400,
+    "min_price": "160.00",
+    "max_price": "590.00",
+    "mean_price": "345.7375000000000000"
+  },
+  {
+    "category_name": "農產",
+    "products": 1,
+    "min_price": "75.00",
+    "max_price": "75.00",
+    "mean_price": "75.0000000000000000"
+  }
+]

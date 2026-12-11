@@ -20,3 +20,5 @@ report/final/*.out
 report/final/*.toc
 report/final/*.nav
 report/final/*.snm
+
+/report_handoff.zip

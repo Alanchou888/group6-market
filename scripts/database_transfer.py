@@ -38,7 +38,7 @@ def main():
             "postgresql.dump": command("docker", "exec", pg, "pg_dump", "-U", "market", "-Fc", "--no-owner", "--exclude-table-data=auth_session", args.postgres_db),
             "mongodb.archive.gz": command("docker", "exec", mongo, "sh", "-ec", f'exec mongodump {auth} --db {args.mongo_db} --archive --gzip'),
         }
-        manifest = dict(created_at=datetime.now(timezone.utc).isoformat(), dataset="group6-final-60061211", postgres_db=args.postgres_db,
+        manifest = dict(created_at=datetime.now(timezone.utc).isoformat(), dataset="history-v2-60061211", postgres_db=args.postgres_db,
                         mongo_db=args.mongo_db, counts=counts,
                         postgres_version=command("docker", "exec", pg, "postgres", "--version").decode().strip(),
                         mongo_version=command("docker", "exec", mongo, "mongod", "--version").decode().splitlines()[0], files={})

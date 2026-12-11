@@ -1,0 +1,362 @@
+[
+  {
+    "table": "app_user",
+    "orm_columns": [
+      "user_id",
+      "user_name",
+      "email",
+      "password_hash",
+      "status"
+    ],
+    "database_columns": [
+      "user_id",
+      "user_name",
+      "email",
+      "password_hash",
+      "status"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "user_role",
+    "orm_columns": [
+      "user_id",
+      "role"
+    ],
+    "database_columns": [
+      "user_id",
+      "role"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "auth_session",
+    "orm_columns": [
+      "token_digest",
+      "user_id",
+      "expires_at"
+    ],
+    "database_columns": [
+      "token_digest",
+      "user_id",
+      "expires_at"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "venue",
+    "orm_columns": [
+      "venue_id",
+      "venue_name",
+      "postal_code",
+      "address",
+      "status"
+    ],
+    "database_columns": [
+      "venue_id",
+      "venue_name",
+      "postal_code",
+      "address",
+      "status"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "market_event",
+    "orm_columns": [
+      "market_id",
+      "venue_id",
+      "market_name",
+      "description",
+      "start_date",
+      "end_date",
+      "application_start",
+      "application_end",
+      "status"
+    ],
+    "database_columns": [
+      "market_id",
+      "venue_id",
+      "market_name",
+      "description",
+      "start_date",
+      "end_date",
+      "application_start",
+      "application_end",
+      "status"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "event_session",
+    "orm_columns": [
+      "session_id",
+      "market_id",
+      "session_date",
+      "start_time",
+      "end_time"
+    ],
+    "database_columns": [
+      "session_id",
+      "market_id",
+      "session_date",
+      "start_time",
+      "end_time"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "sponsor",
+    "orm_columns": [
+      "sponsor_id",
+      "sponsor_name",
+      "contact_name",
+      "phone",
+      "email",
+      "status"
+    ],
+    "database_columns": [
+      "sponsor_id",
+      "sponsor_name",
+      "contact_name",
+      "phone",
+      "email",
+      "status"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "event_sponsor",
+    "orm_columns": [
+      "market_id",
+      "sponsor_id",
+      "sponsor_amount",
+      "sponsor_content"
+    ],
+    "database_columns": [
+      "market_id",
+      "sponsor_id",
+      "sponsor_amount",
+      "sponsor_content"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "staff_assignment",
+    "orm_columns": [
+      "market_id",
+      "user_id",
+      "duty"
+    ],
+    "database_columns": [
+      "market_id",
+      "user_id",
+      "duty"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "equipment",
+    "orm_columns": [
+      "equipment_id",
+      "equipment_name",
+      "total_qty",
+      "status"
+    ],
+    "database_columns": [
+      "equipment_id",
+      "equipment_name",
+      "total_qty",
+      "status"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "event_equipment",
+    "orm_columns": [
+      "market_id",
+      "equipment_id",
+      "qty"
+    ],
+    "database_columns": [
+      "market_id",
+      "equipment_id",
+      "qty"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "inventory",
+    "orm_columns": [
+      "assignment_id",
+      "product_id",
+      "stocked_qty",
+      "remaining_qty",
+      "selling_price",
+      "status"
+    ],
+    "database_columns": [
+      "assignment_id",
+      "product_id",
+      "stocked_qty",
+      "remaining_qty",
+      "selling_price",
+      "status"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "customer_order",
+    "orm_columns": [
+      "order_id",
+      "user_id",
+      "assignment_id",
+      "order_time",
+      "completed_time",
+      "cancelled_time",
+      "status",
+      "total_amount",
+      "request_token"
+    ],
+    "database_columns": [
+      "order_id",
+      "user_id",
+      "assignment_id",
+      "order_time",
+      "completed_time",
+      "cancelled_time",
+      "status",
+      "total_amount",
+      "request_token"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "order_item",
+    "orm_columns": [
+      "order_id",
+      "product_id",
+      "unit_price",
+      "qty"
+    ],
+    "database_columns": [
+      "order_id",
+      "product_id",
+      "unit_price",
+      "qty"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "vendor_profile",
+    "orm_columns": [
+      "vendor_id",
+      "user_id",
+      "brand_name",
+      "description",
+      "phone",
+      "status"
+    ],
+    "database_columns": [
+      "vendor_id",
+      "user_id",
+      "brand_name",
+      "description",
+      "phone",
+      "status"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "booth",
+    "orm_columns": [
+      "booth_id",
+      "market_id",
+      "booth_no",
+      "area",
+      "rental_fee",
+      "status"
+    ],
+    "database_columns": [
+      "booth_id",
+      "market_id",
+      "booth_no",
+      "area",
+      "rental_fee",
+      "status"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "booth_application",
+    "orm_columns": [
+      "application_id",
+      "vendor_id",
+      "market_id",
+      "apply_time",
+      "application_note",
+      "status"
+    ],
+    "database_columns": [
+      "application_id",
+      "vendor_id",
+      "market_id",
+      "apply_time",
+      "application_note",
+      "status"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "booth_assignment",
+    "orm_columns": [
+      "assignment_id",
+      "application_id",
+      "booth_id",
+      "assigned_time",
+      "status"
+    ],
+    "database_columns": [
+      "assignment_id",
+      "application_id",
+      "booth_id",
+      "assigned_time",
+      "status"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "product_category",
+    "orm_columns": [
+      "category_id",
+      "category_name"
+    ],
+    "database_columns": [
+      "category_id",
+      "category_name"
+    ],
+    "column_names_match": true
+  },
+  {
+    "table": "product",
+    "orm_columns": [
+      "product_id",
+      "vendor_id",
+      "category_id",
+      "product_name",
+      "description",
+      "base_price",
+      "status"
+    ],
+    "database_columns": [
+      "product_id",
+      "vendor_id",
+      "category_id",
+      "product_name",
+      "description",
+      "base_price",
+      "status"
+    ],
+    "column_names_match": true
+  }
+]

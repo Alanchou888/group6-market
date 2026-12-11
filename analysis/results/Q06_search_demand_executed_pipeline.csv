@@ -1,0 +1,8 @@
+﻿$match,$set,$group,$project,$sort
+"{'dataset': 'history-v2', 'timestamp': {'$gte': datetime.datetime(2026, 9, 1, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800))), '$lt': datetime.datetime(2026, 12, 1, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800)))}}",,,,
+"{'action': {'$in': ['search_product', 'search_market']}, 'keyword': {'$type': 'string'}, 'result_count': {'$type': 'number'}}",,,,
+,{'keyword': {'$trim': {'input': '$keyword'}}},,,
+{'keyword': {'$ne': ''}},,,,
+,,"{'_id': {'action': '$action', 'keyword': '$keyword'}, 'searches': {'$sum': 1}, 'sessions': {'$addToSet': '$session_id'}, 'zero_results': {'$sum': {'$cond': [{'$eq': ['$result_count', 0]}, 1, 0]}}}",,
+,,,"{'searches': 1, 'unique_sessions': {'$size': '$sessions'}, 'zero_results': 1, 'zero_result_ratio': {'$divide': ['$zero_results', '$searches']}}",
+,,,,"{'searches': -1, '_id.action': 1, '_id.keyword': 1}"

@@ -1,0 +1,14 @@
+[
+  {
+    "status": "Completed",
+    "orders": 89768,
+    "completed_nonnull": 89768,
+    "cancelled_nonnull": 0
+  },
+  {
+    "status": "Cancelled",
+    "orders": 10233,
+    "completed_nonnull": 0,
+    "cancelled_nonnull": 10233
+  }
+]

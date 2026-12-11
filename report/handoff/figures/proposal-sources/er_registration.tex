@@ -1,0 +1,60 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+e/.style={draw,fill=white,minimum width=2.95cm,minimum height=.68cm,inner sep=2.3pt,align=center,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont},
+r/.style={diamond,draw,fill=white,aspect=2.15,inner sep=2.4pt,align=center,font=\sffamily\fontsize{8.0}{9.2}\selectfont},
+a/.style={ellipse,draw,fill=white,inner xsep=2.6pt,inner ysep=2.0pt,minimum height=.58cm,align=center,font=\sffamily\fontsize{8.2}{9.2}\selectfont},
+c/.style={fill=white,inner sep=1.1pt,font=\fontsize{8.1}{9.3}\selectfont}]
+
+\node[e] (v) at (4,9) {VENDOR\_PROFILE};
+\node[a] (vAttr0) at (4,10.4) {\underline{Vendor\_id}};
+\draw (v) -- (vAttr0);
+\node[e] (m) at (13.2,9) {MARKET\_EVENT};
+\node[a] (mAttr1) at (13.2,10.4) {\underline{Market\_id}};
+\draw (m) -- (mAttr1);
+\node[e] (a) at (4,5) {BOOTH\_APPLICATION};
+\node[e] (b) at (13.2,5) {BOOTH};
+\node[e] (x) at (8.6,0.6) {BOOTH\_ASSIGNMENT};
+\node[a] (aAttr2) at (1.2,7.2) {\underline{Application\_id}};
+\draw (a) -- (aAttr2);
+\node[a] (aAttr3) at (1.2,5.8) {Apply\_time};
+\draw (a) -- (aAttr3);
+\node[a] (aAttr4) at (1.2,4.2) {Application\_\\note};
+\draw (a) -- (aAttr4);
+\node[a] (aAttr5) at (1.2,2.8) {Status};
+\draw (a) -- (aAttr5);
+\node[a] (bAttr6) at (16,8) {\underline{Booth\_id}};
+\draw (b) -- (bAttr6);
+\node[a] (bAttr7) at (16,6.5) {Booth\_no};
+\draw (b) -- (bAttr7);
+\node[a] (bAttr8) at (16,5) {Area};
+\draw (b) -- (bAttr8);
+\node[a] (bAttr9) at (16,3.5) {Rental\_fee};
+\draw (b) -- (bAttr9);
+\node[a] (bAttr10) at (16,2) {Status};
+\draw (b) -- (bAttr10);
+\node[a] (xAttr11) at (8.6,-1.1) {\underline{Assignment\_id}};
+\draw (x) -- (xAttr11);
+\node[a] (xAttr12) at (5.4,-0.6) {Assigned\_time};
+\draw (x) -- (xAttr12);
+\node[a] (xAttr13) at (11.8,-0.6) {Status};
+\draw (x) -- (xAttr13);
+\node[r] (submit) at (4,7) {SUBMITS};
+\node[r] (receive) at (8.6,7) {RECEIVES};
+\node[r] (has) at (13.2,7) {HAS\_BOOTH};
+\node[r] (forapp) at (6.3,2.7) {RESULTS\_IN};
+\node[r] (forbooth) at (10.9,2.7) {USES};
+\draw (v.south) -- (submit.north) (submit.south) -- (a.north);
+\draw (m.south west) -- (receive.north east) (receive.south west) -- (a.north east);
+\draw (m.south) -- (has.north) (has.south) -- (b.north);
+\draw (a.south east) -- (forapp.north west) (forapp.south east) -- (x.north west);
+\draw (b.south west) -- (forbooth.north east) (forbooth.south west) -- (x.north east);
+\node[c] at (4.55,8.1) {(0,N)};
+\node[c] at (4.55,6) {(1,1)};
+\node[c] at (11.3,8.25) {(0,N)};
+\node[c] at (5.85,5.85) {(1,1)};
+\node[c] at (13.75,8.1) {(0,N)};
+\node[c] at (13.75,6) {(1,1)};
+\node[c] at (5.65,4.2) {(0,N)};
+\node[c] at (7.1,1.4) {(1,1)};
+\node[c] at (11.55,4.2) {(0,N)};
+\node[c] at (10.1,1.4) {(1,1)};
+\end{tikzpicture}

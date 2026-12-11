@@ -1,0 +1,578 @@
+[
+  {
+    "table_name": "app_user",
+    "tgname": "RI_ConstraintTrigger_a_18117",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18117\" AFTER DELETE ON app_user FROM user_role NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "app_user",
+    "tgname": "RI_ConstraintTrigger_a_18118",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18118\" AFTER UPDATE ON app_user FROM user_role NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "app_user",
+    "tgname": "RI_ConstraintTrigger_a_18136",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18136\" AFTER DELETE ON app_user FROM vendor_profile NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "app_user",
+    "tgname": "RI_ConstraintTrigger_a_18137",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18137\" AFTER UPDATE ON app_user FROM vendor_profile NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "app_user",
+    "tgname": "RI_ConstraintTrigger_a_18265",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18265\" AFTER DELETE ON app_user FROM staff_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "app_user",
+    "tgname": "RI_ConstraintTrigger_a_18266",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18266\" AFTER UPDATE ON app_user FROM staff_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "app_user",
+    "tgname": "RI_ConstraintTrigger_a_18311",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18311\" AFTER DELETE ON app_user FROM customer_order NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "app_user",
+    "tgname": "RI_ConstraintTrigger_a_18312",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18312\" AFTER UPDATE ON app_user FROM customer_order NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "app_user",
+    "tgname": "RI_ConstraintTrigger_a_18363",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18363\" AFTER DELETE ON app_user FROM auth_session NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "app_user",
+    "tgname": "RI_ConstraintTrigger_a_18364",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18364\" AFTER UPDATE ON app_user FROM auth_session NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "auth_session",
+    "tgname": "RI_ConstraintTrigger_c_18365",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18365\" AFTER INSERT ON auth_session FROM app_user NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "auth_session",
+    "tgname": "RI_ConstraintTrigger_c_18366",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18366\" AFTER UPDATE ON auth_session FROM app_user NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "booth",
+    "tgname": "RI_ConstraintTrigger_a_18284",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18284\" AFTER DELETE ON booth FROM booth_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "booth",
+    "tgname": "RI_ConstraintTrigger_a_18285",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18285\" AFTER UPDATE ON booth FROM booth_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "booth",
+    "tgname": "RI_ConstraintTrigger_c_18155",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18155\" AFTER INSERT ON booth FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "booth",
+    "tgname": "RI_ConstraintTrigger_c_18156",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18156\" AFTER UPDATE ON booth FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "booth_application",
+    "tgname": "RI_ConstraintTrigger_a_18279",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18279\" AFTER DELETE ON booth_application FROM booth_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "booth_application",
+    "tgname": "RI_ConstraintTrigger_a_18280",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18280\" AFTER UPDATE ON booth_application FROM booth_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "booth_application",
+    "tgname": "RI_ConstraintTrigger_c_18173",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18173\" AFTER INSERT ON booth_application FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "booth_application",
+    "tgname": "RI_ConstraintTrigger_c_18174",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18174\" AFTER UPDATE ON booth_application FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "booth_application",
+    "tgname": "RI_ConstraintTrigger_c_18178",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18178\" AFTER INSERT ON booth_application FROM vendor_profile NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "booth_application",
+    "tgname": "RI_ConstraintTrigger_c_18179",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18179\" AFTER UPDATE ON booth_application FROM vendor_profile NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "booth_assignment",
+    "tgname": "RI_ConstraintTrigger_a_18306",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18306\" AFTER DELETE ON booth_assignment FROM customer_order NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "booth_assignment",
+    "tgname": "RI_ConstraintTrigger_a_18307",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18307\" AFTER UPDATE ON booth_assignment FROM customer_order NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "booth_assignment",
+    "tgname": "RI_ConstraintTrigger_a_18327",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18327\" AFTER DELETE ON booth_assignment FROM inventory NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "booth_assignment",
+    "tgname": "RI_ConstraintTrigger_a_18328",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18328\" AFTER UPDATE ON booth_assignment FROM inventory NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "booth_assignment",
+    "tgname": "RI_ConstraintTrigger_c_18281",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18281\" AFTER INSERT ON booth_assignment FROM booth_application NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "booth_assignment",
+    "tgname": "RI_ConstraintTrigger_c_18282",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18282\" AFTER UPDATE ON booth_assignment FROM booth_application NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "booth_assignment",
+    "tgname": "RI_ConstraintTrigger_c_18286",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18286\" AFTER INSERT ON booth_assignment FROM booth NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "booth_assignment",
+    "tgname": "RI_ConstraintTrigger_c_18287",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18287\" AFTER UPDATE ON booth_assignment FROM booth NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "customer_order",
+    "tgname": "RI_ConstraintTrigger_a_18344",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18344\" AFTER DELETE ON customer_order FROM order_item NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "customer_order",
+    "tgname": "RI_ConstraintTrigger_a_18345",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18345\" AFTER UPDATE ON customer_order FROM order_item NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "customer_order",
+    "tgname": "RI_ConstraintTrigger_c_18308",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18308\" AFTER INSERT ON customer_order FROM booth_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "customer_order",
+    "tgname": "RI_ConstraintTrigger_c_18309",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18309\" AFTER UPDATE ON customer_order FROM booth_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "customer_order",
+    "tgname": "RI_ConstraintTrigger_c_18313",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18313\" AFTER INSERT ON customer_order FROM app_user NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "customer_order",
+    "tgname": "RI_ConstraintTrigger_c_18314",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18314\" AFTER UPDATE ON customer_order FROM app_user NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "equipment",
+    "tgname": "RI_ConstraintTrigger_a_18187",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18187\" AFTER DELETE ON equipment FROM event_equipment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "equipment",
+    "tgname": "RI_ConstraintTrigger_a_18188",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18188\" AFTER UPDATE ON equipment FROM event_equipment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "event_equipment",
+    "tgname": "RI_ConstraintTrigger_c_18189",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18189\" AFTER INSERT ON event_equipment FROM equipment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "event_equipment",
+    "tgname": "RI_ConstraintTrigger_c_18190",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18190\" AFTER UPDATE ON event_equipment FROM equipment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "event_equipment",
+    "tgname": "RI_ConstraintTrigger_c_18194",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18194\" AFTER INSERT ON event_equipment FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "event_equipment",
+    "tgname": "RI_ConstraintTrigger_c_18195",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18195\" AFTER UPDATE ON event_equipment FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "event_session",
+    "tgname": "RI_ConstraintTrigger_c_18208",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18208\" AFTER INSERT ON event_session FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "event_session",
+    "tgname": "RI_ConstraintTrigger_c_18209",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18209\" AFTER UPDATE ON event_session FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "event_sponsor",
+    "tgname": "RI_ConstraintTrigger_c_18224",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18224\" AFTER INSERT ON event_sponsor FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "event_sponsor",
+    "tgname": "RI_ConstraintTrigger_c_18225",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18225\" AFTER UPDATE ON event_sponsor FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "event_sponsor",
+    "tgname": "RI_ConstraintTrigger_c_18229",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18229\" AFTER INSERT ON event_sponsor FROM sponsor NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "event_sponsor",
+    "tgname": "RI_ConstraintTrigger_c_18230",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18230\" AFTER UPDATE ON event_sponsor FROM sponsor NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "inventory",
+    "tgname": "RI_ConstraintTrigger_c_18329",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18329\" AFTER INSERT ON inventory FROM booth_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "inventory",
+    "tgname": "RI_ConstraintTrigger_c_18330",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18330\" AFTER UPDATE ON inventory FROM booth_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "inventory",
+    "tgname": "RI_ConstraintTrigger_c_18334",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18334\" AFTER INSERT ON inventory FROM product NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "inventory",
+    "tgname": "RI_ConstraintTrigger_c_18335",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18335\" AFTER UPDATE ON inventory FROM product NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18153",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18153\" AFTER DELETE ON market_event FROM booth NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18154",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18154\" AFTER UPDATE ON market_event FROM booth NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18171",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18171\" AFTER DELETE ON market_event FROM booth_application NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18172",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18172\" AFTER UPDATE ON market_event FROM booth_application NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18192",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18192\" AFTER DELETE ON market_event FROM event_equipment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18193",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18193\" AFTER UPDATE ON market_event FROM event_equipment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18206",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18206\" AFTER DELETE ON market_event FROM event_session NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18207",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18207\" AFTER UPDATE ON market_event FROM event_session NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18222",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18222\" AFTER DELETE ON market_event FROM event_sponsor NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18223",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18223\" AFTER UPDATE ON market_event FROM event_sponsor NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18260",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18260\" AFTER DELETE ON market_event FROM staff_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_a_18261",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18261\" AFTER UPDATE ON market_event FROM staff_assignment NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_c_18107",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18107\" AFTER INSERT ON market_event FROM venue NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "market_event",
+    "tgname": "RI_ConstraintTrigger_c_18108",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18108\" AFTER UPDATE ON market_event FROM venue NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "order_item",
+    "tgname": "RI_ConstraintTrigger_c_18346",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18346\" AFTER INSERT ON order_item FROM customer_order NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "order_item",
+    "tgname": "RI_ConstraintTrigger_c_18347",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18347\" AFTER UPDATE ON order_item FROM customer_order NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "order_item",
+    "tgname": "RI_ConstraintTrigger_c_18351",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18351\" AFTER INSERT ON order_item FROM product NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "order_item",
+    "tgname": "RI_ConstraintTrigger_c_18352",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18352\" AFTER UPDATE ON order_item FROM product NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "product",
+    "tgname": "RI_ConstraintTrigger_a_18332",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18332\" AFTER DELETE ON product FROM inventory NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "product",
+    "tgname": "RI_ConstraintTrigger_a_18333",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18333\" AFTER UPDATE ON product FROM inventory NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "product",
+    "tgname": "RI_ConstraintTrigger_a_18349",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18349\" AFTER DELETE ON product FROM order_item NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "product",
+    "tgname": "RI_ConstraintTrigger_a_18350",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18350\" AFTER UPDATE ON product FROM order_item NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "product",
+    "tgname": "RI_ConstraintTrigger_c_18246",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18246\" AFTER INSERT ON product FROM product_category NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "product",
+    "tgname": "RI_ConstraintTrigger_c_18247",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18247\" AFTER UPDATE ON product FROM product_category NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "product",
+    "tgname": "RI_ConstraintTrigger_c_18251",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18251\" AFTER INSERT ON product FROM vendor_profile NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "product",
+    "tgname": "RI_ConstraintTrigger_c_18252",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18252\" AFTER UPDATE ON product FROM vendor_profile NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "product_category",
+    "tgname": "RI_ConstraintTrigger_a_18244",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18244\" AFTER DELETE ON product_category FROM product NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "product_category",
+    "tgname": "RI_ConstraintTrigger_a_18245",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18245\" AFTER UPDATE ON product_category FROM product NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "sponsor",
+    "tgname": "RI_ConstraintTrigger_a_18227",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18227\" AFTER DELETE ON sponsor FROM event_sponsor NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "sponsor",
+    "tgname": "RI_ConstraintTrigger_a_18228",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18228\" AFTER UPDATE ON sponsor FROM event_sponsor NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "staff_assignment",
+    "tgname": "RI_ConstraintTrigger_c_18262",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18262\" AFTER INSERT ON staff_assignment FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "staff_assignment",
+    "tgname": "RI_ConstraintTrigger_c_18263",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18263\" AFTER UPDATE ON staff_assignment FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "staff_assignment",
+    "tgname": "RI_ConstraintTrigger_c_18267",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18267\" AFTER INSERT ON staff_assignment FROM app_user NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "staff_assignment",
+    "tgname": "RI_ConstraintTrigger_c_18268",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18268\" AFTER UPDATE ON staff_assignment FROM app_user NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "user_role",
+    "tgname": "RI_ConstraintTrigger_c_18119",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18119\" AFTER INSERT ON user_role FROM app_user NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "user_role",
+    "tgname": "RI_ConstraintTrigger_c_18120",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18120\" AFTER UPDATE ON user_role FROM app_user NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "vendor_profile",
+    "tgname": "RI_ConstraintTrigger_a_18176",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18176\" AFTER DELETE ON vendor_profile FROM booth_application NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "vendor_profile",
+    "tgname": "RI_ConstraintTrigger_a_18177",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18177\" AFTER UPDATE ON vendor_profile FROM booth_application NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "vendor_profile",
+    "tgname": "RI_ConstraintTrigger_a_18249",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18249\" AFTER DELETE ON vendor_profile FROM product NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "vendor_profile",
+    "tgname": "RI_ConstraintTrigger_a_18250",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18250\" AFTER UPDATE ON vendor_profile FROM product NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  },
+  {
+    "table_name": "vendor_profile",
+    "tgname": "RI_ConstraintTrigger_c_18138",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18138\" AFTER INSERT ON vendor_profile FROM app_user NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+  },
+  {
+    "table_name": "vendor_profile",
+    "tgname": "RI_ConstraintTrigger_c_18139",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18139\" AFTER UPDATE ON vendor_profile FROM app_user NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+  },
+  {
+    "table_name": "venue",
+    "tgname": "RI_ConstraintTrigger_a_18105",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18105\" AFTER DELETE ON venue FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_del\"()"
+  },
+  {
+    "table_name": "venue",
+    "tgname": "RI_ConstraintTrigger_a_18106",
+    "tgisinternal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18106\" AFTER UPDATE ON venue FROM market_event NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_restrict_upd\"()"
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "experiments": [
+    {
+      "name": "01_correlated",
+      "sql": "SELECT u.user_id,(SELECT count(*) FROM customer_order o WHERE o.user_id=u.user_id AND o.status='Completed') AS n,\n           (SELECT coalesce(sum(total_amount),0) FROM customer_order o WHERE o.user_id=u.user_id AND o.status='Completed') AS revenue\n           FROM app_user u ORDER BY u.user_id",
+      "index_changes": [],
+      "result_rows": 5385,
+      "result_sha256": "ab00a7c28c91e5d58821b9b4bb7690020a92aaea04e4be86a9f35a1afebd9c93"
+    },
+    {
+      "name": "01_grouped",
+      "sql": "WITH s AS (SELECT user_id,count(*) AS n,sum(total_amount) AS revenue FROM customer_order WHERE status='Completed' GROUP BY user_id)\n           SELECT u.user_id,coalesce(s.n,0) AS n,coalesce(s.revenue,0) AS revenue FROM app_user u LEFT JOIN s USING(user_id) ORDER BY u.user_id",
+      "index_changes": [],
+      "result_rows": 5385,
+      "result_sha256": "ab00a7c28c91e5d58821b9b4bb7690020a92aaea04e4be86a9f35a1afebd9c93"
+    },
+    {
+      "name": "02_existing_keys",
+      "sql": "SELECT order_id,order_time,total_amount FROM customer_order WHERE user_id=1289 ORDER BY order_time DESC,order_id DESC LIMIT 20",
+      "index_changes": [
+        "DROP INDEX \"ix_customer_order_assignment_time\"",
+        "DROP INDEX \"ix_customer_order_user_history\""
+      ],
+      "result_rows": 20,
+      "result_sha256": "8081d7da854129381638d38f87c139418db93ec80f1d56f101121fabad3ef473"
+    },
+    {
+      "name": "02_single",
+      "sql": "SELECT order_id,order_time,total_amount FROM customer_order WHERE user_id=1289 ORDER BY order_time DESC,order_id DESC LIMIT 20",
+      "index_changes": [
+        "DROP INDEX \"ix_customer_order_assignment_time\"",
+        "DROP INDEX \"ix_customer_order_user_history\"",
+        "CREATE INDEX experiment_user ON customer_order(user_id)"
+      ],
+      "result_rows": 20,
+      "result_sha256": "8081d7da854129381638d38f87c139418db93ec80f1d56f101121fabad3ef473"
+    },
+    {
+      "name": "02_composite",
+      "sql": "SELECT order_id,order_time,total_amount FROM customer_order WHERE user_id=1289 ORDER BY order_time DESC,order_id DESC LIMIT 20",
+      "index_changes": [
+        "DROP INDEX \"ix_customer_order_assignment_time\"",
+        "DROP INDEX \"ix_customer_order_user_history\"",
+        "CREATE INDEX experiment_user ON customer_order(user_id)",
+        "DROP INDEX experiment_user",
+        "CREATE INDEX experiment_history ON customer_order(user_id,order_time DESC,order_id DESC)"
+      ],
+      "result_rows": 20,
+      "result_sha256": "8081d7da854129381638d38f87c139418db93ec80f1d56f101121fabad3ef473"
+    },
+    {
+      "name": "03_baseline",
+      "sql": "SELECT order_id,order_time,total_amount FROM customer_order WHERE user_id=1289 AND status='Completed' ORDER BY order_time DESC,order_id DESC LIMIT 20",
+      "index_changes": [
+        "DROP INDEX \"ix_customer_order_assignment_time\"",
+        "DROP INDEX \"ix_customer_order_user_history\"",
+        "CREATE INDEX experiment_user ON customer_order(user_id)",
+        "DROP INDEX experiment_user",
+        "CREATE INDEX experiment_history ON customer_order(user_id,order_time DESC,order_id DESC)",
+        "DROP INDEX experiment_history"
+      ],
+      "result_rows": 20,
+      "result_sha256": "4709eb284fccad598c048136673cf487e0f1c472059f53f857da77d208bc9fa3"
+    },
+    {
+      "name": "03_covering",
+      "sql": "SELECT order_id,order_time,total_amount FROM customer_order WHERE user_id=1289 AND status='Completed' ORDER BY order_time DESC,order_id DESC LIMIT 20",
+      "index_changes": [
+        "DROP INDEX \"ix_customer_order_assignment_time\"",
+        "DROP INDEX \"ix_customer_order_user_history\"",
+        "CREATE INDEX experiment_user ON customer_order(user_id)",
+        "DROP INDEX experiment_user",
+        "CREATE INDEX experiment_history ON customer_order(user_id,order_time DESC,order_id DESC)",
+        "DROP INDEX experiment_history",
+        "CREATE INDEX experiment_full ON customer_order(user_id,order_time DESC,order_id DESC) INCLUDE(total_amount,status)"
+      ],
+      "result_rows": 20,
+      "result_sha256": "4709eb284fccad598c048136673cf487e0f1c472059f53f857da77d208bc9fa3"
+    },
+    {
+      "name": "03_partial_covering",
+      "sql": "SELECT order_id,order_time,total_amount FROM customer_order WHERE user_id=1289 AND status='Completed' ORDER BY order_time DESC,order_id DESC LIMIT 20",
+      "index_changes": [
+        "DROP INDEX \"ix_customer_order_assignment_time\"",
+        "DROP INDEX \"ix_customer_order_user_history\"",
+        "CREATE INDEX experiment_user ON customer_order(user_id)",
+        "DROP INDEX experiment_user",
+        "CREATE INDEX experiment_history ON customer_order(user_id,order_time DESC,order_id DESC)",
+        "DROP INDEX experiment_history",
+        "CREATE INDEX experiment_full ON customer_order(user_id,order_time DESC,order_id DESC) INCLUDE(total_amount,status)",
+        "DROP INDEX experiment_full",
+        "CREATE INDEX experiment_partial ON customer_order(user_id,order_time DESC,order_id DESC) INCLUDE(total_amount) WHERE status='Completed'"
+      ],
+      "result_rows": 20,
+      "result_sha256": "4709eb284fccad598c048136673cf487e0f1c472059f53f857da77d208bc9fa3"
+    },
+    {
+      "name": "04_optimizer",
+      "sql": "SELECT p.category_id,sum(i.qty*i.unit_price) FROM order_item i JOIN customer_order o USING(order_id) JOIN product p USING(product_id) WHERE o.status='Completed' GROUP BY p.category_id",
+      "index_changes": [
+        "DROP INDEX \"ix_customer_order_assignment_time\"",
+        "DROP INDEX \"ix_customer_order_user_history\"",
+        "CREATE INDEX experiment_user ON customer_order(user_id)",
+        "DROP INDEX experiment_user",
+        "CREATE INDEX experiment_history ON customer_order(user_id,order_time DESC,order_id DESC)",
+        "DROP INDEX experiment_history",
+        "CREATE INDEX experiment_full ON customer_order(user_id,order_time DESC,order_id DESC) INCLUDE(total_amount,status)",
+        "DROP INDEX experiment_full",
+        "CREATE INDEX experiment_partial ON customer_order(user_id,order_time DESC,order_id DESC) INCLUDE(total_amount) WHERE status='Completed'"
+      ],
+      "result_rows": 6,
+      "result_sha256": "2d4ad4b4649b11ae3f0214aedf85a0f418fe36f4afc14973e871b9d97687854f"
+    },
+    {
+      "name": "04_educational_nestloop",
+      "sql": "SELECT p.category_id,sum(i.qty*i.unit_price) FROM order_item i JOIN customer_order o USING(order_id) JOIN product p USING(product_id) WHERE o.status='Completed' GROUP BY p.category_id",
+      "index_changes": [
+        "DROP INDEX \"ix_customer_order_assignment_time\"",
+        "DROP INDEX \"ix_customer_order_user_history\"",
+        "CREATE INDEX experiment_user ON customer_order(user_id)",
+        "DROP INDEX experiment_user",
+        "CREATE INDEX experiment_history ON customer_order(user_id,order_time DESC,order_id DESC)",
+        "DROP INDEX experiment_history",
+        "CREATE INDEX experiment_full ON customer_order(user_id,order_time DESC,order_id DESC) INCLUDE(total_amount,status)",
+        "DROP INDEX experiment_full",
+        "CREATE INDEX experiment_partial ON customer_order(user_id,order_time DESC,order_id DESC) INCLUDE(total_amount) WHERE status='Completed'"
+      ],
+      "result_rows": 6,
+      "result_sha256": "2d4ad4b4649b11ae3f0214aedf85a0f418fe36f4afc14973e871b9d97687854f"
+    },
+    {
+      "name": "04_educational_hashjoin",
+      "sql": "SELECT p.category_id,sum(i.qty*i.unit_price) FROM order_item i JOIN customer_order o USING(order_id) JOIN product p USING(product_id) WHERE o.status='Completed' GROUP BY p.category_id",
+      "index_changes": [
+        "DROP INDEX \"ix_customer_order_assignment_time\"",
+        "DROP INDEX \"ix_customer_order_user_history\"",
+        "CREATE INDEX experiment_user ON customer_order(user_id)",
+        "DROP INDEX experiment_user",
+        "CREATE INDEX experiment_history ON customer_order(user_id,order_time DESC,order_id DESC)",
+        "DROP INDEX experiment_history",
+        "CREATE INDEX experiment_full ON customer_order(user_id,order_time DESC,order_id DESC) INCLUDE(total_amount,status)",
+        "DROP INDEX experiment_full",
+        "CREATE INDEX experiment_partial ON customer_order(user_id,order_time DESC,order_id DESC) INCLUDE(total_amount) WHERE status='Completed'"
+      ],
+      "result_rows": 6,
+      "result_sha256": "2d4ad4b4649b11ae3f0214aedf85a0f418fe36f4afc14973e871b9d97687854f"
+    },
+    {
+      "name": "04_educational_mergejoin",
+      "sql": "SELECT p.category_id,sum(i.qty*i.unit_price) FROM order_item i JOIN customer_order o USING(order_id) JOIN product p USING(product_id) WHERE o.status='Completed' GROUP BY p.category_id",
+      "index_changes": [
+        "DROP INDEX \"ix_customer_order_assignment_time\"",
+        "DROP INDEX \"ix_customer_order_user_history\"",
+        "CREATE INDEX experiment_user ON customer_order(user_id)",
+        "DROP INDEX experiment_user",
+        "CREATE INDEX experiment_history ON customer_order(user_id,order_time DESC,order_id DESC)",
+        "DROP INDEX experiment_history",
+        "CREATE INDEX experiment_full ON customer_order(user_id,order_time DESC,order_id DESC) INCLUDE(total_amount,status)",
+        "DROP INDEX experiment_full",
+        "CREATE INDEX experiment_partial ON customer_order(user_id,order_time DESC,order_id DESC) INCLUDE(total_amount) WHERE status='Completed'"
+      ],
+      "result_rows": 6,
+      "result_sha256": "2d4ad4b4649b11ae3f0214aedf85a0f418fe36f4afc14973e871b9d97687854f"
+    }
+  ],
+  "result_equivalence": {
+    "01": true,
+    "02": true,
+    "03": true,
+    "04": true
+  }
+}

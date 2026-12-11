@@ -76,6 +76,11 @@
   },
   {
     "tablename": "customer_order",
+    "indexname": "ix_customer_order_user_history",
+    "indexdef": "CREATE INDEX ix_customer_order_user_history ON public.customer_order USING btree (user_id, order_time DESC, order_id DESC)"
+  },
+  {
+    "tablename": "customer_order",
     "indexname": "pk_customer_order",
     "indexdef": "CREATE UNIQUE INDEX pk_customer_order ON public.customer_order USING btree (order_id)"
   },

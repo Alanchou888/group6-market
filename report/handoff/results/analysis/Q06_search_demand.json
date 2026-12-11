@@ -1,0 +1,122 @@
+[
+  {
+    "_id": {
+      "action": "search_product",
+      "keyword": "咖啡"
+    },
+    "searches": 9902,
+    "zero_results": 0,
+    "unique_sessions": 8936,
+    "zero_result_ratio": 0.0
+  },
+  {
+    "_id": {
+      "action": "search_product",
+      "keyword": "芭樂"
+    },
+    "searches": 7750,
+    "zero_results": 95,
+    "unique_sessions": 7151,
+    "zero_result_ratio": 0.012258064516129033
+  },
+  {
+    "_id": {
+      "action": "search_product",
+      "keyword": "司康"
+    },
+    "searches": 5879,
+    "zero_results": 37,
+    "unique_sessions": 5544,
+    "zero_result_ratio": 0.006293587344786528
+  },
+  {
+    "_id": {
+      "action": "search_product",
+      "keyword": "棉"
+    },
+    "searches": 3942,
+    "zero_results": 111,
+    "unique_sessions": 3792,
+    "zero_result_ratio": 0.02815829528158295
+  },
+  {
+    "_id": {
+      "action": "search_product",
+      "keyword": "無麩質"
+    },
+    "searches": 3908,
+    "zero_results": 3908,
+    "unique_sessions": 3764,
+    "zero_result_ratio": 1.0
+  },
+  {
+    "_id": {
+      "action": "search_product",
+      "keyword": "陶"
+    },
+    "searches": 3800,
+    "zero_results": 78,
+    "unique_sessions": 3660,
+    "zero_result_ratio": 0.020526315789473684
+  },
+  {
+    "_id": {
+      "action": "search_market",
+      "keyword": "圓山"
+    },
+    "searches": 3736,
+    "zero_results": 0,
+    "unique_sessions": 3607,
+    "zero_result_ratio": 0.0
+  },
+  {
+    "_id": {
+      "action": "search_market",
+      "keyword": "松菸"
+    },
+    "searches": 2838,
+    "zero_results": 0,
+    "unique_sessions": 2750,
+    "zero_result_ratio": 0.0
+  },
+  {
+    "_id": {
+      "action": "search_market",
+      "keyword": "華山"
+    },
+    "searches": 2825,
+    "zero_results": 0,
+    "unique_sessions": 2759,
+    "zero_result_ratio": 0.0
+  },
+  {
+    "_id": {
+      "action": "search_market",
+      "keyword": "北平"
+    },
+    "searches": 1942,
+    "zero_results": 0,
+    "unique_sessions": 1911,
+    "zero_result_ratio": 0.0
+  },
+  {
+    "_id": {
+      "action": "search_product",
+      "keyword": "無糖果醬"
+    },
+    "searches": 1915,
+    "zero_results": 1915,
+    "unique_sessions": 1865,
+    "zero_result_ratio": 1.0
+  },
+  {
+    "_id": {
+      "action": "search_market",
+      "keyword": "夜市"
+    },
+    "searches": 991,
+    "zero_results": 991,
+    "unique_sessions": 974,
+    "zero_result_ratio": 1.0
+  }
+]

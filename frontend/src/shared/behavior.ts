@@ -20,11 +20,12 @@ export function observe(action: Action, fields: Record<string, unknown>) {
 }
 
 export function observeRead(path: string, result: unknown) {
+  if (/^\/(organizer|vendor|staff|account)(\/|$)/.test(location.pathname)) return
   const url = new URL(path, location.origin)
   const route = url.pathname
   const fields: Record<string, unknown> = {}
   let action: Action
-  if (route === "/markets" || route === "/inventory") {
+  if (route === "/markets" || route === "/inventory" || route === "/products") {
     if (url.searchParams.has("internal") || url.searchParams.has("date_from") && !location.pathname.startsWith("/markets")) return
     action = route === "/markets" ? "search_market" : "search_product"
     fields.keyword = url.searchParams.get("q") ?? ""

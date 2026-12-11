@@ -15,7 +15,7 @@ export const SESSION_EXPIRED_EVENT = "market-session-expired"
 
 export async function api<T>(
   path: string,
-  options: { method?: string; body?: unknown; signal?: AbortSignal } = {},
+  options: { method?: string; body?: unknown; signal?: AbortSignal; trackRead?: boolean } = {},
 ): Promise<T> {
   const response = await fetch(`/api/v1${path}`, {
     method: options.method ?? "GET",
@@ -39,7 +39,7 @@ export async function api<T>(
   }
   if (response.status === 204) return undefined as T
   const result = await response.json()
-  if ((options.method ?? "GET") === "GET" && !options.signal?.aborted) observeRead(path, result)
+  if (options.trackRead && (options.method ?? "GET") === "GET" && !options.signal?.aborted) observeRead(path, result)
   return result
 }
 

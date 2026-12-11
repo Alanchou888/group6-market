@@ -119,7 +119,7 @@ docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo -v 
 MongoDB 實際觀測可在網頁搜尋、點入活動或展開商品與攤商資訊後，執行以下命令核對，重送同一訂單只保留一個成功事件。
 
 ```powershell
-docker compose -p group6-market exec api python -c "from app.modules.behavior.store import BehaviorStore; s=BehaviorStore(timeout_ms=10000); print(list(s.collection.aggregate([{'\u0024group': {'_id':'\u0024action','count':{'\u0024sum':1}}}]))); s.close()"
+docker compose -p group6-market exec api python -c 'from app.modules.behavior.store import BehaviorStore; s=BehaviorStore(timeout_ms=10000); print(list(s.collection.aggregate([{"$group": {"_id":"$action","count":{"$sum":1}}}]))); s.close()'
 ```
 
 ## 效能與併行控制重現

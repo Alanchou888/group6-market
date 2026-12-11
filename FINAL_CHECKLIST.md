@@ -45,6 +45,6 @@
 | 助教問答 | 完成 | `docs/final/ta-questions.md` | 32 題按實際實作回答 | 無 |
 | 已確認分工 | 部分待確認 | 報告第 20 頁 | 模組與 Git 職責、原提案名單 | B/C/D 姓名與帳號對應待組員核對 |
 | 心得與 YouTube | 待組員 | 封面與報告第 20 頁 | 明列待補欄位 | 本人撰寫、真人錄影與上傳 |
-| GitHub feature branch、PR | 執行中 | `feature/final-integration` | 公開 artifact 與提交檢查 | 團隊審閱後決定合併 main |
+| GitHub feature branch、PR | 完成 | `feature/final-integration` | [PR #5](https://github.com/Alanchou888/group6-market/pull/5)，已推送且可合併 | 團隊審閱後決定合併 main |
 
 原始測試輸出保存在 `docs/final/evidence`，備份版本、大小與 SHA-256 位於 `backups/manifest.json`。

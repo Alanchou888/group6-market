@@ -53,5 +53,19 @@ services:
       timeout: 4s
       retries: 20
 
+  order-expirer:
+    build: ./backend
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-market}
+      POSTGRES_USER: ${POSTGRES_USER:-market}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      ORDER_EXPIRY_INTERVAL_SECONDS: ${ORDER_EXPIRY_INTERVAL_SECONDS:-60}
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["python", "-m", "app.modules.orders.expire", "--loop"]
+    restart: unless-stopped
+
 volumes:
   market_pg:

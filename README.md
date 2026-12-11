@@ -35,6 +35,17 @@ docker compose -p group6-market exec api python -m app.seed
 
 `WEB_PORT` 預設 8080，`WEB_BIND` 預設 127.0.0.1。改埠號時同步更新 `APP_ORIGINS`。API 與 PostgreSQL 透過 Compose 私有網路連線。停止服務用 `docker compose -p group6-market down`。
 
+### 訂單逾時取消
+
+消費者預訂後須在 10 分鐘內到攤位付款取貨。Compose 的 `order-expirer` 服務會依 `ORDER_EXPIRY_INTERVAL_SECONDS`（預設 60 秒）定期取消逾時的待取貨訂單並回補庫存，不需要有人開著頁面。修改間隔後執行 `docker compose -p group6-market up -d order-expirer` 套用。查看執行紀錄與手動執行一次的指令如下。
+
+```powershell
+docker compose -p group6-market logs -f order-expirer
+docker compose -p group6-market exec api python -m app.modules.orders.expire
+```
+
+不使用 Compose 時，可在設定 `DATABASE_URL` 後從 `backend/` 執行 `python -m app.modules.orders.expire --loop --interval 60`，或交由 cron、Windows 工作排程器定時執行不加 `--loop` 的單次指令。
+
 已啟動的環境若只需要套用前端更新，可以在取得新版程式碼後單獨重建 `web`。以下使用預設專案名稱，自訂名稱時請換成原有名稱。
 
 ```powershell

@@ -183,3 +183,100 @@ Mongo沒有外鍵，API寫入及資料品質檢查驗證參照。Q08在同一歷
   "transaction_event_mismatches": 0
 }
 ```
+
+## 實際UI/API觀測補充
+
+最終還原環境的真實瀏覽器操作另記錄於 handoff_clean_behavior.user_actions，這些操作仍使用課程合成帳號，沒有真實使用者資料。歷史350,000筆與這批未標記history-v2的Demo觀測分開。完整實際action數及每類find_one文件在results/mongo_live_observations.json。
+
+```json
+{
+  "scope": "Actual browser/API observations on final restored synthetic database, separate from history-v2",
+  "database": "handoff_clean_behavior",
+  "collection": "user_actions",
+  "actions": [
+    {
+      "_id": "complete_order",
+      "count": 2
+    },
+    {
+      "_id": "place_order",
+      "count": 4
+    },
+    {
+      "_id": "search_market",
+      "count": 12
+    },
+    {
+      "_id": "search_product",
+      "count": 6
+    },
+    {
+      "_id": "view_market",
+      "count": 7
+    },
+    {
+      "_id": "view_vendor",
+      "count": 1
+    }
+  ],
+  "samples": [
+    {
+      "event_id": "complete_order:100002",
+      "action": "complete_order",
+      "assignment_id": 2153,
+      "order_id": 100002,
+      "session_id": "user:1",
+      "timestamp": "2026-12-11 13:25:45.346000+00:00",
+      "user_id": 1
+    },
+    {
+      "event_id": "place_order:100002",
+      "action": "place_order",
+      "assignment_id": 2153,
+      "order_id": 100002,
+      "session_id": "user:1",
+      "timestamp": "2026-12-11 13:25:42.925000+00:00",
+      "user_id": 1
+    },
+    {
+      "event_id": "0b1f9332-b251-4c2a-a499-a35fbe3c128e",
+      "action": "search_market",
+      "filters": {},
+      "keyword": "",
+      "result_count": 109,
+      "session_id": "1d885836-744d-4d1f-a098-8eed81944d3b",
+      "timestamp": "2026-12-11 13:25:25.132000+00:00",
+      "user_id": null
+    },
+    {
+      "event_id": "59817ab3-36d8-4eb8-b55c-deddd716a69c",
+      "action": "search_product",
+      "filters": {},
+      "keyword": "",
+      "result_count": 1,
+      "session_id": "5f9ef7e8-12a6-4c13-8541-8e0d3c20dc3e",
+      "timestamp": "2026-12-11 13:25:39.180000+00:00",
+      "user_id": 5389,
+      "vendor_id": 302
+    },
+    {
+      "event_id": "921d14d1-e181-45e1-88f6-95c1199759d2",
+      "action": "view_market",
+      "filters": {},
+      "market_id": 2,
+      "session_id": "fd62066d-9d92-4118-8def-e5b57568afb8",
+      "timestamp": "2026-12-11 13:25:29.728000+00:00",
+      "user_id": null
+    },
+    {
+      "event_id": "2f2a8560-0e52-4504-94ed-c91508d8c86d",
+      "action": "view_vendor",
+      "filters": {},
+      "session_id": "5f9ef7e8-12a6-4c13-8541-8e0d3c20dc3e",
+      "timestamp": "2026-12-11 13:25:39.174000+00:00",
+      "user_id": 5389,
+      "vendor_id": 302
+    }
+  ]
+}
+```

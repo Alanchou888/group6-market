@@ -2,7 +2,7 @@
 
 PostgreSQL實庫回讀，共19張業務表、97欄，另有auth_session及alembic_version技術表。Alembic head為0003。orm_live_comparison.json逐表核對欄位，alembic check實際結果No new upgrade operations detected。19項參數化測試逐表比對目前提案v5字典型別、NULL、identity、PK、FK、UQ及值域。
 
-原v4表13未列完成與取消時間，v5已同步加入ERD及關聯綱要。figures/existing-design-page-03至07為既有報告設計圖，原樣render，對應TikZ及manifest亦附於包內。
+已直接讀取使用者提供的原v4 PDF第5、7、10頁，表13原有7欄，缺少完成與取消時間，Request_token原本即存在。v5新增兩欄後為9欄，並同步加入ERD及關聯綱要。original_proposal_comparison.json含來源hash，figures/original-proposal-v4-page-05/07/10.png保留原始證據。figures/existing-design-page-03至07為既有報告設計圖，原樣render，對應TikZ及manifest亦附於包內。
 
 ## app_user
 

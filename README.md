@@ -106,6 +106,8 @@ python scripts/prepare_demo.py --base-url http://127.0.0.1:8080
 
 本輪技術定稿位於 [REPORT_HANDOFF.md](REPORT_HANDOFF.md) 與 [11 份報告素材](report/handoff/01_system_overview.md)，包含完整 Schema、Q01–Q08 結果、五次效能計畫、交易與測試證據。正式 `report/final/final_report.tex`、PDF 保留前一版文字，書面 Chat 應依交接包更新期間、數據與敘述。ZIP 是本機產物，不重複納入 Git，執行 `python scripts/package_report_handoff.py` 可重建。
 
+完整還原資料的驗收另修正B後台市集選單超過100筆時無法選取後續場次的問題，分頁沿用共用元件並保留URL頁碼。最新測試結果見report/handoff/10_final_validation.md。
+
 歷史資料改為 `history-v2`，臺北分析期間 `[2026-09-01,2026-12-01)`，固定參考日 2026-12-01。104 場歷史、100,000 筆歷史訂單，Demo 6 場及 1 筆訂單另列，分析自動排除。MongoDB 使用獨立資料庫，避免把當日 UI 測試行為混入歷史。
 
 ## 資料生成、品質及分析

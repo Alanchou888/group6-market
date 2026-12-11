@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "source_commit": "eae7f072f9455fd12872ce369d1a9f5278164c87",
+  "project": "group6-handoff-final",
+  "fresh_git_archive": true,
+  "fresh_volumes": true,
+  "steps": [
+    {
+      "step": "Build final Git archive using verified dependency layers",
+      "exit_code": 0,
+      "seconds": 6.781
+    },
+    {
+      "step": "Start fresh blank volumes and migrate/seed",
+      "exit_code": 0,
+      "seconds": 15.152
+    },
+    {
+      "step": "Seed idempotent rerun",
+      "exit_code": 0,
+      "seconds": 0.935
+    },
+    {
+      "step": "Migrations match ORM",
+      "exit_code": 0,
+      "seconds": 1.246
+    },
+    {
+      "step": "Restore two databases in fresh infrastructure",
+      "exit_code": 0,
+      "seconds": 5.675
+    },
+    {
+      "step": "Start application using restored databases",
+      "exit_code": 0,
+      "seconds": 17.111
+    },
+    {
+      "step": "Quality checks and Q01-Q08 on isolated restore",
+      "exit_code": 0,
+      "seconds": 5.956
+    },
+    {
+      "step": "Fresh frontend npm ci",
+      "exit_code": 0,
+      "seconds": 6.141
+    },
+    {
+      "step": "Fresh frontend production build",
+      "exit_code": 0,
+      "seconds": 5.353
+    }
+  ],
+  "restored_counts_equal": true,
+  "quality_failures": {
+    "order_amount": 0,
+    "state_clock": 0,
+    "business_hours": 0,
+    "inventory": 0,
+    "vendor": 0,
+    "assignment": 0,
+    "duplicate_booths": 0,
+    "equipment": 0,
+    "unvalidated_fk": 0,
+    "mongo_market_id": 0,
+    "mongo_product_id": 0,
+    "mongo_vendor_id": 0,
+    "mongo_user_id": 0,
+    "mongo_category_id": 0
+  },
+  "analysis_byte_equal": {
+    "Q01_market_performance.json": true,
+    "Q02_product_ranking.json": true,
+    "Q03_booth_utilization.json": true,
+    "Q04_hourly_orders.json": true,
+    "Q05_customer_rfm.json": true,
+    "Q06_search_demand.json": true,
+    "Q07_activity_time.json": true,
+    "Q08_order_view_ratio.json": true
+  },
+  "health": {
+    "status": "ok"
+  }
+}

@@ -75,6 +75,7 @@ for p in (ROOT / "output/handoff").glob("*"):
         "pytest.log",
         "pytest.xml",
         "playwright.log",
+        "playwright-restored.log",
         "typescript.log",
         "build.log",
         "evidence-export.log",
@@ -91,6 +92,7 @@ for p in (ROOT / "output/handoff").glob("*"):
 shutil.copyfile(ROOT / "backups/manifest.json", RES / "backup_manifest.json")
 for source in [
     "backend/app/final_data.py",
+    "frontend/src/shared/behavior.ts",
     "backend/app/modules/orders/models.py",
     "backend/app/modules/orders/service.py",
     "backend/app/modules/orders/router.py",
@@ -111,6 +113,18 @@ for source in [
     shutil.copyfile(ROOT / source, target)
 for source in ["schema_catalog.json", "figures/erd_attribute_manifest.json"]:
     shutil.copyfile(ROOT / "report/market_proposal" / source, RES / Path(source).name)
+for source_dir, pattern in [("backend/tests", "*.py"), ("frontend/tests", "*.ts")]:
+    for path in (ROOT / source_dir).glob(pattern):
+        target = RES / "source" / source_dir / path.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, target)
+for source in [
+    "frontend/src/features/vendor-booth/organizer.tsx",
+    "frontend/src/shared/hooks.ts",
+]:
+    target = RES / "source" / source
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / source, target)
 stats = data("analysis/results/data_statistics.json")
 q = {
     n: data("analysis/results/" + f)
@@ -142,7 +156,7 @@ write(
 
 集日為臺大資訊管理學系資料庫管理課程第六組的市集營運與預訂系統。公開頁面連接主辦、攤商、消費者及工作人員四種角色。前端React、TypeScript、Vite、Tailwind，後端FastAPI、SQLAlchemy，交易儲存PostgreSQL，行為文件MongoDB，Alembic遷移，Docker Compose部署。
 
-本輪由已合併PR #5的 `{base}` 開始，使用分支 `{git("branch", "--show-current")}` 及隔離工作樹。沿用A/B/C/D/E架構，未修改正式報告正文或UI。書面Chat應以本包的新結果取代舊報告中2025期間、663天RFM、單人2407筆、舊總筆數及效能倍數。
+本輪由已合併PR #5的 `{base}` 開始，使用分支 `{git("branch", "--show-current")}` 及隔離工作樹。沿用A/B/C/D/E架構，正式報告正文保留，僅補B市集選單分頁，沒有改版UI。書面Chat應以本包的新結果取代舊報告中2025期間、663天RFM、單人2407筆、舊總筆數及效能倍數。
 
 | 模組 | 已實作能力 | 權限 |
 | --- | --- | --- |
@@ -164,7 +178,7 @@ Mongo為輔助觀測，與PostgreSQL沒有分散式原子提交。離線時主�
 parts = [
     "# Schema、約束與設計一致性",
     "PostgreSQL實庫回讀，共19張業務表、97欄，另有auth_session及alembic_version技術表。Alembic head為0003。orm_live_comparison.json逐表核對欄位，alembic check實際結果No new upgrade operations detected。19項參數化測試逐表比對目前提案v5字典型別、NULL、identity、PK、FK、UQ及值域。",
-    "原v4表13未列完成與取消時間，v5已同步加入ERD及關聯綱要。figures/existing-design-page-03至07為既有報告設計圖，原樣render，對應TikZ及manifest亦附於包內。",
+    "已直接讀取使用者提供的原v4 PDF第5、7、10頁，表13原有7欄，缺少完成與取消時間，Request_token原本即存在。v5新增兩欄後為9欄，並同步加入ERD及關聯綱要。original_proposal_comparison.json含來源hash，figures/original-proposal-v4-page-05/07/10.png保留原始證據。figures/existing-design-page-03至07為既有報告設計圖，原樣render，對應TikZ及manifest亦附於包內。",
 ]
 for name in sorted(counts):
     if name in ("alembic_version", "auth_session"):
@@ -283,6 +297,18 @@ Mongo沒有外鍵，API寫入及資料品質檢查驗證參照。Q08在同一歷
 {fence(json.dumps(evidence("mongo_quality"), ensure_ascii=False, indent=2), "json")}
 """,
 )
+if (RES / "mongo_live_observations.json").exists():
+    live = evidence("mongo_live_observations")
+    path = OUT / "04_nosql.md"
+    extra = (
+        "\n## 實際UI/API觀測補充\n\n最終還原環境的真實瀏覽器操作另記錄於 "
+        + live["database"]
+        + "."
+        + live["collection"]
+        + "，這些操作仍使用課程合成帳號，沒有真實使用者資料。歷史350,000筆與這批未標記history-v2的Demo觀測分開。完整實際action數及每類find_one文件在results/mongo_live_observations.json。\n"
+        + fence(json.dumps(live, ensure_ascii=False, indent=2), "json")
+    )
+    path.write_text(path.read_text(encoding="utf-8") + extra, encoding="utf-8")
 sources = [
     (
         "花博公園長廊廣場",
@@ -319,7 +345,7 @@ write(
 ## 三種資料範圍
 
 1. history-v2：104場合成歷史，2026-09-05至11-29，13週六日四場地，每場10:00–18:00。分析統一為臺北`[2026-09-01,2026-12-01)`，RFM參考日2026-12-01。PostgreSQL description含[history-v2]，Mongo dataset=history-v2。
-2. Demo：seed的6場不同狀態與1筆完成訂單，日期依執行當日，全部排除歷史分析。瀏覽器測試另寫入market測試Demo庫，未寫入歷史庫與正式備份。
+2. Demo：seed的6場不同狀態與1筆完成訂單，日期依執行當日，全部排除歷史分析。初次瀏覽器測試寫market測試庫，完整資料驗證另用還原副本。原始handoff_history_demo與正式備份不接受測試寫入，分析以history-v2標記排除所有新增Demo資料。
 3. benchmark：從handoff_history_demo複製至handoff_benchmark，量測時無API寫入，不擴大資料。實驗DDL及planner設定rollback。
 
 ## 生成規則
@@ -457,7 +483,7 @@ with (RES / "benchmark/plan_nodes.csv").open(
 parts = [
     "# 效能實驗與完整重現資料",
     "業務對應：01為主辦／顧客績效的每位顧客完成筆數與營收，02為顧客歷史列表user_id+時間倒序+LIMIT20，03為本人完成訂單歷史且選必要欄位，04為商品分類成交報表三表聚合JOIN，Mongo為單日熱門商品搜尋字詞統計。",
-    "PostgreSQL各配置1次暖機、5次正式EXPLAIN ANALYZE BUFFERS，Mongo先取聚合結果再5次executionStats。01/02/03比較有序結果hash，04排序聚合列再比，Mongo比較兩次實際聚合結果，等價assertion全部通過。單機Docker VM快取及背景服務共享，數值為查詢內部時間，未含API網路延遲。",
+    "標準差使用五次量測的母體pstdev。PostgreSQL各配置1次暖機、5次正式EXPLAIN ANALYZE BUFFERS，Mongo先取聚合結果再5次executionStats。01/02/03比較有序結果hash，04排序聚合列再比，Mongo比較兩次實際聚合結果，等價assertion全部通過。單機Docker VM快取及背景服務共享，數值為查詢內部時間，未含API網路延遲。",
     fence(
         json.dumps(
             dict(
@@ -530,6 +556,7 @@ parts += [
     fence(read("benchmark/results/mongo_pipeline.json"), "json"),
     fence(read("benchmark/results/mongo_measurements.json"), "json"),
     "索引DDL為db.user_actions.createIndex({action:1,timestamp:1})。COLLSCAN使用hint {$natural:1}，索引使用action_1_timestamp_1，條件、期間及dataset完全相同，結果等價。完整executionStats在mongo_natural.json和mongo_index.json。",
+    f"MongoDB自然掃描與索引掃描的中位時間比為 {data('benchmark/results/mongo_measurements.json')[0]['median_ms'] / data('benchmark/results/mongo_measurements.json')[1]['median_ms']:.2f} 倍。MongoexecutionTimeMillis為整數ms，需連同各次樣本與掃描文件數解讀。",
     "## 正式Schema決策",
     "0003的ix_customer_order_user_history(user_id,order_time DESC,order_id DESC)與顧客歷史API過濾排序相符，繼續保留。顧客分布修正後單次查詢為微秒等級，報告同時列絕對ms，避免只報倍數。single、covering及partial covering僅用於隔離實驗，不繼續疊加正式索引，降低重複索引及寫入成本。04強制演算法是教學比較，正式查詢由optimizer選擇。Mongo沿用store.initialize的3個業務索引，測試不修改collection索引。",
 ]
@@ -603,6 +630,20 @@ log = read("output/handoff/playwright.log")
 start = log.find('{\n  "config"')
 if start >= 0:
     validation["playwright"] = json.loads(log[start:])["stats"]
+restore_runs = []
+for restored_log in sorted(
+    (ROOT / "output/handoff").glob("playwright-restored*.log"),
+    key=lambda p: p.stat().st_mtime,
+):
+    raw = restored_log.read_text(encoding="utf-8-sig")
+    start = raw.find('{\n  "config"')
+    if start >= 0:
+        stats_run = json.loads(raw[start:])["stats"]
+        restore_runs.append(dict(file=restored_log.name, stats=stats_run))
+        shutil.copyfile(restored_log, RES / restored_log.name)
+if restore_runs:
+    validation["playwright_restored_runs"] = restore_runs
+    validation["playwright_fresh_restored"] = restore_runs[-1]["stats"]
 validation["typescript"] = dict(
     executed=(ROOT / "output/handoff/typescript.log").exists(),
     output=read("output/handoff/typescript.log"),
@@ -629,11 +670,21 @@ if (ROOT / "output/handoff/restore-validation/data_statistics.json").exists():
         for p in (ROOT / "analysis/results").glob("Q0*.json")
         if "executed_pipeline" not in p.name
     }
-validation["clean_install"] = (
+validation["clean_install_initial_uncached"] = (
     data("output/handoff/clean-install.json")
     if (ROOT / "output/handoff/clean-install.json").exists()
     else dict(status="尚未完成，禁止列通過")
 )
+if (ROOT / "output/handoff/clean-install-final.json").exists():
+    validation["clean_install"] = data("output/handoff/clean-install-final.json")
+    for name in ["clean-install-final.json", "clean-install-final.log"]:
+        shutil.copyfile(ROOT / "output/handoff" / name, RES / name)
+else:
+    validation["clean_install"] = validation["clean_install_initial_uncached"]
+if (RES / "post_browser_analysis_equivalence.json").exists():
+    validation["post_browser_scope_isolation"] = evidence(
+        "post_browser_analysis_equivalence"
+    )
 (RES / "validation_summary.json").write_text(
     json.dumps(validation, ensure_ascii=False, indent=2), encoding="utf-8"
 )
@@ -646,7 +697,7 @@ write(
 
 {fence(json.dumps(validation, ensure_ascii=False, indent=2), "json")}
 
-pytest log/JUnit XML、Playwright完整輸出、TypeScript、build及Alembic check均在results。首次SQL回歸發現Q04的hour別名語法，已補AS並重跑完整測試，證據匯出工具的alias及括號亦已修正，沒有將失敗輪次列通過。
+pytest log/JUnit XML、Playwright完整輸出、TypeScript、build及Alembic check均在results。首次SQL回歸發現Q04的hour別名語法，已補AS並重跑完整測試，證據匯出工具的alias及括號亦已修正，沒有將失敗輪次列通過。完整還原資料首輪另發現B市集選單100筆截斷，已補分頁並保留URL頁碼。瀏覽器測試改為精確文字匹配、分開市集及資源分頁、等待新選項完成換頁。playwright_restored_runs保留每輪實際結果，最後一輪才是完成驗收狀態。原始小Demo環境22項通過及完整還原環境最終22項通過均分開記錄。
 
 正式backups已更新history-v2，含custom PostgreSQL dump、Mongo gzip archive及SHA-256 manifest。auth_session排除於備份。交接ZIP只放manifest與驗證結果，避免重複整批原始資料，完整備份由Repository backups取得。
 
@@ -660,7 +711,7 @@ pytest log/JUnit XML、Playwright完整輸出、TypeScript、build及Alembic che
 4. Mongo離線可能漏觀測，沒有跨庫exactly-once保證，Q08為事件比值。
 5. 未執行公開HTTPS部署或大量負載測試，本輪為本機隔離Docker、真實資料庫、多連線及瀏覽器驗證。
 
-獨立分支未合併main、未代繳，migration仍0003。
+獨立分支未合併main、未代繳，migration仍0003。clean_install_initial_uncached記錄依賴從零下載的首輪安裝，clean_install記錄修正分頁後的最終Git版本在另一個全新Compose專案及volume的安裝、兩庫還原與八項分析核對。後者使用已驗證的Docker依賴快取，不混稱再次無快取下載。
 """,
 )
 log = git("log", "--no-merges", "--format=%H%x09%an%x09%s", base)
@@ -752,14 +803,14 @@ write(
     """
 # 圖表來源
 
-existing-design-page-03/04/05.png為既有final_report.pdf的ERD，06/07為關聯綱要，原樣render，proposal-sources含TikZ與屬性manifest。existing-architecture.png沿用既有架構圖。
+existing-design-page-03/04/05.png為既有final_report.pdf的ERD，06/07為關聯綱要，原樣render，proposal-sources含TikZ與屬性manifest。original-proposal-v4-page-05/07/10.png是使用者原v4 PDF的ERD、綱要及表13，用於與新增兩個時間欄位對照。existing-architecture.png沿用既有架構圖。
 
 homepage-current.png與organizer-current.png由scripts/capture_handoff.mjs操作本機實際服務後擷取，狀態在results/browser-capture.json。performance-v2.png由本輪五次實測中位數繪製，單位ms，三個量級分開呈現，沒有自行編造數據。
 """,
 )
 front = """# 集日｜書面報告交接包
 
-供既有書面Chat完整閱讀。只做技術定稿，正式報告正文保留原樣。請以本包替換舊報告的2025期間、663天、單人2407筆、舊總筆數及效能倍數。營運數字為明示的合成課程資料。來源為已合併PR #5，獨立分支codex/report-data-handoff，未合併main、未代繳或新增UI。原始CSV與執行計畫隨ZIP附上。測試狀態見第10節，人工分工見第11節。
+供既有書面Chat完整閱讀。只做技術定稿，正式報告正文保留原樣。請以本包替換舊報告的2025期間、663天、單人2407筆、舊總筆數及效能倍數。營運數字為明示的合成課程資料。來源為已合併PR #5，獨立分支codex/report-data-handoff，未合併main、未代繳或改版UI。原始CSV與執行計畫隨ZIP附上。測試狀態見第10節，人工分工見第11節。
 
 """
 sections = sorted(OUT.glob("[01][0-9]_*.md"))

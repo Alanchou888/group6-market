@@ -15,7 +15,7 @@
 ## 三種資料範圍
 
 1. history-v2：104場合成歷史，2026-09-05至11-29，13週六日四場地，每場10:00–18:00。分析統一為臺北`[2026-09-01,2026-12-01)`，RFM參考日2026-12-01。PostgreSQL description含[history-v2]，Mongo dataset=history-v2。
-2. Demo：seed的6場不同狀態與1筆完成訂單，日期依執行當日，全部排除歷史分析。瀏覽器測試另寫入market測試Demo庫，未寫入歷史庫與正式備份。
+2. Demo：seed的6場不同狀態與1筆完成訂單，日期依執行當日，全部排除歷史分析。初次瀏覽器測試寫market測試庫，完整資料驗證另用還原副本。原始handoff_history_demo與正式備份不接受測試寫入，分析以history-v2標記排除所有新增Demo資料。
 3. benchmark：從handoff_history_demo複製至handoff_benchmark，量測時無API寫入，不擴大資料。實驗DDL及planner設定rollback。
 
 ## 生成規則

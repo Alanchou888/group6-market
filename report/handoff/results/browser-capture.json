@@ -9,5 +9,8 @@
       "verified": "login completed, 主辦總覽 visible"
     }
   ],
-  "page_errors": []
+  "page_errors": [],
+  "base_url": "http://127.0.0.1:18091",
+  "database_scope": "final Git archive, fresh isolated restore, captured before e2e",
+  "image_mtime_utc": "2026-12-11T13:25:23.419313+00:00"
 }

@@ -1,6 +1,6 @@
 {
   "branch": "codex/report-data-handoff",
-  "source_revision": "6d0208462c6bdf678f8b9cdfa4f034aa58397c8a",
+  "source_revision": "eae7f072f9455fd12872ce369d1a9f5278164c87",
   "merged_baseline": "6d0208462c6bdf678f8b9cdfa4f034aa58397c8a",
   "report_unchanged": {
     "final_report.tex": {

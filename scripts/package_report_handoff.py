@@ -12,6 +12,10 @@ assert validation["pytest"]["failed"] == 0 and validation["pytest"]["skipped"] =
 assert validation["clean_install"]["status"] == "passed", (
     "Clean install must have actually completed"
 )
+assert (
+    validation["playwright_fresh_restored"]["unexpected"] == 0
+    and validation["playwright_fresh_restored"]["skipped"] == 0
+)
 assert all(not n for n in validation["quality"].values())
 assert all(not n for n in validation["mongo_quality"].values())
 files = [
@@ -26,8 +30,7 @@ files += sorted((root / "report/final/figures").glob("*.png"))
 files += sorted((root / "report/market_proposal/figures").glob("*.tex"))
 assert all(
     p.name not in [".env", "postgresql.dump", "mongodb.archive.gz"]
-    and p.suffix not in [".log"]
-    or p.is_relative_to(handoff / "results")
+    and (p.suffix != ".log" or p.is_relative_to(handoff / "results"))
     for p in files
 )
 manifest = {

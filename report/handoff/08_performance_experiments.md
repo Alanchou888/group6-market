@@ -2,7 +2,7 @@
 
 業務對應：01為主辦／顧客績效的每位顧客完成筆數與營收，02為顧客歷史列表user_id+時間倒序+LIMIT20，03為本人完成訂單歷史且選必要欄位，04為商品分類成交報表三表聚合JOIN，Mongo為單日熱門商品搜尋字詞統計。
 
-PostgreSQL各配置1次暖機、5次正式EXPLAIN ANALYZE BUFFERS，Mongo先取聚合結果再5次executionStats。01/02/03比較有序結果hash，04排序聚合列再比，Mongo比較兩次實際聚合結果，等價assertion全部通過。單機Docker VM快取及背景服務共享，數值為查詢內部時間，未含API網路延遲。
+標準差使用五次量測的母體pstdev。PostgreSQL各配置1次暖機、5次正式EXPLAIN ANALYZE BUFFERS，Mongo先取聚合結果再5次executionStats。01/02/03比較有序結果hash，04排序聚合列再比，Mongo比較兩次實際聚合結果，等價assertion全部通過。單機Docker VM快取及背景服務共享，數值為查詢內部時間，未含API網路延遲。
 
 
 ```json
@@ -638,6 +638,8 @@ CREATE INDEX experiment_partial ON customer_order(user_id,order_time DESC,order_
 
 
 索引DDL為db.user_actions.createIndex({action:1,timestamp:1})。COLLSCAN使用hint {$natural:1}，索引使用action_1_timestamp_1，條件、期間及dataset完全相同，結果等價。完整executionStats在mongo_natural.json和mongo_index.json。
+
+MongoDB自然掃描與索引掃描的中位時間比為 67.00 倍。MongoexecutionTimeMillis為整數ms，需連同各次樣本與掃描文件數解讀。
 
 ## 正式Schema決策
 

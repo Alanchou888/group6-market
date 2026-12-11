@@ -1,6 +1,6 @@
 # 集日｜書面報告交接包
 
-供既有書面Chat完整閱讀。只做技術定稿，正式報告正文保留原樣。請以本包替換舊報告的2025期間、663天、單人2407筆、舊總筆數及效能倍數。營運數字為明示的合成課程資料。來源為已合併PR #5，獨立分支codex/report-data-handoff，未合併main、未代繳或新增UI。原始CSV與執行計畫隨ZIP附上。測試狀態見第10節，人工分工見第11節。
+供既有書面Chat完整閱讀。只做技術定稿，正式報告正文保留原樣。請以本包替換舊報告的2025期間、663天、單人2407筆、舊總筆數及效能倍數。營運數字為明示的合成課程資料。來源為已合併PR #5，獨立分支codex/report-data-handoff，未合併main、未代繳或改版UI。原始CSV與執行計畫隨ZIP附上。測試狀態見第10節，人工分工見第11節。
 
 <!-- 01_system_overview.md -->
 
@@ -8,7 +8,7 @@
 
 集日為臺大資訊管理學系資料庫管理課程第六組的市集營運與預訂系統。公開頁面連接主辦、攤商、消費者及工作人員四種角色。前端React、TypeScript、Vite、Tailwind，後端FastAPI、SQLAlchemy，交易儲存PostgreSQL，行為文件MongoDB，Alembic遷移，Docker Compose部署。
 
-本輪由已合併PR #5的 `6d0208462c6bdf678f8b9cdfa4f034aa58397c8a` 開始，使用分支 `codex/report-data-handoff` 及隔離工作樹。沿用A/B/C/D/E架構，未修改正式報告正文或UI。書面Chat應以本包的新結果取代舊報告中2025期間、663天RFM、單人2407筆、舊總筆數及效能倍數。
+本輪由已合併PR #5的 `6d0208462c6bdf678f8b9cdfa4f034aa58397c8a` 開始，使用分支 `codex/report-data-handoff` 及隔離工作樹。沿用A/B/C/D/E架構，正式報告正文保留，僅補B市集選單分頁，沒有改版UI。書面Chat應以本包的新結果取代舊報告中2025期間、663天RFM、單人2407筆、舊總筆數及效能倍數。
 
 | 模組 | 已實作能力 | 權限 |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Mongo為輔助觀測，與PostgreSQL沒有分散式原子提交。離線時主�
 
 PostgreSQL實庫回讀，共19張業務表、97欄，另有auth_session及alembic_version技術表。Alembic head為0003。orm_live_comparison.json逐表核對欄位，alembic check實際結果No new upgrade operations detected。19項參數化測試逐表比對目前提案v5字典型別、NULL、identity、PK、FK、UQ及值域。
 
-原v4表13未列完成與取消時間，v5已同步加入ERD及關聯綱要。figures/existing-design-page-03至07為既有報告設計圖，原樣render，對應TikZ及manifest亦附於包內。
+已直接讀取使用者提供的原v4 PDF第5、7、10頁，表13原有7欄，缺少完成與取消時間，Request_token原本即存在。v5新增兩欄後為9欄，並同步加入ERD及關聯綱要。original_proposal_comparison.json含來源hash，figures/original-proposal-v4-page-05/07/10.png保留原始證據。figures/existing-design-page-03至07為既有報告設計圖，原樣render，對應TikZ及manifest亦附於包內。
 
 ## app_user
 
@@ -2318,6 +2318,103 @@ Mongo沒有外鍵，API寫入及資料品質檢查驗證參照。Q08在同一歷
 }
 ```
 
+## 實際UI/API觀測補充
+
+最終還原環境的真實瀏覽器操作另記錄於 handoff_clean_behavior.user_actions，這些操作仍使用課程合成帳號，沒有真實使用者資料。歷史350,000筆與這批未標記history-v2的Demo觀測分開。完整實際action數及每類find_one文件在results/mongo_live_observations.json。
+
+```json
+{
+  "scope": "Actual browser/API observations on final restored synthetic database, separate from history-v2",
+  "database": "handoff_clean_behavior",
+  "collection": "user_actions",
+  "actions": [
+    {
+      "_id": "complete_order",
+      "count": 2
+    },
+    {
+      "_id": "place_order",
+      "count": 4
+    },
+    {
+      "_id": "search_market",
+      "count": 12
+    },
+    {
+      "_id": "search_product",
+      "count": 6
+    },
+    {
+      "_id": "view_market",
+      "count": 7
+    },
+    {
+      "_id": "view_vendor",
+      "count": 1
+    }
+  ],
+  "samples": [
+    {
+      "event_id": "complete_order:100002",
+      "action": "complete_order",
+      "assignment_id": 2153,
+      "order_id": 100002,
+      "session_id": "user:1",
+      "timestamp": "2026-12-11 13:25:45.346000+00:00",
+      "user_id": 1
+    },
+    {
+      "event_id": "place_order:100002",
+      "action": "place_order",
+      "assignment_id": 2153,
+      "order_id": 100002,
+      "session_id": "user:1",
+      "timestamp": "2026-12-11 13:25:42.925000+00:00",
+      "user_id": 1
+    },
+    {
+      "event_id": "0b1f9332-b251-4c2a-a499-a35fbe3c128e",
+      "action": "search_market",
+      "filters": {},
+      "keyword": "",
+      "result_count": 109,
+      "session_id": "1d885836-744d-4d1f-a098-8eed81944d3b",
+      "timestamp": "2026-12-11 13:25:25.132000+00:00",
+      "user_id": null
+    },
+    {
+      "event_id": "59817ab3-36d8-4eb8-b55c-deddd716a69c",
+      "action": "search_product",
+      "filters": {},
+      "keyword": "",
+      "result_count": 1,
+      "session_id": "5f9ef7e8-12a6-4c13-8541-8e0d3c20dc3e",
+      "timestamp": "2026-12-11 13:25:39.180000+00:00",
+      "user_id": 5389,
+      "vendor_id": 302
+    },
+    {
+      "event_id": "921d14d1-e181-45e1-88f6-95c1199759d2",
+      "action": "view_market",
+      "filters": {},
+      "market_id": 2,
+      "session_id": "fd62066d-9d92-4118-8def-e5b57568afb8",
+      "timestamp": "2026-12-11 13:25:29.728000+00:00",
+      "user_id": null
+    },
+    {
+      "event_id": "2f2a8560-0e52-4504-94ed-c91508d8c86d",
+      "action": "view_vendor",
+      "filters": {},
+      "session_id": "5f9ef7e8-12a6-4c13-8541-8e0d3c20dc3e",
+      "timestamp": "2026-12-11 13:25:39.174000+00:00",
+      "user_id": 5389,
+      "vendor_id": 302
+    }
+  ]
+}
+```
+
 
 <!-- 05_data_sources_and_generation.md -->
 
@@ -2338,7 +2435,7 @@ Mongo沒有外鍵，API寫入及資料品質檢查驗證參照。Q08在同一歷
 ## 三種資料範圍
 
 1. history-v2：104場合成歷史，2026-09-05至11-29，13週六日四場地，每場10:00–18:00。分析統一為臺北`[2026-09-01,2026-12-01)`，RFM參考日2026-12-01。PostgreSQL description含[history-v2]，Mongo dataset=history-v2。
-2. Demo：seed的6場不同狀態與1筆完成訂單，日期依執行當日，全部排除歷史分析。瀏覽器測試另寫入market測試Demo庫，未寫入歷史庫與正式備份。
+2. Demo：seed的6場不同狀態與1筆完成訂單，日期依執行當日，全部排除歷史分析。初次瀏覽器測試寫market測試庫，完整資料驗證另用還原副本。原始handoff_history_demo與正式備份不接受測試寫入，分析以history-v2標記排除所有新增Demo資料。
 3. benchmark：從handoff_history_demo複製至handoff_benchmark，量測時無API寫入，不擴大資料。實驗DDL及planner設定rollback。
 
 ## 生成規則
@@ -3345,7 +3442,7 @@ Q07最大分組{'action': 'place_order', 'weekday': 6, 'hour': 12}，10,751筆�
 
 業務對應：01為主辦／顧客績效的每位顧客完成筆數與營收，02為顧客歷史列表user_id+時間倒序+LIMIT20，03為本人完成訂單歷史且選必要欄位，04為商品分類成交報表三表聚合JOIN，Mongo為單日熱門商品搜尋字詞統計。
 
-PostgreSQL各配置1次暖機、5次正式EXPLAIN ANALYZE BUFFERS，Mongo先取聚合結果再5次executionStats。01/02/03比較有序結果hash，04排序聚合列再比，Mongo比較兩次實際聚合結果，等價assertion全部通過。單機Docker VM快取及背景服務共享，數值為查詢內部時間，未含API網路延遲。
+標準差使用五次量測的母體pstdev。PostgreSQL各配置1次暖機、5次正式EXPLAIN ANALYZE BUFFERS，Mongo先取聚合結果再5次executionStats。01/02/03比較有序結果hash，04排序聚合列再比，Mongo比較兩次實際聚合結果，等價assertion全部通過。單機Docker VM快取及背景服務共享，數值為查詢內部時間，未含API網路延遲。
 
 
 ```json
@@ -3982,6 +4079,8 @@ CREATE INDEX experiment_partial ON customer_order(user_id,order_time DESC,order_
 
 索引DDL為db.user_actions.createIndex({action:1,timestamp:1})。COLLSCAN使用hint {$natural:1}，索引使用action_1_timestamp_1，條件、期間及dataset完全相同，結果等價。完整executionStats在mongo_natural.json和mongo_index.json。
 
+MongoDB自然掃描與索引掃描的中位時間比為 67.00 倍。MongoexecutionTimeMillis為整數ms，需連同各次樣本與掃描文件數解讀。
+
 ## 正式Schema決策
 
 0003的ix_customer_order_user_history(user_id,order_time DESC,order_id DESC)與顧客歷史API過濾排序相符，繼續保留。顧客分布修正後單次查詢為微秒等級，報告同時列絕對ms，避免只報倍數。single、covering及partial covering僅用於隔離實驗，不繼續疊加正式索引，降低重複索引及寫入成本。04強制演算法是教學比較，正式查詢由optimizer選擇。Mongo沿用store.initialize的3個業務索引，測試不修改collection索引。
@@ -4032,7 +4131,7 @@ operations-integration.spec.ts使用4個獨立browser context爭攤位及最後�
 ```json
 {
   "pytest": {
-    "tests": 88,
+    "tests": 89,
     "failed": 0,
     "skipped": 0
   },
@@ -4040,82 +4139,169 @@ operations-integration.spec.ts使用4個獨立browser context爭攤位及最後�
     {
       "classname": "tests.test_behavior",
       "name": "test_real_observations_and_dedup",
-      "time": "0.765"
+      "time": "0.773"
     },
     {
       "classname": "tests.test_behavior",
       "name": "test_unavailable_mongo_does_not_fail_primary_api",
-      "time": "1.730"
+      "time": "1.734"
     },
     {
       "classname": "tests.test_behavior",
       "name": "test_order_commit_survives_unavailable_mongo",
-      "time": "2.643"
+      "time": "2.561"
     },
     {
       "classname": "tests.test_database_and_integrations",
       "name": "test_customer_order_timestamp_checks",
-      "time": "0.537"
+      "time": "0.538"
     },
     {
       "classname": "tests.test_database_and_integrations",
       "name": "test_market_cancellation_waits_for_concurrent_order_transaction",
-      "time": "0.824"
+      "time": "0.860"
     },
     {
       "classname": "tests.test_final_analysis",
       "name": "test_history_scope_recency_and_retired_assignment_revenue",
-      "time": "5.039"
+      "time": "4.986"
     },
     {
       "classname": "tests.test_operations",
       "name": "test_concurrent_capacity_and_reschedule",
-      "time": "0.811"
+      "time": "0.827"
     },
     {
       "classname": "tests.test_operations",
       "name": "test_reschedule_competes_with_allocation_and_total_reduction",
-      "time": "1.083"
+      "time": "1.129"
     },
     {
       "classname": "tests.test_orders",
       "name": "test_order_rejections_roll_back_every_line",
-      "time": "1.454"
+      "time": "1.436"
     },
     {
       "classname": "tests.test_orders",
       "name": "test_two_customers_race_for_the_last_item",
-      "time": "0.680"
+      "time": "0.668"
     },
     {
       "classname": "tests.test_orders",
       "name": "test_concurrent_requests_with_one_token_create_one_order",
-      "time": "0.650"
+      "time": "0.675"
     },
     {
       "classname": "tests.test_orders",
       "name": "test_concurrent_complete_and_cancel_leave_one_terminal_state",
-      "time": "0.909"
+      "time": "0.884"
     },
     {
       "classname": "tests.test_orders",
       "name": "test_expiry_completion_and_manual_cancel_compete_once",
-      "time": "0.862"
+      "time": "0.889"
     },
     {
       "classname": "tests.test_vendor_booth",
       "name": "test_concurrent_assignment_of_same_booth",
-      "time": "1.599"
+      "time": "1.622"
     },
     {
       "classname": "tests.test_vendor_booth",
       "name": "test_concurrent_assignment_of_same_application",
-      "time": "1.572"
+      "time": "1.559"
     }
   ],
   "playwright": {
     "startTime": "2026-12-11T12:43:02.399Z",
     "duration": 24620.711,
+    "expected": 22,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "playwright_restored_runs": [
+    {
+      "file": "playwright-restored.log",
+      "stats": {
+        "startTime": "2026-12-11T13:13:59.643Z",
+        "duration": 39801.993,
+        "expected": 19,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      }
+    },
+    {
+      "file": "playwright-restored-retest.log",
+      "stats": {
+        "startTime": "2026-12-11T13:16:29.427Z",
+        "duration": 34924.156,
+        "expected": 20,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      }
+    },
+    {
+      "file": "playwright-restored-final.log",
+      "stats": {
+        "startTime": "2026-12-11T13:18:28.752Z",
+        "duration": 29886.895,
+        "expected": 20,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      }
+    },
+    {
+      "file": "playwright-restored-verified.log",
+      "stats": {
+        "startTime": "2026-12-11T13:20:09.136Z",
+        "duration": 29182.436999999998,
+        "expected": 21,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "file": "playwright-restored-accepted.log",
+      "stats": {
+        "startTime": "2026-12-11T13:21:05.449Z",
+        "duration": 26826.918,
+        "expected": 21,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "file": "playwright-restored-pass.log",
+      "stats": {
+        "startTime": "2026-12-11T13:22:14.107Z",
+        "duration": 26019.237,
+        "expected": 22,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "file": "playwright-restored-delivery.log",
+      "stats": {
+        "startTime": "2026-12-11T13:25:24.438Z",
+        "duration": 26457.61,
+        "expected": 22,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "playwright_fresh_restored": {
+    "startTime": "2026-12-11T13:25:24.438Z",
+    "duration": 26457.61,
     "expected": 22,
     "skipped": 0,
     "unexpected": 0,
@@ -4183,14 +4369,266 @@ operations-integration.spec.ts使用4個獨立browser context爭攤位及最後�
     "Q07_activity_time.json": true,
     "Q08_order_view_ratio.json": true
   },
+  "clean_install_initial_uncached": {
+    "status": "passed",
+    "source_commit": "712382f43a4b83ee42824303a18f9d5c47170fbb",
+    "project": "group6-handoff-clean",
+    "fresh_git_archive": true,
+    "fresh_volumes": true,
+    "steps": [
+      {
+        "step": "Build from locked dependencies without Docker cache",
+        "exit_code": 0,
+        "seconds": 280.804
+      },
+      {
+        "step": "Start fresh blank volumes and migrate/seed",
+        "exit_code": 0,
+        "seconds": 15.797
+      },
+      {
+        "step": "Seed idempotent rerun",
+        "exit_code": 0,
+        "seconds": 0.983
+      },
+      {
+        "step": "Migrations match ORM",
+        "exit_code": 0,
+        "seconds": 1.087
+      },
+      {
+        "step": "Restore two databases in fresh infrastructure",
+        "exit_code": 0,
+        "seconds": 5.488
+      },
+      {
+        "step": "Start application using restored databases",
+        "exit_code": 0,
+        "seconds": 17.613
+      },
+      {
+        "step": "Quality checks and Q01-Q08 on isolated restore",
+        "exit_code": 0,
+        "seconds": 5.993
+      },
+      {
+        "step": "Fresh frontend npm ci",
+        "exit_code": 0,
+        "seconds": 6.161
+      },
+      {
+        "step": "Fresh frontend production build",
+        "exit_code": 0,
+        "seconds": 5.163
+      }
+    ],
+    "restored_counts_equal": true,
+    "quality_failures": {
+      "order_amount": 0,
+      "state_clock": 0,
+      "business_hours": 0,
+      "inventory": 0,
+      "vendor": 0,
+      "assignment": 0,
+      "duplicate_booths": 0,
+      "equipment": 0,
+      "unvalidated_fk": 0,
+      "mongo_market_id": 0,
+      "mongo_product_id": 0,
+      "mongo_vendor_id": 0,
+      "mongo_user_id": 0,
+      "mongo_category_id": 0
+    },
+    "analysis_byte_equal": {
+      "Q01_market_performance.json": true,
+      "Q02_product_ranking.json": true,
+      "Q03_booth_utilization.json": true,
+      "Q04_hourly_orders.json": true,
+      "Q05_customer_rfm.json": true,
+      "Q06_search_demand.json": true,
+      "Q07_activity_time.json": true,
+      "Q08_order_view_ratio.json": true
+    },
+    "health": {
+      "status": "ok"
+    }
+  },
   "clean_install": {
-    "status": "尚未完成，禁止列通過"
+    "status": "passed",
+    "source_commit": "eae7f072f9455fd12872ce369d1a9f5278164c87",
+    "project": "group6-handoff-final",
+    "fresh_git_archive": true,
+    "fresh_volumes": true,
+    "steps": [
+      {
+        "step": "Build final Git archive using verified dependency layers",
+        "exit_code": 0,
+        "seconds": 6.781
+      },
+      {
+        "step": "Start fresh blank volumes and migrate/seed",
+        "exit_code": 0,
+        "seconds": 15.152
+      },
+      {
+        "step": "Seed idempotent rerun",
+        "exit_code": 0,
+        "seconds": 0.935
+      },
+      {
+        "step": "Migrations match ORM",
+        "exit_code": 0,
+        "seconds": 1.246
+      },
+      {
+        "step": "Restore two databases in fresh infrastructure",
+        "exit_code": 0,
+        "seconds": 5.675
+      },
+      {
+        "step": "Start application using restored databases",
+        "exit_code": 0,
+        "seconds": 17.111
+      },
+      {
+        "step": "Quality checks and Q01-Q08 on isolated restore",
+        "exit_code": 0,
+        "seconds": 5.956
+      },
+      {
+        "step": "Fresh frontend npm ci",
+        "exit_code": 0,
+        "seconds": 6.141
+      },
+      {
+        "step": "Fresh frontend production build",
+        "exit_code": 0,
+        "seconds": 5.353
+      }
+    ],
+    "restored_counts_equal": true,
+    "quality_failures": {
+      "order_amount": 0,
+      "state_clock": 0,
+      "business_hours": 0,
+      "inventory": 0,
+      "vendor": 0,
+      "assignment": 0,
+      "duplicate_booths": 0,
+      "equipment": 0,
+      "unvalidated_fk": 0,
+      "mongo_market_id": 0,
+      "mongo_product_id": 0,
+      "mongo_vendor_id": 0,
+      "mongo_user_id": 0,
+      "mongo_category_id": 0
+    },
+    "analysis_byte_equal": {
+      "Q01_market_performance.json": true,
+      "Q02_product_ranking.json": true,
+      "Q03_booth_utilization.json": true,
+      "Q04_hourly_orders.json": true,
+      "Q05_customer_rfm.json": true,
+      "Q06_search_demand.json": true,
+      "Q07_activity_time.json": true,
+      "Q08_order_view_ratio.json": true
+    },
+    "health": {
+      "status": "ok"
+    }
+  },
+  "post_browser_scope_isolation": {
+    "analysis_unchanged_after_full_browser_suite": {
+      "Q01_market_performance.json": true,
+      "Q02_product_ranking.json": true,
+      "Q03_booth_utilization.json": true,
+      "Q04_hourly_orders.json": true,
+      "Q05_customer_rfm.json": true,
+      "Q06_search_demand.json": true,
+      "Q07_activity_time.json": true,
+      "Q08_order_view_ratio.json": true
+    },
+    "quality": {
+      "postgresql": {
+        "alembic_version": 1,
+        "app_user": 5391,
+        "auth_session": 38,
+        "booth": 2673,
+        "booth_application": 2153,
+        "booth_assignment": 2154,
+        "customer_order": 100005,
+        "equipment": 13,
+        "event_equipment": 1249,
+        "event_session": 114,
+        "event_sponsor": 311,
+        "inventory": 21484,
+        "market_event": 128,
+        "order_item": 199912,
+        "product": 3006,
+        "product_category": 8,
+        "sponsor": 25,
+        "staff_assignment": 626,
+        "user_role": 5698,
+        "vendor_profile": 304,
+        "venue": 12
+      },
+      "mongo": 350032,
+      "failures": {
+        "order_amount": 0,
+        "state_clock": 0,
+        "business_hours": 0,
+        "inventory": 0,
+        "vendor": 0,
+        "assignment": 0,
+        "duplicate_booths": 0,
+        "equipment": 0,
+        "unvalidated_fk": 0,
+        "mongo_market_id": 0,
+        "mongo_product_id": 0,
+        "mongo_vendor_id": 0,
+        "mongo_user_id": 0,
+        "mongo_category_id": 0
+      },
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "action": 1,
+            "timestamp": 1
+          },
+          "name": "action_1_timestamp_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "product_id": 1,
+            "timestamp": 1
+          },
+          "name": "product_id_1_timestamp_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event_id": 1
+          },
+          "name": "event_id_1",
+          "unique": true
+        }
+      ]
+    }
   }
 }
 ```
 
 
-pytest log/JUnit XML、Playwright完整輸出、TypeScript、build及Alembic check均在results。首次SQL回歸發現Q04的hour別名語法，已補AS並重跑完整測試，證據匯出工具的alias及括號亦已修正，沒有將失敗輪次列通過。
+pytest log/JUnit XML、Playwright完整輸出、TypeScript、build及Alembic check均在results。首次SQL回歸發現Q04的hour別名語法，已補AS並重跑完整測試，證據匯出工具的alias及括號亦已修正，沒有將失敗輪次列通過。完整還原資料首輪另發現B市集選單100筆截斷，已補分頁並保留URL頁碼。瀏覽器測試改為精確文字匹配、分開市集及資源分頁、等待新選項完成換頁。playwright_restored_runs保留每輪實際結果，最後一輪才是完成驗收狀態。原始小Demo環境22項通過及完整還原環境最終22項通過均分開記錄。
 
 正式backups已更新history-v2，含custom PostgreSQL dump、Mongo gzip archive及SHA-256 manifest。auth_session排除於備份。交接ZIP只放manifest與驗證結果，避免重複整批原始資料，完整備份由Repository backups取得。
 
@@ -4204,7 +4642,7 @@ pytest log/JUnit XML、Playwright完整輸出、TypeScript、build及Alembic che
 4. Mongo離線可能漏觀測，沒有跨庫exactly-once保證，Q08為事件比值。
 5. 未執行公開HTTPS部署或大量負載測試，本輪為本機隔離Docker、真實資料庫、多連線及瀏覽器驗證。
 
-獨立分支未合併main、未代繳，migration仍0003。
+獨立分支未合併main、未代繳，migration仍0003。clean_install_initial_uncached記錄依賴從零下載的首輪安裝，clean_install記錄修正分頁後的最終Git版本在另一個全新Compose專案及volume的安裝、兩庫還原與八項分析核對。後者使用已驗證的Docker依賴快取，不混稱再次無快取下載。
 
 
 <!-- 11_team_contributions.md -->

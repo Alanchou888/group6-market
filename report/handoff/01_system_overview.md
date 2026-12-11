@@ -2,7 +2,7 @@
 
 集日為臺大資訊管理學系資料庫管理課程第六組的市集營運與預訂系統。公開頁面連接主辦、攤商、消費者及工作人員四種角色。前端React、TypeScript、Vite、Tailwind，後端FastAPI、SQLAlchemy，交易儲存PostgreSQL，行為文件MongoDB，Alembic遷移，Docker Compose部署。
 
-本輪由已合併PR #5的 `6d0208462c6bdf678f8b9cdfa4f034aa58397c8a` 開始，使用分支 `codex/report-data-handoff` 及隔離工作樹。沿用A/B/C/D/E架構，未修改正式報告正文或UI。書面Chat應以本包的新結果取代舊報告中2025期間、663天RFM、單人2407筆、舊總筆數及效能倍數。
+本輪由已合併PR #5的 `6d0208462c6bdf678f8b9cdfa4f034aa58397c8a` 開始，使用分支 `codex/report-data-handoff` 及隔離工作樹。沿用A/B/C/D/E架構，正式報告正文保留，僅補B市集選單分頁，沒有改版UI。書面Chat應以本包的新結果取代舊報告中2025期間、663天RFM、單人2407筆、舊總筆數及效能倍數。
 
 | 模組 | 已實作能力 | 權限 |
 | --- | --- | --- |

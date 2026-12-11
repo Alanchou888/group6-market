@@ -1,10 +1,10 @@
 # 集日｜市集營運與攤商管理系統
 
-臺大資料庫管理期末專案，第 6 組。A 模組提供共同的 PostgreSQL 資料庫、會員與角色、市集與營業時段管理。公開網站可搜尋市集和查看場地及時間，主辦人員登入後可管理資料。
+臺大資料庫管理期末專案，第 6 組。集日整合會員、場地、市集、攤商報名、攤位、商品庫存、現場取貨與營運資源。PostgreSQL 保存交易，MongoDB 保存搜尋、瀏覽與已提交交易的觀測。React 以 REST API 連接 FastAPI，主辦、攤商、顧客與工作人員使用相同網站的授權工作區。
 
 ## 本機啟動
 
-準備 Docker 與 Docker Compose。從 Repository 根目錄執行以下指令。
+準備 Docker Desktop、Docker Compose v2，以及備份還原腳本所需的 Python 3.12。啟動 Docker Desktop 後，從 Repository 根目錄執行以下指令。
 
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
@@ -18,6 +18,8 @@ docker compose -p group6-market exec api python -m app.seed
 - [API 健康檢查](http://127.0.0.1:8080/api/v1/health)
 
 首次啟動時，API 等待 PostgreSQL 對 TCP 連線就緒並執行 `alembic upgrade head`。PostgreSQL 由 Compose 的具名 volume 保存。已完成的示範資料可重複執行 seed 指令。要自動植入，可在開發環境設定 `DEMO_SEED=true`。
+
+MongoDB 使用固定的 8.0.17 版本與獨立 volume，透過 Compose 私有網路連線。環境需含 `.env.example` 的 `MONGO_USER`、`MONGO_PASSWORD`、`MONGO_DATABASE`。既有 `.env` 請補入這三個設定。兩種資料庫的真實環境密碼均留在本機。
 
 從 `0001` 升級到 `0002` 時，既有業務資料會保留，會員需重新登入一次。
 
@@ -76,3 +78,69 @@ Playwright 預設測試 `http://127.0.0.1:8080`，會建立自己的驗收資料
 - [A 模組逐項驗收與測試證據](docs/acceptance-report.md)
 
 首頁市集和陶器照片是 AI 生成的情境影像。網站共用米白底色，定義於 `frontend/src/style.css`。首頁標題字型 Noto Serif TC 採 SIL Open Font License。[字型授權](frontend/public/noto-serif-tc-OFL.txt)
+
+## 還原正式展示資料
+
+GitHub 的 `backups/` 包含兩種資料庫的實際備份與 SHA-256。先依本機啟動步驟建立空服務，再從根目錄還原到新資料庫名稱。以下假設 Compose 專案為 `group6-market`。
+
+```powershell
+python scripts/database_transfer.py restore --project group6-market --postgres-db final_restore_demo --mongo-db final_restore_behavior
+```
+
+將本機 `.env` 設為 `POSTGRES_DB=final_restore_demo`、`MONGO_DATABASE=final_restore_behavior`，執行以下命令。PostgreSQL 的 volume 會保留初始資料庫與還原的新資料庫。
+
+```powershell
+docker compose -p group6-market up -d --force-recreate --wait api order-expirer web
+docker compose -p group6-market exec api alembic current
+```
+
+登入後主辦可在市集、攤位與營運頁維護資源，Vendor 維護商品、申請、庫存與取貨，Customer 從公開活動預訂，Staff 查本人的職務。歷史場次供分析。使用下面的腳本建立當日的新展示場與最後一件商品，每次建立獨立場地與場次。
+
+```powershell
+python scripts/prepare_demo.py --base-url http://127.0.0.1:8080
+```
+
+首次使用 Python 時安裝 3.12。單純啟動網站不需本機 Python，生成、分析與驗證指令都可由 API 容器執行。
+
+## 資料生成、品質及分析
+
+要自行生成，先用 `createdb` 建立新的 `_demo`、`_test` 或 `_benchmark` 資料庫，執行 Alembic 後才生成。`small` 支援快速驗證、`full` 供正式展示、`benchmark` 擴大交易量。明確傳入資料庫名稱確認，對既有歷史資料會拒絕重複生成。
+
+```powershell
+docker compose -p group6-market exec db createdb -U market final_demo
+docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo api alembic upgrade head
+docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo api python -m app.final_data --profile full --confirm-database final_demo
+docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo -v "${PWD}:/repo" -w /repo/backend api python -m app.validate_data --output /repo/output/validation
+docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo -v "${PWD}:/repo" -w /repo api python analysis/run_all.py --output /repo/output/analysis
+```
+
+使用還原資料庫時，將上面的 `POSTGRES_DB` 改為還原名稱，MongoDB 來源沿用 `.env`。Q01–Q05 為 PostgreSQL、Q06–Q07 為 MongoDB，Q08 組合兩個資料庫的商品瀏覽成交比。[分析與指標](analysis/README.md)、[資料來源](docs/final/data_sources.md)、[資料生成方式](docs/final/data_generation.md)
+
+MongoDB 實際觀測可在網頁搜尋、點入活動或展開商品與攤商資訊後，執行以下命令核對，重送同一訂單只保留一個成功事件。
+
+```powershell
+docker compose -p group6-market exec api python -c "from app.modules.behavior.store import BehaviorStore; s=BehaviorStore(timeout_ms=10000); print(list(s.collection.aggregate([{'\u0024group': {'_id':'\u0024action','count':{'\u0024sum':1}}}]))); s.close()"
+```
+
+## 效能與併行控制重現
+
+依 [benchmark/README.md](benchmark/README.md) 建立獨立 `_benchmark` 副本，再執行五次實驗。索引與 planner 改動會 rollback，正式資料庫僅由 `0003` 加入已確認用途的顧客歷史索引。原始執行計畫與量測在 `benchmark/results`。
+
+後端測試需真實 PostgreSQL，依 [開發指南](docs/development-guide.md) 建立測試 image。E 模組的 MongoDB 測試需另外設定 `TEST_MONGO_HOST`、`MONGO_USER`、`MONGO_PASSWORD`，每個測試建立隨機獨立資料庫後清除。
+
+```powershell
+npm --prefix frontend exec -- playwright test operations-integration.spec.ts
+```
+
+此瀏覽器流程使用多個獨立 context 連同一個後端，競爭同一攤位及最後一件商品，並核對 D 的成交報表。完整套件使用 `npm --prefix frontend run test:e2e`，建議獨立 Compose 專案。`E2E_COMPOSE_PROJECT` 指向相同專案。
+
+## 交付與常見問題
+
+- Docker pipe 無法連線時先啟動 Docker Desktop，再用 `docker info` 確認。
+- 缺少 `MONGO_PASSWORD` 時，把 `.env.example` 的新增設定填入自己的 `.env`。
+- 8080 已被占用時，同時修改 `WEB_PORT` 與 `APP_ORIGINS`。
+- 還原名稱已存在時使用新的目標名稱，還原腳本會拒絕覆蓋。
+- 過去的歷史市集可查但無法下單，執行 `prepare_demo.py` 取得當日新場次。
+- Pytest 缺少 `TEST_DATABASE_URL` 時，依開發指南指定獨立測試資料庫。
+
+期末 [20 頁報告](report/final/final_report.pdf)、[LaTeX 原始檔](report/final/final_report.tex)、[12 頁展示投影片](report/final/demo_slides.pdf)、[展示手冊](docs/final/demo-runbook.md)、[影片腳本](docs/final/video-script.md)、[助教問答](docs/final/ta-questions.md)、[需求追蹤](FINAL_CHECKLIST.md) 均在 Repository。個別心得、B/C/D 的姓名對應及 YouTube 網址由組員最後確認。

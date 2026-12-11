@@ -1,0 +1,91 @@
+{
+  "environment": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "buyer": 36,
+  "samples": 5,
+  "results": [
+    {
+      "experiment": "01_correlated",
+      "median_ms": 165.29,
+      "mean_ms": 166.3174,
+      "stddev_ms": 13.15398924433193,
+      "planning_ms": 0.088
+    },
+    {
+      "experiment": "01_grouped",
+      "median_ms": 19.736,
+      "mean_ms": 19.9584,
+      "stddev_ms": 0.6443547470144062,
+      "planning_ms": 0.1
+    },
+    {
+      "experiment": "02_existing_keys",
+      "median_ms": 0.906,
+      "mean_ms": 0.9438,
+      "stddev_ms": 0.11374954944965714,
+      "planning_ms": 0.023
+    },
+    {
+      "experiment": "02_single",
+      "median_ms": 1.022,
+      "mean_ms": 1.0298,
+      "stddev_ms": 0.12433728322590938,
+      "planning_ms": 0.031
+    },
+    {
+      "experiment": "02_composite",
+      "median_ms": 0.039,
+      "mean_ms": 0.0416,
+      "stddev_ms": 0.004317406628984582,
+      "planning_ms": 0.025
+    },
+    {
+      "experiment": "03_baseline",
+      "median_ms": 1.395,
+      "mean_ms": 1.4022,
+      "stddev_ms": 0.15654826731714405,
+      "planning_ms": 0.033
+    },
+    {
+      "experiment": "03_covering",
+      "median_ms": 0.037,
+      "mean_ms": 0.0392,
+      "stddev_ms": 0.0036551333764994138,
+      "planning_ms": 0.032
+    },
+    {
+      "experiment": "03_partial_covering",
+      "median_ms": 0.034,
+      "mean_ms": 0.038400000000000004,
+      "stddev_ms": 0.0067705243519243005,
+      "planning_ms": 0.031
+    },
+    {
+      "experiment": "04_optimizer",
+      "median_ms": 61.076,
+      "mean_ms": 61.8454,
+      "stddev_ms": 2.560953463068003,
+      "planning_ms": 0.327
+    },
+    {
+      "experiment": "04_educational_nestloop",
+      "median_ms": 113.492,
+      "mean_ms": 111.6136,
+      "stddev_ms": 11.3779041057657,
+      "planning_ms": 0.139
+    },
+    {
+      "experiment": "04_educational_hashjoin",
+      "median_ms": 58.02,
+      "mean_ms": 57.519,
+      "stddev_ms": 1.2971664503832947,
+      "planning_ms": 0.142
+    },
+    {
+      "experiment": "04_educational_mergejoin",
+      "median_ms": 88.785,
+      "mean_ms": 88.8212,
+      "stddev_ms": 5.295247544732918,
+      "planning_ms": 0.305
+    }
+  ]
+}

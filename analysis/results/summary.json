@@ -1,0 +1,258 @@
+[
+  {
+    "Q01_market_performance": {
+      "rows": 108,
+      "top": [
+        {
+          "market_id": 78,
+          "market_name": "資料實驗集 full 071",
+          "venue_id": 15,
+          "start_date": "2025-01-18",
+          "completed_orders": 1759,
+          "revenue": "1584390.00",
+          "basket": "900.73",
+          "buyers": 770,
+          "booths": 10,
+          "assigned": 10,
+          "utilization_pct": "100.00",
+          "venue_growth_pct": "178.78"
+        },
+        {
+          "market_id": 38,
+          "market_name": "資料實驗集 full 031",
+          "venue_id": 5,
+          "start_date": "2025-01-11",
+          "completed_orders": 1745,
+          "revenue": "1580076.00",
+          "basket": "905.49",
+          "buyers": 772,
+          "booths": 10,
+          "assigned": 10,
+          "utilization_pct": "100.00",
+          "venue_growth_pct": "177.76"
+        },
+        {
+          "market_id": 42,
+          "market_name": "資料實驗集 full 035",
+          "venue_id": 9,
+          "start_date": "2025-01-11",
+          "completed_orders": 1762,
+          "revenue": "1571641.00",
+          "basket": "891.96",
+          "buyers": 799,
+          "booths": 10,
+          "assigned": 10,
+          "utilization_pct": "100.00",
+          "venue_growth_pct": "174.61"
+        }
+      ]
+    },
+    "Q02_product_ranking": {
+      "rows": 1501,
+      "top": [
+        {
+          "category_name": "實驗分類 陶器",
+          "category_id": 5,
+          "product_id": 305,
+          "product_name": "合成商品 32-3",
+          "qty": 510,
+          "revenue": "233580.00",
+          "category_rank": 1,
+          "total_share_pct": "0.306"
+        },
+        {
+          "category_name": "實驗分類 陶器",
+          "category_id": 5,
+          "product_id": 865,
+          "product_name": "合成商品 88-3",
+          "qty": 503,
+          "revenue": "232386.00",
+          "category_rank": 2,
+          "total_share_pct": "0.304"
+        },
+        {
+          "category_name": "實驗分類 陶器",
+          "category_id": 5,
+          "product_id": 575,
+          "product_name": "合成商品 59-3",
+          "qty": 467,
+          "revenue": "214820.00",
+          "category_rank": 3,
+          "total_share_pct": "0.281"
+        }
+      ]
+    },
+    "Q03_booth_utilization": {
+      "rows": 103,
+      "top": [
+        {
+          "market_id": 4,
+          "physical_booths": 1,
+          "active_booths": 1,
+          "allocated_pct": "100.00",
+          "revenue_per_active_booth": "150.00",
+          "zero_sales_booths": 0
+        },
+        {
+          "market_id": 7,
+          "physical_booths": 10,
+          "active_booths": 10,
+          "allocated_pct": "100.00",
+          "revenue_per_active_booth": "21271.60",
+          "zero_sales_booths": 0
+        },
+        {
+          "market_id": 8,
+          "physical_booths": 10,
+          "active_booths": 10,
+          "allocated_pct": "100.00",
+          "revenue_per_active_booth": "56885.80",
+          "zero_sales_booths": 0
+        }
+      ]
+    },
+    "Q04_hourly_orders": {
+      "rows": 17,
+      "top": [
+        {
+          "weekday": "5",
+          "hour": "10",
+          "orders": 1,
+          "revenue": "150.00",
+          "completed_pct": "100.00",
+          "cancelled_pct": "0.00"
+        },
+        {
+          "weekday": "6",
+          "hour": "10",
+          "orders": 3356,
+          "revenue": "2567212.00",
+          "completed_pct": "87.16",
+          "cancelled_pct": "12.84"
+        },
+        {
+          "weekday": "6",
+          "hour": "11",
+          "orders": 10087,
+          "revenue": "7676904.00",
+          "completed_pct": "86.99",
+          "cancelled_pct": "13.01"
+        }
+      ]
+    },
+    "Q05_customer_rfm": {
+      "rows": 4998,
+      "top": [
+        {
+          "user_id": 36,
+          "frequency": 2407,
+          "monetary": "2069558.00",
+          "latest": "2025-01-26 09:18:00+00:00",
+          "monetary_quartile": 4,
+          "frequency_quartile": 4,
+          "revenue_share_pct": "2.710",
+          "days_since_last_in_dataset": 663
+        },
+        {
+          "user_id": 37,
+          "frequency": 2139,
+          "monetary": "1874634.00",
+          "latest": "2025-01-26 08:59:00+00:00",
+          "monetary_quartile": 4,
+          "frequency_quartile": 4,
+          "revenue_share_pct": "2.455",
+          "days_since_last_in_dataset": 663
+        },
+        {
+          "user_id": 38,
+          "frequency": 2020,
+          "monetary": "1778055.00",
+          "latest": "2025-01-26 09:38:00+00:00",
+          "monetary_quartile": 4,
+          "frequency_quartile": 4,
+          "revenue_share_pct": "2.328",
+          "days_since_last_in_dataset": 663
+        }
+      ]
+    },
+    "Q06_search_demand": {
+      "rows": 6,
+      "top": [
+        {
+          "_id": "芭樂",
+          "searches": 38814,
+          "zero_results": 15592,
+          "unique_sessions": 27988,
+          "zero_result_ratio": 0.40171072293502347
+        },
+        {
+          "_id": "咖啡",
+          "searches": 31058,
+          "zero_results": 12533,
+          "unique_sessions": 23943,
+          "zero_result_ratio": 0.40353532101229955
+        },
+        {
+          "_id": "陶器",
+          "searches": 23442,
+          "zero_results": 9383,
+          "unique_sessions": 19207,
+          "zero_result_ratio": 0.4002644825526832
+        }
+      ]
+    },
+    "Q07_activity_time": {
+      "rows": 525,
+      "top": [
+        {
+          "_id": {
+            "action": "view_product",
+            "weekday": 6,
+            "hour": 18
+          },
+          "events": 2795
+        },
+        {
+          "_id": {
+            "action": "view_product",
+            "weekday": 3,
+            "hour": 18
+          },
+          "events": 2782
+        },
+        {
+          "_id": {
+            "action": "view_product",
+            "weekday": 4,
+            "hour": 18
+          },
+          "events": 2781
+        }
+      ]
+    },
+    "Q08_order_view_ratio": {
+      "rows": 1500,
+      "top": [
+        {
+          "product_id": 2335,
+          "completed_orders": 112,
+          "views": 0,
+          "orders_per_view": null
+        },
+        {
+          "product_id": 652,
+          "completed_orders": 222,
+          "views": 10,
+          "orders_per_view": 22.2
+        },
+        {
+          "product_id": 273,
+          "completed_orders": 130,
+          "views": 16,
+          "orders_per_view": 8.125
+        }
+      ],
+      "window": "2025 UTC calendar year; event-level denominator"
+    }
+  }
+]

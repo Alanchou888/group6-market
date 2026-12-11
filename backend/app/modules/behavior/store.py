@@ -12,6 +12,7 @@ class BehaviorStore:
     def __init__(self, timeout_ms=300):
         self.client = None
         self.collection = None
+        self.indexed = False
         if os.getenv("MONGO_HOST"):
             self.client = MongoClient(
                 host=os.environ["MONGO_HOST"], port=int(os.getenv("MONGO_PORT", "27017")),
@@ -29,12 +30,17 @@ class BehaviorStore:
             self.collection.create_index("event_id", unique=True)
             self.collection.create_index([("action", ASCENDING), ("timestamp", ASCENDING)])
             self.collection.create_index([("product_id", ASCENDING), ("timestamp", ASCENDING)])
+            self.indexed = True
         except PyMongoError:
             logger.warning("Behavior index initialization unavailable")
 
     def record(self, event_id, action, session_id, user_id=None, **fields):
         if self.collection is None:
             return False
+        if not self.indexed:
+            self.initialize()
+            if not self.indexed:
+                return False
         document = dict(event_id=event_id, action=action, session_id=session_id,
                         user_id=user_id, timestamp=datetime.now(timezone.utc), **fields)
         try:

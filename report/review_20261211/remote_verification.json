@@ -1,0 +1,84 @@
+{
+  "main": {
+    "commit": "6d0208462c6bdf678f8b9cdfa4f034aa58397c8a",
+    "files": {
+      "README.md": {
+        "remote": true,
+        "bytes": 9746,
+        "sha256": "4d36ec44ee65864871a366dfe3211d50234b5f2fc0fa1575732674a5c7b9b790",
+        "equals_local": false
+      },
+      "backups/manifest.json": {
+        "remote": true,
+        "bytes": 1077,
+        "sha256": "6f820cfc2db926272f03dc82e9401c85d27ec867e0d77b7bd50a5338ffc410bd",
+        "equals_local": false
+      },
+      "backups/postgresql.dump": {
+        "remote": true,
+        "bytes": 4466053,
+        "sha256": "7367da12d0910663c84c6189e435ba9ebab793461495aeb1ba77bf94259a3599",
+        "equals_local": false,
+        "matches_remote_manifest": true
+      },
+      "backups/mongodb.archive.gz": {
+        "remote": true,
+        "bytes": 7225706,
+        "sha256": "b033ce7c37a889e919c644671f1978c4cd13d5bcc423097d390cc42ffae2c351",
+        "equals_local": false,
+        "matches_remote_manifest": true
+      }
+    },
+    "readme_sections": {
+      "introduction": true,
+      "installation": true,
+      "operation_examples": true
+    }
+  },
+  "codex/report-typesetting-review": {
+    "commit": "ec6f30af8538d7222264498cc72946892361f836",
+    "files": {
+      "README.md": {
+        "remote": true,
+        "bytes": 10860,
+        "sha256": "7f9e2535830d62ff0c11015ed5ddf0c392b0cdbd0550e8c88c783d3b0ce9fb24",
+        "equals_local": false
+      },
+      "backups/manifest.json": {
+        "remote": true,
+        "bytes": 1099,
+        "sha256": "1056ba64f59ad5604622e168cc0d80f5107b1f88a25ce558e2531006ee998ac1",
+        "equals_local": false
+      },
+      "backups/postgresql.dump": {
+        "remote": true,
+        "bytes": 5015536,
+        "sha256": "20d88305aa543a64ae135a50c9dfe9bf5abd4e2d4678e1a829368d2b2c866b84",
+        "equals_local": true,
+        "matches_remote_manifest": true
+      },
+      "backups/mongodb.archive.gz": {
+        "remote": true,
+        "bytes": 14339274,
+        "sha256": "60a7d1de73d451ed69c2ef16c4d98806c514c4889af541d0c0d460dfbfc51c4c",
+        "equals_local": true,
+        "matches_remote_manifest": true
+      }
+    },
+    "readme_sections": {
+      "introduction": true,
+      "installation": true,
+      "operation_examples": true
+    }
+  },
+  "mongo_timestamp_verification": {
+    "container": "group6-handoff-final-api-1",
+    "database": "handoff_clean_behavior",
+    "collection": "user_actions",
+    "type_counts": {
+      "date": 350032
+    },
+    "export": "scripts/export_handoff_evidence.py::save uses json.dumps(default=str)",
+    "write": "BehaviorStore.record uses datetime.now(timezone.utc)"
+  }
+}

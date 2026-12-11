@@ -10,8 +10,8 @@
   "stage3_branch": "codex/report-typesetting-review",
   "pdf": {
     "file": "final_report.pdf",
-    "bytes": 1413115,
-    "sha256": "db0f1cb667804d9cf618597f0daf470040548e51e73efb4cfc1ec7424da2f3bb",
+    "bytes": 1432796,
+    "sha256": "b86b075df8d9d85c5d6854ce72f30dfb8b0979ce0a0f5310aafaeca9a77e1e0b",
     "pages": 19,
     "paper": "A4 portrait"
   },
@@ -133,7 +133,7 @@
       "width_pt": 595.28,
       "height_pt": 841.89,
       "footer": "9",
-      "text_chars": 1809,
+      "text_chars": 1847,
       "outside_page_words": 0,
       "visual_review": "passed",
       "notes": "中文字型、頁碼、圖表、裁切、溢出與留白已逐頁檢視"
@@ -143,7 +143,7 @@
       "width_pt": 595.28,
       "height_pt": 841.89,
       "footer": "10",
-      "text_chars": 1947,
+      "text_chars": 1966,
       "outside_page_words": 0,
       "visual_review": "passed",
       "notes": "中文字型、頁碼、圖表、裁切、溢出與留白已逐頁檢視"
@@ -183,7 +183,7 @@
       "width_pt": 595.28,
       "height_pt": 841.89,
       "footer": "14",
-      "text_chars": 2481,
+      "text_chars": 2625,
       "outside_page_words": 0,
       "visual_review": "passed",
       "notes": "中文字型、頁碼、圖表、裁切、溢出與留白已逐頁檢視"
@@ -203,7 +203,7 @@
       "width_pt": 595.28,
       "height_pt": 841.89,
       "footer": "16",
-      "text_chars": 2254,
+      "text_chars": 2267,
       "outside_page_words": 0,
       "visual_review": "passed",
       "notes": "中文字型、頁碼、圖表、裁切、溢出與留白已逐頁檢視"
@@ -253,6 +253,22 @@
     "exit_code": 0,
     "pages": 19,
     "all_page_text_identical": true,
-    "tex_sha256": "fd4324dd7511e79658f5ad64f8002ce844b6bf1e16771ec1131712f8d7823afa"
+    "tex_sha256": "7765c9cc7f8cfd80eb8059d098bd63e988e22531905c7c34bce0cadf23fbec3a"
+  },
+  "review_baseline": "ec6f30af8538d7222264498cc72946892361f836",
+  "final_review": {
+    "ascii_url_text": true,
+    "uri_unchanged": true,
+    "mongo_bson_date": true,
+    "unchanged_code_blocks": 27,
+    "unchanged_tracked_figures": true,
+    "changed_pages_visual_review": [
+      1,
+      9,
+      10,
+      14,
+      16
+    ],
+    "other_pages_pixel_identical_to_baseline": true
   }
 }

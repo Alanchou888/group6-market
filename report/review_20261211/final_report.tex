@@ -39,7 +39,7 @@
 {\LARGE\bfseries 集日｜市集營運與攤商管理系統}\par\smallskip
 第6組\quad b13701136 周世倫\quad b13705051 周孟承\par
 b13705054 陳允直\quad b13705057 黃妍僖\par\smallskip
-\url{https://github.com/Alanchou888/group6-market}\par
+{\IfFontExistsTF{Arial}{\fontspec{Arial}}{\fontspec{TeX Gyre Heros}}\href{https://github.com/Alanchou888/group6-market}{\detokenize{https://github.com/Alanchou888/group6-market}}}\par
 展示影片 YouTube 連結：【待補：由組員錄製並上傳後填入】\par
 資料與效能實驗日期：2026年12月11日
 \end{center}
@@ -514,6 +514,9 @@ assignment\_\allowbreak{}id。合成歷史事件由生成器依實際訂單及�
 \end{lstlisting}
 \end{minipage}\par
 
+範例的 timestamp 經 JSON 匯出後以 UTC 字串呈現，實際在 MongoDB 儲存為
+BSON Date。
+
 collection 使用下列索引：
 
 \par\noindent\begin{minipage}{\linewidth}
@@ -974,11 +977,13 @@ NT\$562.33；相較前一可比較場次，營收成長
 前 10 項商品合計占總營收 2.7612\%，前 10\% 商品占
 37.0884\%。商品銷售呈現長尾分布，營收並未集中於少數單品。分類占比是分類層級指標，在同一分類的商品列會重複顯示，不能直接將重複值再次加總。
 
-\subsubsection*{Q03：攤位使用率與營收效率}\label{q03ux6524ux4f4dux4f7fux7528ux7387ux8207ux71dfux6536ux6548ux7387}
-\addcontentsline{toc}{subsubsection}{Q03：攤位使用率與營收效率}
+\subsubsection*{Q03：攤位分配率與營收效率}\label{q03ux6524ux4f4dux5206ux914dux7387ux8207ux71dfux6536ux6548ux7387}
+\addcontentsline{toc}{subsubsection}{Q03：攤位分配率與營收效率}
 
-此分析分開計算目前仍為 Active
-的攤位、歷史上曾經分配的攤位，以及曾分配但沒有完成營收的攤位。這樣可以保留取消分配後的歷史績效。
+此分析分開計算資料庫中狀態為 Active
+的分配攤位、歷史上曾經分配的攤位，以及曾分配但沒有完成營收的攤位。104 場
+history-v2 市集均已結束，Active
+狀態分配比例呈現資料庫保存的分配狀態。歷史曾分配比例則涵蓋取消分配後的紀錄。
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
@@ -1008,10 +1013,10 @@ SELECT market_id,count(*) physical_booths,count(*) FILTER(WHERE active>0) active
 \end{lstlisting}
 \end{minipage}\par
 
-104 場歷史市集共有 2,668 個實體攤位，其中目前有效分配 2,044
-個，歷史上曾分配 2,148 個；曾分配但沒有完成銷售的攤位共 104
-個。以全體實體攤位為分母，當前有效及歷史曾分配比例分別為 76.61\% 與
-80.51\%，零銷售占曾分配攤位約
+104 場歷史市集共有 2,668 個實體攤位，其中資料庫中狀態為 Active
+的分配攤位 2,044 個，歷史上曾分配 2,148 個；曾分配但沒有完成銷售的攤位共
+104 個。以全體實體攤位為分母，Active 狀態分配比例及歷史曾分配比例分別為
+76.61\% 與 80.51\%，零銷售占曾分配攤位約
 4.84\%。可據此檢視招商缺口及攤商經營狀況。由於資料模型沒有保存攤位分配的取消時間，本分析不推算逐分鐘的時間加權佔用率。
 
 \subsubsection*{Q04：交易時段分析}\label{q04ux4ea4ux6613ux6642ux6bb5ux5206ux6790}
@@ -1049,7 +1054,9 @@ RFM 以完成訂單為基礎。Frequency 為分析期間內完成訂單數，Mon
 日減去最後一次完成交易的臺北日期。分群門檻為：最近 14 天內且完成訂單至少
 20 筆為「近期高頻」；最近 14
 天內其他顧客為「近期一般」；距最後一次完成交易 15 至 35
-天為「待喚回」；超過 35 天為「長期未回購」。
+天為「待喚回」；超過 35 天為「長期未回購」。客群依預先定義的
+Recency／Frequency 門檻分組，Monetary
+用於價值排序與營收貢獻分析，未使用三維自動分群。
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
@@ -1260,7 +1267,7 @@ Q01 市集績效 & 104 場，96 場可比較 & 最高營收場次 NT\$868,800，
 NT\$562.33。 \\
 Q02 商品排行 & 3,000 項商品 & 生活陶器營收占 37.9707\%；前 10\% 商品占
 37.0884\%。 \\
-Q03 攤位效率 & 2,668 個實體攤位 & 2,044 個目前有效分配，2,148
+Q03 攤位分配率與營收效率 & 2,668 個實體攤位 & 2,044 個 Active 狀態分配攤位，2,148
 個歷史曾分配，104 個曾分配但零銷售。 \\
 Q04 交易時段 & 16 個星期／小時組合 & 星期六 12 時為尖峰，10,751
 筆訂單，營收 NT\$4,303,945。 \\

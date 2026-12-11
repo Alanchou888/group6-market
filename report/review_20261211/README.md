@@ -33,3 +33,5 @@ eae7f072f9455fd12872ce369d1a9f5278164c87為已驗證技術版。98c166d1b7ea73fa
 - AI協作揭露的最後確認。
 
 CHANGES.md列出內容與排版改動理由，VALIDATION.md及validation.json記錄本輪驗證。這版未合併main、未代繳。
+
+終審小修及遠端README／備份查核見REVIEW_VALIDATION.md。

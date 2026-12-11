@@ -14,7 +14,17 @@ body=source.read_text(encoding='utf-8');body=body[body.index('## 1 系統分析'
 body=body.replace('成功下單及完成取貨事件由後端寫入 order_id 與 assignment_id，並以\n`synthetic: true`、`dataset: "history-v2"` 標記合成歷史資料。','成功下單及完成取貨的正式 API 事件在 PostgreSQL 提交後，由後端寫入 order_id 與 assignment_id。合成歷史事件由生成器依實際訂單及時間建立，另加上 `synthetic: true`、`dataset: "history-v2"`；正式 API 不會自動加上這兩個合成標記。')
 body=body.replace('確認容量足夠後，執行下列指令新增或更新 EVENT_EQUIPMENT；若超出可調度總量則 rollback\n並回傳 409。','確認容量足夠後，ORM 依主鍵查得的配置是否存在，分別執行 INSERT 或 UPDATE，再提交。若超出可調度總量則 rollback 並回傳 409。以下為對應的參數化 SQL 摘錄。')
 body=body.replace('INSERT INTO event_equipment(market_id,equipment_id,qty)\nVALUES(:market_id,:equipment_id,:qty)\nON CONFLICT(market_id,equipment_id) DO UPDATE SET qty=excluded.qty;','-- 配置不存在時新增\nINSERT INTO event_equipment(market_id,equipment_id,qty)\nVALUES(:market_id,:equipment_id,:qty);\n-- 配置已存在時更新，同筆交易僅執行對應分支\nUPDATE event_equipment SET qty=:qty\nWHERE market_id=:market_id AND equipment_id=:equipment_id;')
-(OUT/'body_integrated.md').write_text(body,encoding='utf-8')
+# Final review: terminology only, with SQL and measured outputs preserved.
+body=body.replace('Q03：攤位使用率與營收效率','Q03：攤位分配率與營收效率')
+body=body.replace('此分析分開計算目前仍為 Active\n的攤位、歷史上曾經分配的攤位，以及曾分配但沒有完成營收的攤位。這樣可以保留取消分配後的歷史績效。','此分析分開計算資料庫中狀態為 Active 的分配攤位、歷史上曾經分配的攤位，以及曾分配但沒有完成營收的攤位。104 場 history-v2 市集均已結束，Active 狀態分配比例呈現資料庫保存的分配狀態。歷史曾分配比例則涵蓋取消分配後的紀錄。')
+body=body.replace('其中目前有效分配 2,044','其中資料庫中狀態為 Active 的分配攤位 2,044')
+body=body.replace('當前有效及歷史曾分配比例分別為','Active 狀態分配比例及歷史曾分配比例分別為')
+body=body.replace('2,044 個目前有效分配','2,044 個 Active 分配')
+body=body.replace('為「長期未回購」。','為「長期未回購」。客群依預先定義的 Recency／Frequency 門檻分組，Monetary 用於價值排序與營收貢獻分析，未使用三維自動分群。',1)
+marker='"timestamp": "2026-09-05 01:37:25+00:00",'
+start=body.index(marker);end=body.index('```',start)+3
+body=body[:end]+'\n\n範例的 timestamp 經 JSON 匯出後以 UTC 字串呈現，實際在 MongoDB 儲存為 BSON Date。'+body[end:]
+(OUT/'body_integrated.md').write_bytes(body.encode('utf-8'))
 ast=json.loads(subprocess.check_output([str(PANDOC),str(OUT/'body_integrated.md'),'-f','markdown','-t','json']))
 (TMP/'body.ast.json').write_text(json.dumps(ast,ensure_ascii=False,indent=2),encoding='utf-8')
 for p in (ROOT/'report/market_proposal/figures').glob('*.tex'):
@@ -124,7 +134,7 @@ preamble=r'''% !TEX program = xelatex
 {\LARGE\bfseries 集日｜市集營運與攤商管理系統}\par\smallskip
 第6組\quad b13701136 周世倫\quad b13705051 周孟承\par
 b13705054 陳允直\quad b13705057 黃妍僖\par\smallskip
-\url{https://github.com/Alanchou888/group6-market}\par
+{\IfFontExistsTF{Arial}{\fontspec{Arial}}{\fontspec{TeX Gyre Heros}}\href{https://github.com/Alanchou888/group6-market}{\detokenize{https://github.com/Alanchou888/group6-market}}}\par
 展示影片 YouTube 連結：【待補：由組員錄製並上傳後填入】\par
 資料與效能實驗日期：2026年12月11日
 \end{center}
@@ -142,5 +152,6 @@ tex=tex.replace('所有資料存取均透過','首頁與系統架構見圖\\ref{
 tex=tex.replace('量測為資料庫查詢時間，不含','圖\\ref{fig:8}彙整三組SQL比較。量測為資料庫查詢時間，不含')
 tex=tex.replace(r'\section{系統設計}',r'\clearpage\section{系統設計}')
 tex=tex.replace(r'\subsection*{周',r'\phantomsection\subsection*{周').replace(r'\subsection*{陳',r'\phantomsection\subsection*{陳').replace(r'\subsection*{黃',r'\phantomsection\subsection*{黃')
+tex=tex.replace('Q03 攤位效率 &','Q03 攤位分配率與營收效率 &').replace('2,044 個 Active 分配','2,044 個 Active 狀態分配攤位')
 texpath.write_text(tex,encoding='utf-8')
 print('Figures',fig,'tables',table_no)

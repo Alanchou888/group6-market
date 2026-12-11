@@ -2,7 +2,7 @@
 import hashlib,json,zipfile
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]/'report/review_20261211'
-files=[root/name for name in ['final_report.tex','final_report.pdf','template.tex','REPORT_BODY_CHATGPT_20261211.md','body_integrated.md','README.md','CHANGES.md','VALIDATION.md','validation.json','evidence_audit.json','compile.ps1','compile.sh'] if (root/name).exists()]
+files=[root/name for name in ['final_report.tex','final_report.pdf','template.tex','REPORT_BODY_CHATGPT_20261211.md','body_integrated.md','README.md','CHANGES.md','VALIDATION.md','validation.json','evidence_audit.json','remote_verification.json','REVIEW_VALIDATION.md','compile.ps1','compile.sh'] if (root/name).exists()]
 files+=sorted(p for p in (root/'figures').iterdir() if p.suffix in ['.tex','.pdf','.png'])
 manifest={p.relative_to(root).as_posix():dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in files}
 archive=root/'final_report_source.zip'

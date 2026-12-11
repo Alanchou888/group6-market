@@ -33,3 +33,13 @@
 ## 人工待補
 
 影片連結、Git作者與姓名對應、分工確認、四位個別心得與AI揭露確認均維持待補，沒有依commit數推算工時或捏造內容。
+
+## 終審指定小修
+
+基線ec6f30a，沿用同一分支。封面網址URI保持不變，顯示字型改為可正確擷取ASCII hyphen的Arial，備援TeX Gyre Heros，已從PDF擷取完整網址。
+
+第9頁範例後補充UTC匯出字串與實際BSON Date的區別。唯讀查驗handoff_clean_behavior.user_actions的350,032筆文件，timestamp全為BSON date。API與歷史生成器均寫入Python datetime，export_handoff_evidence.py以default=str匯出。
+
+Q03改稱「攤位分配率與營收效率」，明示104場history-v2均已結束，Active是資料庫中的分配狀態，區分Active狀態分配比例及歷史曾分配比例。Q05補充Recency／Frequency門檻分組及Monetary用途。
+
+27個程式碼區塊與基線完全一致，所有圖檔沒有版本差異。資料、查詢、分母、數值不變。根目錄README及備份僅查核，沒有新增上傳資料。詳見REVIEW_VALIDATION.md。

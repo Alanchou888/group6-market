@@ -1,3 +1,5 @@
+import { observeRead } from "./behavior"
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -35,7 +37,10 @@ export async function api<T>(
       payload?.error?.details,
     )
   }
-  return response.status === 204 ? (undefined as T) : response.json()
+  if (response.status === 204) return undefined as T
+  const result = await response.json()
+  if ((options.method ?? "GET") === "GET" && !options.signal?.aborted) observeRead(path, result)
+  return result
 }
 
 export function query(values: Record<string, string | number | boolean | undefined | null>): string {

@@ -19,7 +19,9 @@ cffi==2.1.1
 click==8.5.1
     # via uvicorn
 dnspython==2.9.2
-    # via email-validator
+    # via
+    #   email-validator
+    #   pymongo
 email-validator==2.4.0
     # via -r backend/requirements.in
 fastapi==0.165.1
@@ -50,6 +52,8 @@ pydantic==2.14.4
     # via fastapi
 pydantic-core==2.50.5
     # via pydantic
+pymongo==4.20.3
+    # via -r backend/requirements.in
 sqlalchemy==2.0.58
     # via
     #   -r backend/requirements.in

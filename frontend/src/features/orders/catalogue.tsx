@@ -2,6 +2,7 @@ import { Ban, CircleCheck, Clock3, ShoppingBasket, X } from "lucide-react"
 import { type FormEvent, useRef, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import { api, ApiError, query } from "../../shared/api"
+import { observe } from "../../shared/behavior"
 import { timestampLabel } from "../../shared/dates"
 import { formText, useAction, useResource } from "../../shared/hooks"
 import { Section } from "../../shared/layout"
@@ -128,7 +129,14 @@ function ProductRow({ item, chosen, canOrder, onAdd }: {
     <div>
       <h3>{item.product_name}</h3>
       <p>{item.brand_name}・攤位 {item.booth_no}・{item.category_name}</p>
+      <details onToggle={event => {
+        if (event.currentTarget.open) {
+          observe("view_product", { product_id: item.product_id, market_id: item.market_id, vendor_id: item.vendor_id })
+          observe("view_vendor", { vendor_id: item.vendor_id })
+        }
+      }}><summary className="text-link">商品與攤商資訊</summary>
       {item.description && <p>{item.description}</p>}
+      <p>{item.brand_name}・{item.category_name}</p></details>
       <p><span className="product-price">{money(item.selling_price)}</span>　剩 {item.remaining_qty} 件</p>
     </div>
     {canOrder && <div className="product-buy">

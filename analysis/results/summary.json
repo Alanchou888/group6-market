@@ -234,22 +234,22 @@
       "rows": 1500,
       "top": [
         {
-          "product_id": 2335,
-          "completed_orders": 112,
+          "product_id": 2,
+          "completed_orders": 72,
           "views": 0,
           "orders_per_view": null
         },
         {
-          "product_id": 652,
-          "completed_orders": 222,
-          "views": 10,
-          "orders_per_view": 22.2
+          "product_id": 3,
+          "completed_orders": 75,
+          "views": 0,
+          "orders_per_view": null
         },
         {
-          "product_id": 273,
-          "completed_orders": 130,
-          "views": 16,
-          "orders_per_view": 8.125
+          "product_id": 4,
+          "completed_orders": 81,
+          "views": 1,
+          "orders_per_view": 81.0
         }
       ],
       "window": "2025 UTC calendar year; event-level denominator"

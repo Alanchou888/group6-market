@@ -44,7 +44,7 @@ def run(directory):
         sold = list(db.execute(text("""SELECT i.product_id,count(*) AS completed_orders
              FROM order_item i JOIN customer_order o USING(order_id)
              WHERE o.status='Completed' AND o.completed_time >= '2025-01-01T00:00:00Z'
-             AND o.completed_time < '2026-01-01T00:00:00Z' GROUP BY i.product_id""")).mappings())
+             AND o.completed_time < '2026-01-01T00:00:00Z' GROUP BY i.product_id ORDER BY i.product_id""")).mappings())
         rows = [dict(product_id=r.product_id, completed_orders=r.completed_orders, views=views.get(r.product_id, 0),
                      orders_per_view=r.completed_orders/views[r.product_id] if views.get(r.product_id) else None) for r in sold]
         save(directory, "Q08_order_view_ratio", rows)

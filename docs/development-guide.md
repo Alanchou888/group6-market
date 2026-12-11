@@ -27,7 +27,7 @@ Vite 預設 `http://localhost:5173`，將 `/api` 代理至 `http://127.0.0.1:800
 ## 新增模組功能
 
 1. 依 [模組交接說明](module-handoff.md) 建立分支。使用既有 `backend/app/modules/<module>/models.py` 中的 ORM 模型。
-2. 把 Schema、Service、Router 放在該模組下。寫入使用共用 DB、具名權限及錯誤依賴。B、C、D 的 Router 已在 `app/main.py` 掛載，各組員直接替換自己模組的預留 API。
+2. 把 Schema、Service、Router 放在該模組下。寫入使用共用 DB、具名權限及錯誤依賴。A、B、C、D 的 Router 已在 `app/main.py` 整合，從既有功能繼續擴充。E 的行為紀錄在 `modules/behavior`，新增交易事件必須在 PostgreSQL commit 後寫入。
 3. UI 放在 `frontend/src/features/<module>`，沿用 `shared/api.ts`、`shared/ui.tsx`、`shared/layout.tsx`。入口在 `main.tsx`，工作區連結在 `shared/layout.tsx`。
 4. 資料庫有變更時，從最新 head 追加 Alembic revision。先閱讀產生的遷移，再以 PostgreSQL 執行 upgrade 與驗證。已有組員使用的 revision 保留。
 

@@ -64,6 +64,7 @@ YouTube 展示影片連結：待組員錄製與補入\par
 
 資料分析直接連接資料庫，SQL 使用定點金額與歷史成交價，MongoDB 保存搜尋與瀏覽事件，兩者共同支持營運判斷。書面所用數據皆為實際執行的合成資料結果，呈現查詢方法與資料特徵。
 """]
+parts[0] += r"\begin{center}\includegraphics[width=.85\linewidth,height=.27\textheight,keepaspectratio]{figures/system.png}\end{center}"
 parts.append(page("1.1 業務流程與系統架構", r"""
 主辦建立場地、活動與時段，依序切換 Planning、Applying、Ready、Ongoing、Finished。可進行狀態可取消。攤商在報名期間申請，主辦審核並分配。Active 分配才能上架，商品必須屬相同品牌。Customer 預訂同攤位商品，攤商確認付款取貨後轉 Completed。歷史申請、訂單與分配以狀態保留。
 
@@ -100,11 +101,18 @@ for offset, end in [(0, 5), (5, 10), (10, 14), (14, 19)]:
         for field, label, typ, key, domain in fields:
             body += " & ".join(esc(s).replace(r"\_",r"\_\allowbreak ") for s in [field.lower(), label, typ, key, domain])+r" \\"+"\n"
         body += r"\bottomrule\end{tabularx}}"+"\n"
+    if end == 19:
+        body += r"""
+\subsection*{技術表}
+\small auth\_session 的 token\_digest 為 varchar(64) PK，user\_id 為 bigint FK 指向 app\_user，expires\_at 為 timestamptz，三者均 NOT NULL。登入摘要與到期時間支援撤銷及清理，FK 為 RESTRICT。alembic\_version 的 version\_num 為 varchar(32) PK、NOT NULL，用於遷移版本，兩者均不列入 19 張業務表。\normalsize
+"""
     parts.append(page("2.3 Data Dictionary", body))
 parts.append(page("2.4 正規化、限制與歷史策略", r"""
 \textbf{1NF 與候選鍵。}使用者角色獨立為 user\_role，營業時段獨立 event\_session。單欄代號為各實體的候選鍵。vendor\_profile 的 user\_id 也是候選鍵。booth 的 (market\_id,booth\_no)、booth\_application 的 (vendor\_id,market\_id)、customer\_order 的 (user\_id,request\_token) 也是候選鍵，email 的唯一性按 lower(email) 定義。
 
 \textbf{2NF 與 3NF。}inventory 的 (assignment\_id,product\_id) 決定 stocked\_qty、remaining\_qty、selling\_price 與狀態，單一商品不能決定當場所售價格。order\_item 的 (order\_id,product\_id) 決定單價快照與數量。event\_sponsor、staff\_assignment、event\_equipment 的數量、內容或職務均屬整個關係，未將品牌或場地名稱重複存在交易明細。
+
+product\_category 的 category\_name 也是候選鍵。event\_session 的 (market\_id,session\_date,start\_time) 為額外候選鍵。其餘單欄主鍵均決定該表其餘屬性，關係表的全部複合主鍵決定其非鍵屬性。user\_role 只有兩個鍵屬性。
 
 \textbf{BCNF 與 4NF。}依本次明定業務語意，多數單表的非平凡 FD 由候選鍵決定。角色集合被拆為獨立關係，沒有把一個會員的不同角色與品牌／訂單組成笛卡兒積。沒有證據支持其他獨立非平凡 MVD，故限定於目前已明定的相依關係判讀，未對未知規則無條件宣稱 4NF。
 
@@ -119,7 +127,17 @@ blocks = functional.split("```sql\n")[1:]
 for start in [0, 4]:
     body = "等價 SQL 使用綁定參數，角色與狀態由同一 Session 驗證。以下步驟在各 API 的交易中一起完成，錯誤時 rollback。完整服務位置與前置驗證見 docs/functional-sql.md。\n"
     for index, block in enumerate(blocks[start:start+4], start+1):
-        body += r"\subsection*{"+f"操作 {index}"+"}\n"+code(block.split("```",1)[0])
+        titles = ["公開市集搜尋", "Vendor 申請市集", "Organizer 核准後分配", "Customer 下單與扣庫存",
+                  "取消及庫存回補", "Vendor 確認付款取貨", "Organizer 配置器材", "背景逾時取消"]
+        notes = ["日期篩選採交集，訪客排除 Planning，列表分頁另查總筆數。",
+                 "持市集鎖驗證 Applying 與申請期間，品牌從登入者追溯；同品牌同場衝突回 409。",
+                 "依市集、申請、攤位取鎖，持鎖後驗 Approved、Open 及同場；條件唯一索引保護最後防線。",
+                 "先驗 request_token，再依市集、分配、庫存排序取鎖。持鎖驗營業時段與餘量，明細快照和總額一起 commit。",
+                 "先鎖市集、分配、訂單與庫存，只對 Pending 改終態和回補，重送保留原時間。",
+                 "持鎖以資料庫時間重核十分鐘期限；逾時先取消回補，Completed 再送回原訂單。",
+                 "先鎖市集與器材，再依日期區間掃描最大同日需求。超容量回 409，整筆 rollback。",
+                 "候選列仍需按市集、分配、訂單重鎖後核對。C 的共同取消函式在同交易回補，MongoDB 成功事件另於 commit 後記錄。"]
+        body += r"\subsection*{"+titles[index-1]+"}\n"+esc(notes[index-1])+"\n"+code(block.split("```",1)[0])
     parts.append(page("3.1 使用者功能與實際 SQL", body))
 for names in [["Q01_market_performance", "Q02_product_ranking", "Q03_booth_utilization"], ["Q04_hourly_orders", "Q05_customer_rfm"]]:
     body = "資料中金額僅計 Completed。以下查詢實際在展示資料庫成功執行，CSV、JSON 保存在 analysis/results。\n"
@@ -150,7 +168,7 @@ MongoDB 合成行為共 350,000 筆。花博場地與地址參考農業部公開
 
 下單鎖定市集 FOR SHARE、分配與按商品代號排序的庫存。取消或取貨再鎖訂單，A 的市集取消和 B 的分配取消接用 C 同一 Session。A 持市集 FOR UPDATE 後，D 在同交易中驗器材容量。相同資源依主鍵排序，降低反向鎖定造成的 deadlock。資料庫鎖於 commit／rollback 釋放。
 
-基準測試 81 項 PostgreSQL pytest、22 項 Chromium E2E 通過。追加 MongoDB 與固定資料分析後，全套 85 項 pytest 通過，涵蓋匿名、登入、BSON 時間、去重、拒絕偽造交易事件、MongoDB 離線、失敗訂單與完成事件。交易測試用獨立連線與 barrier／持鎖同步驗證最後一件商品、重送 token、取消與完成競爭、器材容量及整筆回滾。瀏覽器測試用多 context 同時送出，驗 201 與 409 並對帳成交。
+基準測試 81 項 PostgreSQL pytest、22 項 Chromium E2E 通過。追加 MongoDB 與固定資料分析後，全套 86 項 pytest 通過，涵蓋匿名、登入、BSON 時間、去重、拒絕偽造交易事件、MongoDB 離線仍成功下單、失敗訂單與完成事件。交易測試用獨立連線與 barrier／持鎖同步驗證最後一件商品、重送 token、取消與完成競爭、器材容量及整筆回滾。瀏覽器測試用多 context 同時送出，驗 201 與 409 並對帳成交。
 
 備份 pg\_dump 與 mongodump 分別保存交易及行為，SHA-256 與版本寫入 manifest。還原到全新的 PostgreSQL 與空 MongoDB namespace，重新執行品質與八項分析，筆數一致且 alembic check 沒有模型差異。auth\_session 的登入摘要從備份排除。
 """))

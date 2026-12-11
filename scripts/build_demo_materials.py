@@ -5,6 +5,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "report/final"
@@ -27,6 +28,12 @@ for ax, (title, before, after) in zip(axes, pairs):
     ax.spines[["top", "right"]].set_visible(False)
 fig.savefig(figures / "performance.png", dpi=190)
 plt.close(fig)
+with pymupdf.open(OUT / "final_report.pdf") as report:
+    architecture_page = report[1]
+    bounds = pymupdf.Rect()
+    for drawing in architecture_page.get_drawings():
+        bounds |= drawing["rect"]
+    architecture_page.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=bounds+(-12, -12, 12, 12)).save(figures / "architecture.png")
 
 slides = [
     ("集日｜市集營運與攤商管理", "第 6 組\\\\ PostgreSQL 與 MongoDB 的交易、行為與營運分析。\\\\真實程式與可還原的合成資料集。"),
@@ -39,7 +46,7 @@ slides = [
     ("資料規模與真實性", "100,001 筆訂單、200,011 筆明細。\\\\3,003 商品、301 攤商、5,305 會員。\\\\350,000 筆合成行為及實際瀏覽事件。\\\\公開場地事實與合成交易明確標示。"),
     ("八項營運分析", "市集績效、商品排行、攤位效率、尖峰與取消。\\\\顧客活躍分群、搜尋缺口、行為時段。\\\\跨資料庫商品瀏覽成交比。\\\\所有查詢與 JSON、CSV 結果可重現。"),
     ("五次實測與查詢優化", r"\begin{center}\includegraphics[width=.93\linewidth,height=.65\textheight,keepaspectratio]{figures/performance.png}\end{center}"),
-    ("驗收與還原", r"原有 81 項 PostgreSQL 測試與 22 項瀏覽器測試通過。\\追加 MongoDB、分析及品質測試，實際結果見 FINAL\_CHECKLIST。\\pg\_dump、mongodump、SHA-256 與乾淨還原。"),
+    ("驗收與還原", r"最終 86 項 PostgreSQL／MongoDB pytest 與 22 項瀏覽器測試通過。\\資料品質、八項分析與備份還原核對一致。\\pg\_dump、mongodump、SHA-256 與乾淨安裝。"),
     ("分工、心得與重現", "A 共用系統與市集，B 攤商與攤位，C 庫存與交易，D 營運與報表。\\\\請各組員補自己的學習與困難。\\\\github.com/Alanchou888/group6-market\\\\先讀 README，依 runbook 重現交易與效能。"),
 ]
 header = r"""% !TEX program = xelatex
@@ -55,5 +62,8 @@ header = r"""% !TEX program = xelatex
 """
 body = []
 for i, (title, content) in enumerate(slides):
+    image = {0: "home", 2: "architecture", 4: "system"}.get(i)
+    if image:
+        content += r"\begin{center}\includegraphics[width=.88\linewidth,height=.46\textheight,keepaspectratio]{figures/"+image+r".png}\end{center}"
     body.append(("\\clearpage\n" if i else "")+"{\\Huge\\bfseries "+title+"}\\par\\vspace{1cm}\n"+content)
 (OUT / "demo_slides.tex").write_text(header+"\n".join(body)+"\n\\end{document}", encoding="utf-8")

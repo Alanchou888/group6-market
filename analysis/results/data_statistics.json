@@ -36,7 +36,8 @@
     "mongo_market_id": 0,
     "mongo_product_id": 0,
     "mongo_vendor_id": 0,
-    "mongo_user_id": 0
+    "mongo_user_id": 0,
+    "mongo_category_id": 0
   },
   "indexes": [
     {

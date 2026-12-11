@@ -39,6 +39,7 @@ def test_real_observations_and_dedup(db_engine, mongo_store):
         assert isinstance(row["timestamp"], datetime) and row["timestamp"].utcoffset().total_seconds() == 0
         assert "order_id" not in row and "password" not in row
         assert client.post("/api/v1/behavior/events", json={**event, "action": "place_order"}).status_code == 422
+        assert client.post("/api/v1/behavior/events", json={**event, "market_id": 2**80}).status_code == 422
         assert client.post("/api/v1/auth/login", json={"email": "customer@example.com", "password": "MarketDemo!2026"}).status_code == 200
         assert client.post("/api/v1/behavior/events", json={**event, "event_id": str(uuid4())}).status_code == 204
         assert collection.count_documents({"user_id": {"$ne": None}}) == 1
@@ -75,3 +76,14 @@ def test_committed_order_events_are_idempotent(world, clock, mongo_store, connec
     for _ in range(2):
         assert vendor.post(f"/api/v1/orders/{order_id}/complete").status_code == 200
     assert collection.count_documents({"action": "complete_order"}) == 1
+
+
+def test_order_commit_survives_unavailable_mongo(world, clock, connect, monkeypatch):
+    monkeypatch.setenv("MONGO_HOST", "127.0.0.1")
+    monkeypatch.setenv("MONGO_PORT", "1")
+    buyer = connect("customer@example.com")
+    payload = dict(assignment_id=world.assignment_id, request_token=str(uuid4()), items=[dict(product_id=world.guava, qty=1)])
+    placed = buyer.post("/api/v1/orders", json=payload)
+    assert placed.status_code == 201, placed.text
+    assert buyer.post("/api/v1/orders", json=payload).status_code == 200
+    assert placed.json()["total_amount"] == "80.00"

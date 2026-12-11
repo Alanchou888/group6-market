@@ -409,17 +409,17 @@
   },
   {
     "_id": {
-      "action": "view_product",
-      "weekday": 7,
-      "hour": 14
+      "action": "search_product",
+      "weekday": 5,
+      "hour": 19
     },
     "events": 1554
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 5,
-      "hour": 19
+      "action": "view_product",
+      "weekday": 7,
+      "hour": 14
     },
     "events": 1554
   },
@@ -618,7 +618,7 @@
   {
     "_id": {
       "action": "view_product",
-      "weekday": 7,
+      "weekday": 1,
       "hour": 13
     },
     "events": 1325
@@ -626,7 +626,7 @@
   {
     "_id": {
       "action": "view_product",
-      "weekday": 1,
+      "weekday": 7,
       "hour": 13
     },
     "events": 1325
@@ -777,17 +777,17 @@
   },
   {
     "_id": {
-      "action": "view_market",
-      "weekday": 6,
-      "hour": 18
+      "action": "search_product",
+      "weekday": 3,
+      "hour": 20
     },
     "events": 1129
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 3,
-      "hour": 20
+      "action": "view_market",
+      "weekday": 6,
+      "hour": 18
     },
     "events": 1129
   },
@@ -929,17 +929,17 @@
   },
   {
     "_id": {
-      "action": "view_market",
-      "weekday": 3,
-      "hour": 17
+      "action": "search_product",
+      "weekday": 6,
+      "hour": 14
     },
     "events": 1021
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 6,
-      "hour": 14
+      "action": "view_market",
+      "weekday": 3,
+      "hour": 17
     },
     "events": 1021
   },
@@ -1114,16 +1114,16 @@
   {
     "_id": {
       "action": "view_market",
-      "weekday": 6,
-      "hour": 16
+      "weekday": 2,
+      "hour": 19
     },
     "events": 906
   },
   {
     "_id": {
       "action": "view_market",
-      "weekday": 2,
-      "hour": 19
+      "weekday": 6,
+      "hour": 16
     },
     "events": 906
   },
@@ -1273,17 +1273,17 @@
   },
   {
     "_id": {
-      "action": "view_market",
-      "weekday": 5,
-      "hour": 15
+      "action": "search_product",
+      "weekday": 1,
+      "hour": 13
     },
     "events": 800
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 1,
-      "hour": 13
+      "action": "view_market",
+      "weekday": 5,
+      "hour": 15
     },
     "events": 800
   },
@@ -1378,7 +1378,7 @@
   {
     "_id": {
       "action": "search_product",
-      "weekday": 5,
+      "weekday": 3,
       "hour": 12
     },
     "events": 709
@@ -1386,7 +1386,7 @@
   {
     "_id": {
       "action": "search_product",
-      "weekday": 3,
+      "weekday": 5,
       "hour": 12
     },
     "events": 709
@@ -1561,17 +1561,17 @@
   },
   {
     "_id": {
-      "action": "view_market",
-      "weekday": 7,
-      "hour": 14
+      "action": "search_product",
+      "weekday": 4,
+      "hour": 11
     },
     "events": 613
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 4,
-      "hour": 11
+      "action": "view_market",
+      "weekday": 7,
+      "hour": 14
     },
     "events": 613
   },
@@ -1618,14 +1618,6 @@
   {
     "_id": {
       "action": "search_product",
-      "weekday": 7,
-      "hour": 21
-    },
-    "events": 576
-  },
-  {
-    "_id": {
-      "action": "search_product",
       "weekday": 5,
       "hour": 11
     },
@@ -1633,17 +1625,25 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
-      "weekday": 3,
-      "hour": 18
+      "action": "search_product",
+      "weekday": 7,
+      "hour": 21
     },
-    "events": 575
+    "events": 576
   },
   {
     "_id": {
       "action": "view_market",
       "weekday": 6,
       "hour": 13
+    },
+    "events": 575
+  },
+  {
+    "_id": {
+      "action": "view_vendor",
+      "weekday": 3,
+      "hour": 18
     },
     "events": 575
   },
@@ -1681,17 +1681,17 @@
   },
   {
     "_id": {
-      "action": "view_market",
-      "weekday": 3,
-      "hour": 13
+      "action": "search_product",
+      "weekday": 1,
+      "hour": 21
     },
     "events": 566
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 1,
-      "hour": 21
+      "action": "view_market",
+      "weekday": 3,
+      "hour": 13
     },
     "events": 566
   },
@@ -1713,16 +1713,16 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
-      "weekday": 6,
+      "action": "search_market",
+      "weekday": 4,
       "hour": 18
     },
     "events": 549
   },
   {
     "_id": {
-      "action": "search_market",
-      "weekday": 4,
+      "action": "view_vendor",
+      "weekday": 6,
       "hour": 18
     },
     "events": 549
@@ -1961,14 +1961,6 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
-      "weekday": 5,
-      "hour": 17
-    },
-    "events": 476
-  },
-  {
-    "_id": {
       "action": "search_market",
       "weekday": 2,
       "hour": 18
@@ -1978,10 +1970,10 @@
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 4,
+      "weekday": 5,
       "hour": 17
     },
-    "events": 470
+    "events": 476
   },
   {
     "_id": {
@@ -1995,17 +1987,17 @@
     "_id": {
       "action": "view_vendor",
       "weekday": 4,
-      "hour": 16
+      "hour": 17
     },
-    "events": 466
+    "events": 470
   },
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 6,
-      "hour": 17
+      "weekday": 4,
+      "hour": 16
     },
-    "events": 465
+    "events": 466
   },
   {
     "_id": {
@@ -2020,6 +2012,14 @@
       "action": "search_market",
       "weekday": 6,
       "hour": 16
+    },
+    "events": 465
+  },
+  {
+    "_id": {
+      "action": "view_vendor",
+      "weekday": 6,
+      "hour": 17
     },
     "events": 465
   },
@@ -2217,14 +2217,6 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
-      "weekday": 5,
-      "hour": 15
-    },
-    "events": 414
-  },
-  {
-    "_id": {
       "action": "search_product",
       "weekday": 3,
       "hour": 10
@@ -2233,17 +2225,25 @@
   },
   {
     "_id": {
-      "action": "view_product",
-      "weekday": 3,
-      "hour": 9
+      "action": "view_vendor",
+      "weekday": 5,
+      "hour": 15
     },
-    "events": 413
+    "events": 414
   },
   {
     "_id": {
       "action": "view_market",
       "weekday": 2,
       "hour": 12
+    },
+    "events": 413
+  },
+  {
+    "_id": {
+      "action": "view_product",
+      "weekday": 3,
+      "hour": 9
     },
     "events": 413
   },
@@ -2385,17 +2385,17 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
-      "weekday": 2,
-      "hour": 16
+      "action": "view_product",
+      "weekday": 6,
+      "hour": 9
     },
     "events": 383
   },
   {
     "_id": {
-      "action": "view_product",
-      "weekday": 6,
-      "hour": 9
+      "action": "view_vendor",
+      "weekday": 2,
+      "hour": 16
     },
     "events": 383
   },
@@ -2457,17 +2457,17 @@
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 6,
-      "hour": 10
+      "action": "search_market",
+      "weekday": 1,
+      "hour": 15
     },
     "events": 369
   },
   {
     "_id": {
-      "action": "search_market",
-      "weekday": 1,
-      "hour": 15
+      "action": "search_product",
+      "weekday": 6,
+      "hour": 10
     },
     "events": 369
   },
@@ -2482,16 +2482,16 @@
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 3,
-      "hour": 14
+      "weekday": 2,
+      "hour": 15
     },
     "events": 366
   },
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 2,
-      "hour": 15
+      "weekday": 3,
+      "hour": 14
     },
     "events": 366
   },
@@ -2585,6 +2585,14 @@
   },
   {
     "_id": {
+      "action": "search_market",
+      "weekday": 2,
+      "hour": 15
+    },
+    "events": 351
+  },
+  {
+    "_id": {
       "action": "view_market",
       "weekday": 3,
       "hour": 11
@@ -2596,14 +2604,6 @@
       "action": "view_vendor",
       "weekday": 5,
       "hour": 14
-    },
-    "events": 351
-  },
-  {
-    "_id": {
-      "action": "search_market",
-      "weekday": 2,
-      "hour": 15
     },
     "events": 351
   },
@@ -2641,17 +2641,17 @@
   },
   {
     "_id": {
-      "action": "view_product",
+      "action": "search_market",
       "weekday": 6,
-      "hour": 22
+      "hour": 20
     },
     "events": 345
   },
   {
     "_id": {
-      "action": "search_market",
+      "action": "view_product",
       "weekday": 6,
-      "hour": 20
+      "hour": 22
     },
     "events": 345
   },
@@ -2722,16 +2722,16 @@
   {
     "_id": {
       "action": "search_market",
-      "weekday": 3,
-      "hour": 14
+      "weekday": 2,
+      "hour": 20
     },
     "events": 332
   },
   {
     "_id": {
       "action": "search_market",
-      "weekday": 2,
-      "hour": 20
+      "weekday": 3,
+      "hour": 14
     },
     "events": 332
   },
@@ -2778,7 +2778,7 @@
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 7,
+      "weekday": 2,
       "hour": 20
     },
     "events": 319
@@ -2786,7 +2786,7 @@
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 2,
+      "weekday": 7,
       "hour": 20
     },
     "events": 319
@@ -2801,17 +2801,17 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
+      "action": "view_market",
       "weekday": 7,
-      "hour": 14
+      "hour": 11
     },
     "events": 313
   },
   {
     "_id": {
-      "action": "view_market",
+      "action": "view_vendor",
       "weekday": 7,
-      "hour": 11
+      "hour": 14
     },
     "events": 313
   },
@@ -2930,14 +2930,6 @@
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 3,
-      "hour": 13
-    },
-    "events": 275
-  },
-  {
-    "_id": {
-      "action": "view_vendor",
       "weekday": 2,
       "hour": 14
     },
@@ -2946,16 +2938,24 @@
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 7,
+      "weekday": 3,
       "hour": 13
     },
-    "events": 270
+    "events": 275
   },
   {
     "_id": {
       "action": "view_market",
       "weekday": 3,
       "hour": 10
+    },
+    "events": 270
+  },
+  {
+    "_id": {
+      "action": "view_vendor",
+      "weekday": 7,
+      "hour": 13
     },
     "events": 270
   },
@@ -3018,14 +3018,6 @@
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 5,
-      "hour": 21
-    },
-    "events": 245
-  },
-  {
-    "_id": {
-      "action": "view_vendor",
       "weekday": 3,
       "hour": 12
     },
@@ -3034,16 +3026,24 @@
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 4,
-      "hour": 12
+      "weekday": 5,
+      "hour": 21
     },
-    "events": 241
+    "events": 245
   },
   {
     "_id": {
       "action": "search_product",
       "weekday": 5,
       "hour": 9
+    },
+    "events": 241
+  },
+  {
+    "_id": {
+      "action": "view_vendor",
+      "weekday": 4,
+      "hour": 12
     },
     "events": 241
   },
@@ -3114,7 +3114,7 @@
   {
     "_id": {
       "action": "search_product",
-      "weekday": 4,
+      "weekday": 3,
       "hour": 9
     },
     "events": 228
@@ -3122,7 +3122,7 @@
   {
     "_id": {
       "action": "search_product",
-      "weekday": 3,
+      "weekday": 4,
       "hour": 9
     },
     "events": 228
@@ -3138,6 +3138,14 @@
   {
     "_id": {
       "action": "search_market",
+      "weekday": 1,
+      "hour": 12
+    },
+    "events": 226
+  },
+  {
+    "_id": {
+      "action": "search_market",
       "weekday": 4,
       "hour": 12
     },
@@ -3148,14 +3156,6 @@
       "action": "view_vendor",
       "weekday": 3,
       "hour": 21
-    },
-    "events": 226
-  },
-  {
-    "_id": {
-      "action": "search_market",
-      "weekday": 1,
-      "hour": 12
     },
     "events": 226
   },
@@ -3209,17 +3209,17 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
-      "weekday": 1,
-      "hour": 12
+      "action": "search_market",
+      "weekday": 3,
+      "hour": 21
     },
     "events": 212
   },
   {
     "_id": {
-      "action": "search_market",
-      "weekday": 3,
-      "hour": 21
+      "action": "view_vendor",
+      "weekday": 1,
+      "hour": 12
     },
     "events": 212
   },
@@ -3330,6 +3330,14 @@
   {
     "_id": {
       "action": "search_product",
+      "weekday": 1,
+      "hour": 22
+    },
+    "events": 191
+  },
+  {
+    "_id": {
+      "action": "search_product",
       "weekday": 2,
       "hour": 22
     },
@@ -3345,19 +3353,19 @@
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 1,
-      "hour": 22
-    },
-    "events": 191
-  },
-  {
-    "_id": {
       "action": "view_vendor",
       "weekday": 7,
       "hour": 21
     },
     "events": 190
+  },
+  {
+    "_id": {
+      "action": "search_product",
+      "weekday": 7,
+      "hour": 22
+    },
+    "events": 189
   },
   {
     "_id": {
@@ -3369,15 +3377,7 @@
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 7,
-      "hour": 22
-    },
-    "events": 189
-  },
-  {
-    "_id": {
-      "action": "view_vendor",
+      "action": "search_market",
       "weekday": 6,
       "hour": 11
     },
@@ -3385,7 +3385,7 @@
   },
   {
     "_id": {
-      "action": "search_market",
+      "action": "view_vendor",
       "weekday": 6,
       "hour": 11
     },
@@ -3401,7 +3401,7 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
+      "action": "search_market",
       "weekday": 3,
       "hour": 11
     },
@@ -3409,7 +3409,7 @@
   },
   {
     "_id": {
-      "action": "search_market",
+      "action": "view_vendor",
       "weekday": 3,
       "hour": 11
     },
@@ -3521,17 +3521,17 @@
   },
   {
     "_id": {
-      "action": "view_market",
-      "weekday": 4,
-      "hour": 22
+      "action": "search_market",
+      "weekday": 3,
+      "hour": 10
     },
     "events": 145
   },
   {
     "_id": {
-      "action": "search_market",
-      "weekday": 3,
-      "hour": 10
+      "action": "view_market",
+      "weekday": 4,
+      "hour": 22
     },
     "events": 145
   },
@@ -3545,17 +3545,17 @@
   },
   {
     "_id": {
-      "action": "view_product",
+      "action": "view_market",
       "weekday": 3,
-      "hour": 8
+      "hour": 22
     },
     "events": 142
   },
   {
     "_id": {
-      "action": "view_market",
+      "action": "view_product",
       "weekday": 3,
-      "hour": 22
+      "hour": 8
     },
     "events": 142
   },
@@ -3578,7 +3578,7 @@
   {
     "_id": {
       "action": "view_product",
-      "weekday": 6,
+      "weekday": 4,
       "hour": 8
     },
     "events": 137
@@ -3586,7 +3586,7 @@
   {
     "_id": {
       "action": "view_product",
-      "weekday": 4,
+      "weekday": 6,
       "hour": 8
     },
     "events": 137
@@ -3610,7 +3610,7 @@
   {
     "_id": {
       "action": "view_market",
-      "weekday": 2,
+      "weekday": 1,
       "hour": 22
     },
     "events": 131
@@ -3618,7 +3618,7 @@
   {
     "_id": {
       "action": "view_market",
-      "weekday": 1,
+      "weekday": 2,
       "hour": 22
     },
     "events": 131
@@ -3657,9 +3657,9 @@
   },
   {
     "_id": {
-      "action": "view_product",
-      "weekday": 1,
-      "hour": 8
+      "action": "search_market",
+      "weekday": 4,
+      "hour": 10
     },
     "events": 126
   },
@@ -3673,9 +3673,9 @@
   },
   {
     "_id": {
-      "action": "search_market",
-      "weekday": 4,
-      "hour": 10
+      "action": "view_product",
+      "weekday": 1,
+      "hour": 8
     },
     "events": 126
   },
@@ -3729,17 +3729,17 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
+      "action": "view_product",
       "weekday": 2,
-      "hour": 10
+      "hour": 8
     },
     "events": 108
   },
   {
     "_id": {
-      "action": "view_product",
+      "action": "view_vendor",
       "weekday": 2,
-      "hour": 8
+      "hour": 10
     },
     "events": 108
   },
@@ -3761,17 +3761,17 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
-      "weekday": 3,
-      "hour": 9
+      "action": "search_product",
+      "weekday": 4,
+      "hour": 8
     },
     "events": 93
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 4,
-      "hour": 8
+      "action": "view_vendor",
+      "weekday": 3,
+      "hour": 9
     },
     "events": 93
   },
@@ -3802,16 +3802,16 @@
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 4,
-      "hour": 9
+      "weekday": 1,
+      "hour": 22
     },
     "events": 84
   },
   {
     "_id": {
       "action": "view_vendor",
-      "weekday": 1,
-      "hour": 22
+      "weekday": 4,
+      "hour": 9
     },
     "events": 84
   },
@@ -3826,6 +3826,14 @@
   {
     "_id": {
       "action": "search_market",
+      "weekday": 1,
+      "hour": 9
+    },
+    "events": 78
+  },
+  {
+    "_id": {
+      "action": "search_market",
       "weekday": 2,
       "hour": 9
     },
@@ -3833,16 +3841,8 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
-      "weekday": 6,
-      "hour": 22
-    },
-    "events": 78
-  },
-  {
-    "_id": {
       "action": "search_market",
-      "weekday": 1,
+      "weekday": 5,
       "hour": 9
     },
     "events": 78
@@ -3857,9 +3857,9 @@
   },
   {
     "_id": {
-      "action": "search_market",
-      "weekday": 5,
-      "hour": 9
+      "action": "view_vendor",
+      "weekday": 6,
+      "hour": 22
     },
     "events": 78
   },
@@ -3881,17 +3881,17 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
-      "weekday": 4,
-      "hour": 22
+      "action": "search_product",
+      "weekday": 1,
+      "hour": 8
     },
     "events": 72
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 1,
-      "hour": 8
+      "action": "view_vendor",
+      "weekday": 4,
+      "hour": 22
     },
     "events": 72
   },
@@ -3905,14 +3905,6 @@
   },
   {
     "_id": {
-      "action": "search_product",
-      "weekday": 3,
-      "hour": 8
-    },
-    "events": 70
-  },
-  {
-    "_id": {
       "action": "search_market",
       "weekday": 3,
       "hour": 22
@@ -3929,8 +3921,16 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
+      "action": "search_product",
       "weekday": 3,
+      "hour": 8
+    },
+    "events": 70
+  },
+  {
+    "_id": {
+      "action": "search_market",
+      "weekday": 4,
       "hour": 22
     },
     "events": 69
@@ -3945,8 +3945,8 @@
   },
   {
     "_id": {
-      "action": "search_market",
-      "weekday": 4,
+      "action": "view_vendor",
+      "weekday": 3,
       "hour": 22
     },
     "events": 69
@@ -3993,16 +3993,16 @@
   },
   {
     "_id": {
-      "action": "view_vendor",
-      "weekday": 2,
+      "action": "search_market",
+      "weekday": 7,
       "hour": 22
     },
     "events": 62
   },
   {
     "_id": {
-      "action": "search_market",
-      "weekday": 7,
+      "action": "view_vendor",
+      "weekday": 2,
       "hour": 22
     },
     "events": 62

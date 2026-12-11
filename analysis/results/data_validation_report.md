@@ -13,3 +13,4 @@
 - mongo_product_id 違規 0 筆
 - mongo_vendor_id 違規 0 筆
 - mongo_user_id 違規 0 筆
+- mongo_category_id 違規 0 筆

@@ -15,7 +15,7 @@ GitHub main 已整合 A、B、C、D。新增工作從最新 main 建立自己的
 
 ## 開發約定
 
-- 把模型、Schema、Service 和 Router 放在各自模組。B、C、D 的 `router.py` 已掛入 `backend/app/main.py`，接手同前綴的 501 路由即可。用 `app.db.session.DB`、`app.core.http.ApiError`、`EntityId`、`Page`、`paging`。登入、角色與資料所有權驗證沿用 `app.modules.accounts.security`。從資料庫取得 owner id，依 API 端點的實際權限驗證。
+- 把模型、Schema、Service 和 Router 放在各自模組。A、B、C、D 的 `router.py` 已掛入 `backend/app/main.py`，擴充時沿用已完成的 Service 與 API。用 `app.db.session.DB`、`app.core.http.ApiError`、`EntityId`、`Page`、`paging`。登入、角色與資料所有權驗證沿用 `app.modules.accounts.security`。從資料庫取得 owner id，依 API 端點的實際權限驗證。
 - 用 `frontend/src/shared/api.ts` 的 `api` 和 `query`、`shared/hooks.ts` 的 `useResource` 和 `useAction`、以及 `shared/ui.tsx` 的表單、資料表、分頁、對話框與狀態元件。用現有 `WorkspaceLayout`、`RequireRole` 與 React Router。將待整合頁換成接好的 UI，列表和表單透過後端讀寫 PostgreSQL。
 - 新增頁面的底色沿用 `frontend/src/style.css` 的 `--color-paper`。首頁刊物版面定義在 `frontend/src/features/markets/home.css`，公開頁面和工作區共用既有版型及表單元件。
 - PostgreSQL 與 REST JSON 用 snake_case，狀態用資料字典的原值。時間戳為 timestamptz，營業時段是 Asia/Taipei 的 date 與 time。金額用 PostgreSQL numeric 和 Python Decimal。表 13 的 `completed_time`、`cancelled_time` 跟訂單狀態一起寫入。

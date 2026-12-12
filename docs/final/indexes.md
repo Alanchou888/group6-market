@@ -122,6 +122,14 @@ CREATE UNIQUE INDEX uq_booth_assignment_active_booth ON public.booth_assignment 
 CREATE INDEX ix_customer_order_assignment_time ON public.customer_order USING btree (assignment_id, order_time);
 ```
 
+## ix_customer_order_user_history
+
+依分配和時間查訂單，或按會員與 request_token 保證下單冪等。0003 另補會員歷史排序。
+
+```sql
+CREATE INDEX ix_customer_order_user_history ON public.customer_order USING btree (user_id, order_time DESC, order_id DESC);
+```
+
 ## pk_customer_order
 
 依分配和時間查訂單，或按會員與 request_token 保證下單冪等。0003 另補會員歷史排序。

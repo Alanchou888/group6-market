@@ -1,0 +1,55 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+e/.style={draw,fill=white,minimum width=2.95cm,minimum height=.68cm,inner sep=2.3pt,align=center,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont},
+r/.style={diamond,draw,fill=white,aspect=2.15,inner sep=2.4pt,align=center,font=\sffamily\fontsize{8.0}{9.2}\selectfont},
+a/.style={ellipse,draw,fill=white,inner xsep=2.6pt,inner ysep=2.0pt,minimum height=.58cm,align=center,font=\sffamily\fontsize{8.2}{9.2}\selectfont},
+c/.style={fill=white,inner sep=1.1pt,font=\fontsize{8.1}{9.3}\selectfont}]
+
+\node[e] (s) at (4,7.5) {SPONSOR};
+\node[a] (sAttr0) at (4,9.3) {\underline{Sponsor\_id}};
+\draw (s) -- (sAttr0);
+\node[a] (sAttr1) at (1.2,10.4) {Sponsor\_name};
+\draw (s) -- (sAttr1);
+\node[a] (sAttr2) at (1.2,9.1) {Contact\_name};
+\draw (s) -- (sAttr2);
+\node[a] (sAttr3) at (1.2,7.8) {Phone};
+\draw (s) -- (sAttr3);
+\node[a] (sAttr4) at (1.2,6.5) {Email};
+\draw (s) -- (sAttr4);
+\node[a] (sAttr5) at (1.2,5.2) {Status};
+\draw (s) -- (sAttr5);
+\node[e] (e) at (4,2) {EQUIPMENT};
+\node[a] (eAttr6) at (1.2,3.8) {\underline{Equipment\_id}};
+\draw (e) -- (eAttr6);
+\node[a] (eAttr7) at (1.2,3.0) {Equipment\_name};
+\draw (e) -- (eAttr7);
+\node[a] (eAttr8) at (1.2,1.2) {Total\_qty};
+\draw (e) -- (eAttr8);
+\node[a] (eAttr9) at (1.2,-0.1) {Status};
+\draw (e) -- (eAttr9);
+\node[e] (m) at (13.2,5) {MARKET\_EVENT};
+\node[a] (mAttr10) at (16,5) {\underline{Market\_id}};
+\draw (m) -- (mAttr10);
+\node[e] (u) at (13.2,0) {APP\_USER};
+\node[a] (uAttr11) at (16,0) {\underline{User\_id}};
+\draw (u) -- (uAttr11);
+\node[r] (sponsor) at (8.6,6.2) {EVENT\_SPONSOR};
+\node[r] (equipment) at (8.6,3.1) {EVENT\_\\EQUIPMENT};
+\node[r] (staff) at (13.2,2.5) {STAFF\_\\ASSIGNMENT};
+\node[a] (sponsorAttr12) at (8.6,9.4) {Sponsor\_amount};
+\draw (sponsor) -- (sponsorAttr12);
+\node[a] (sponsorAttr13) at (11.5,8.2) {Sponsor\_\\content};
+\draw (sponsor) -- (sponsorAttr13);
+\node[a] (equipmentAttr14) at (8.6,0.5) {Qty};
+\draw (equipment) -- (equipmentAttr14);
+\node[a] (staffAttr15) at (16,2.5) {Duty};
+\draw (staff) -- (staffAttr15);
+\draw (s.south east) -- (sponsor.north west) (sponsor.south east) -- (m.north west);
+\draw (e.east) -- (equipment.west) (equipment.north east) -- (m.south west);
+\draw (m.south) -- (staff.north) (staff.south) -- (u.north);
+\node[c] at (5.8,7.05) {(0,N)};
+\node[c] at (11.3,5.8) {(0,N)};
+\node[c] at (6,2.3) {(0,N)};
+\node[c] at (11.25,4.1) {(0,N)};
+\node[c] at (13.75,3.85) {(0,N)};
+\node[c] at (13.75,1.15) {(0,N)};
+\end{tikzpicture}

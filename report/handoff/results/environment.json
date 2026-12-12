@@ -1,0 +1,8 @@
+{
+  "postgresql": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "logical_cpus": 16,
+  "captured_at": "2026-12-11 13:04:43.598595+00:00",
+  "postgres_database": "handoff_history_demo",
+  "mongo_database": "history_v2_behavior"
+}

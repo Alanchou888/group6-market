@@ -1,0 +1,165 @@
+{
+  "version": "8.0.17",
+  "database": "history_v2_behavior",
+  "collection": "user_actions",
+  "count": 350000,
+  "indexes": [
+    {
+      "v": 2,
+      "key": {
+        "_id": 1
+      },
+      "name": "_id_"
+    },
+    {
+      "v": 2,
+      "key": {
+        "event_id": 1
+      },
+      "name": "event_id_1",
+      "unique": true
+    },
+    {
+      "v": 2,
+      "key": {
+        "action": 1,
+        "timestamp": 1
+      },
+      "name": "action_1_timestamp_1"
+    },
+    {
+      "v": 2,
+      "key": {
+        "product_id": 1,
+        "timestamp": 1
+      },
+      "name": "product_id_1_timestamp_1"
+    }
+  ],
+  "actions": [
+    {
+      "_id": "complete_order",
+      "count": 89767,
+      "first": "2026-09-05 02:06:15.100000+00:00",
+      "last": "2026-11-29 09:37:06.100000+00:00"
+    },
+    {
+      "_id": "place_order",
+      "count": 100000,
+      "first": "2026-09-05 02:04:15.100000+00:00",
+      "last": "2026-11-29 09:36:06.100000+00:00"
+    },
+    {
+      "_id": "search_market",
+      "count": 12332,
+      "first": "2026-09-05 01:59:52+00:00",
+      "last": "2026-11-29 09:19:56+00:00"
+    },
+    {
+      "_id": "search_product",
+      "count": 37096,
+      "first": "2026-09-05 01:37:25+00:00",
+      "last": "2026-11-29 09:26:56+00:00"
+    },
+    {
+      "_id": "view_market",
+      "count": 24581,
+      "first": "2026-09-05 01:39:32+00:00",
+      "last": "2026-11-29 09:18:36+00:00"
+    },
+    {
+      "_id": "view_product",
+      "count": 73912,
+      "first": "2026-09-05 01:42:24+00:00",
+      "last": "2026-11-29 09:23:21+00:00"
+    },
+    {
+      "_id": "view_vendor",
+      "count": 12312,
+      "first": "2026-09-05 01:46:40+00:00",
+      "last": "2026-11-29 09:12:22+00:00"
+    }
+  ],
+  "anonymous": 39892,
+  "samples": [
+    {
+      "event_id": "complete_order:1313",
+      "action": "complete_order",
+      "assignment_id": 19,
+      "dataset": "history-v2",
+      "order_id": 1313,
+      "session_id": "user:2954",
+      "synthetic": true,
+      "timestamp": "2026-09-05 02:06:15.100000+00:00",
+      "user_id": 2954
+    },
+    {
+      "event_id": "place_order:1313",
+      "action": "place_order",
+      "assignment_id": 19,
+      "dataset": "history-v2",
+      "order_id": 1313,
+      "session_id": "user:2954",
+      "synthetic": true,
+      "timestamp": "2026-09-05 02:04:15.100000+00:00",
+      "user_id": 2954
+    },
+    {
+      "event_id": "01fa94f0-ef66-5f4a-9aef-7eafde5b8e6a",
+      "action": "search_market",
+      "dataset": "history-v2",
+      "filters": {},
+      "keyword": "華山",
+      "result_count": 26,
+      "session_id": "10fcbe07-acc5-5421-9cbe-c827e60e2e54",
+      "synthetic": true,
+      "timestamp": "2026-09-05 01:59:52+00:00",
+      "user_id": 3938
+    },
+    {
+      "event_id": "5226d5fc-7f15-5707-a0ec-f8a33dd5ca52",
+      "action": "search_product",
+      "dataset": "history-v2",
+      "filters": {},
+      "keyword": "芭樂",
+      "market_id": 7,
+      "result_count": 6,
+      "session_id": "1c7c1f70-df7a-5696-b053-e6c5133b238b",
+      "synthetic": true,
+      "timestamp": "2026-09-05 01:37:25+00:00",
+      "user_id": 2532
+    },
+    {
+      "event_id": "dabaa65c-570a-5c5e-9f1b-6140e998bc41",
+      "action": "view_market",
+      "dataset": "history-v2",
+      "market_id": 10,
+      "session_id": "10fcbe07-acc5-5421-9cbe-c827e60e2e54",
+      "synthetic": true,
+      "timestamp": "2026-09-05 01:39:32+00:00",
+      "user_id": 3938
+    },
+    {
+      "event_id": "bb8e8687-3497-5cdb-9c4a-7741ae1ee01b",
+      "action": "view_product",
+      "dataset": "history-v2",
+      "market_id": 7,
+      "product_id": 1457,
+      "session_id": "e319f30f-5390-55ee-b08f-9d5e17296d76",
+      "synthetic": true,
+      "timestamp": "2026-09-05 01:42:24+00:00",
+      "user_id": 3848,
+      "vendor_id": 147
+    },
+    {
+      "event_id": "a7b60676-877f-5f6b-9e91-c0b70d6fb974",
+      "action": "view_vendor",
+      "dataset": "history-v2",
+      "session_id": "b38a91da-cbaf-5cad-98fd-aa2a87770610",
+      "synthetic": true,
+      "timestamp": "2026-09-05 01:46:40+00:00",
+      "user_id": 848,
+      "vendor_id": 170
+    }
+  ]
+}

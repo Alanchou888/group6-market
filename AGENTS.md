@@ -23,3 +23,8 @@ GitHub main 已整合 A、B、C、D。新增工作從最新 main 建立自己的
 - 同一交易先鎖市集，再按業務流程鎖場地、申請與攤位、分配、訂單、庫存或器材。同類資源按主鍵順序取鎖。跨模組回呼用原本的 Session，可 flush，提交或回滾由外層操作處理。[鎖定順序與回呼](docs/module-handoff.md#跨模組整合順序)
 - 用真實 PostgreSQL 跑 pytest，並執行 TypeScript 正式 build 和相關 Playwright 操作流程。測試中的示範資料、時間與隔離資料庫選擇須能重現。提交前檢查 diff，Git 僅加入程式碼、必要設定、依賴鎖檔、測試原碼與文件。環境變數、真實憑證和產生的測試或建置產物放在本機。
 - 提案原始碼位於 `report/market_proposal`。圖表或目錄維護使用 `scripts/build_market_proposal.py` 與 `scripts/market_erd.py`。
+
+
+## 期末資料及書面交接
+
+技術定稿從已合併 PR #5 的 6d02084 開始，使用獨立 codex/report-data-handoff。先讀 REPORT_HANDOFF.md 及 report/handoff/10_final_validation.md。歷史分析固定 history-v2、臺北 [2026-09-01,2026-12-01)、參考日 2026-12-01，Demo與benchmark分開。資料修改須重跑品質、分析、效能、備份與隔離還原。正式報告正文由另一個書面 Chat 負責，未獲新指示不全面改寫 final_report.tex/pdf，不自動合併main。

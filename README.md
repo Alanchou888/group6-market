@@ -79,7 +79,7 @@ Playwright 預設測試 `http://127.0.0.1:8080`，會建立自己的驗收資料
 
 首頁市集和陶器照片是 AI 生成的情境影像。網站共用米白底色，定義於 `frontend/src/style.css`。首頁標題字型 Noto Serif TC 採 SIL Open Font License。[字型授權](frontend/public/noto-serif-tc-OFL.txt)
 
-## 還原正式展示資料
+## 還原展示與歷史資料
 
 GitHub 的 `backups/` 包含兩種資料庫的實際備份與 SHA-256。先依本機啟動步驟建立空服務，再從根目錄還原到新資料庫名稱。以下假設 Compose 專案為 `group6-market`。
 
@@ -102,16 +102,24 @@ python scripts/prepare_demo.py --base-url http://127.0.0.1:8080
 
 首次使用 Python 時安裝 3.12。單純啟動網站不需本機 Python，生成、分析與驗證指令都可由 API 容器執行。
 
+## 報告交接資料包
+
+本輪技術定稿位於 [REPORT_HANDOFF.md](REPORT_HANDOFF.md) 與 [11 份報告素材](report/handoff/01_system_overview.md)，包含完整 Schema、Q01–Q08 結果、五次效能計畫、交易與測試證據。正式 `report/final/final_report.tex`、PDF 保留前一版文字，書面 Chat 應依交接包更新期間、數據與敘述。ZIP 是本機產物，不重複納入 Git，執行 `python scripts/package_report_handoff.py` 可重建。
+
+完整還原資料的驗收另修正B後台市集選單超過100筆時無法選取後續場次的問題，分頁沿用共用元件並保留URL頁碼。最新測試結果見report/handoff/10_final_validation.md。
+
+歷史資料改為 `history-v2`，臺北分析期間 `[2026-09-01,2026-12-01)`，固定參考日 2026-12-01。104 場歷史、100,000 筆歷史訂單，Demo 6 場及 1 筆訂單另列，分析自動排除。MongoDB 使用獨立資料庫，避免把當日 UI 測試行為混入歷史。
+
 ## 資料生成、品質及分析
 
-要自行生成，先用 `createdb` 建立新的 `_demo`、`_test` 或 `_benchmark` 資料庫，執行 Alembic 後才生成。`small` 支援快速驗證、`full` 供正式展示、`benchmark` 擴大交易量。明確傳入資料庫名稱確認，對既有歷史資料會拒絕重複生成。
+要自行生成，先用 `createdb` 建立新的 `_demo`、`_test` 或 `_benchmark` 資料庫，執行 Alembic 後才生成。`small` 支援快速驗證、`full` 供正式展示、`benchmark` 沿用 full 量級作隔離比較。明確傳入資料庫名稱確認，對既有歷史資料會拒絕重複生成。
 
 ```powershell
 docker compose -p group6-market exec db createdb -U market final_demo
 docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo api alembic upgrade head
-docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo api python -m app.final_data --profile full --confirm-database final_demo
-docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo -v "${PWD}:/repo" -w /repo/backend api python -m app.validate_data --output /repo/output/validation
-docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo -v "${PWD}:/repo" -w /repo api python analysis/run_all.py --output /repo/output/analysis
+docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo -e MONGO_DATABASE=history_v2_behavior api python -m app.final_data --profile full --confirm-database final_demo
+docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo -e MONGO_DATABASE=history_v2_behavior -v "${PWD}:/repo" -w /repo/backend api python -m app.validate_data --output /repo/output/validation
+docker compose -p group6-market run --rm --no-deps -e POSTGRES_DB=final_demo -e MONGO_DATABASE=history_v2_behavior -v "${PWD}:/repo" -w /repo api python analysis/run_all.py --output /repo/output/analysis
 ```
 
 使用還原資料庫時，將上面的 `POSTGRES_DB` 改為還原名稱，MongoDB 來源沿用 `.env`。Q01–Q05 為 PostgreSQL、Q06–Q07 為 MongoDB，Q08 組合兩個資料庫的商品瀏覽成交比。[分析與指標](analysis/README.md)、[資料來源](docs/final/data_sources.md)、[資料生成方式](docs/final/data_generation.md)

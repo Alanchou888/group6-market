@@ -1,0 +1,23 @@
+{
+  "branch": "codex/report-data-handoff",
+  "source_revision": "eae7f072f9455fd12872ce369d1a9f5278164c87",
+  "merged_baseline": "6d0208462c6bdf678f8b9cdfa4f034aa58397c8a",
+  "report_unchanged": {
+    "final_report.tex": {
+      "bytes": 40418,
+      "sha256": "70df49c7ddd5efaccc3b11d31b65d0cef95ffe99038d5f84b4527d2aaa8fb1e5",
+      "same_as_merged_baseline": true
+    },
+    "final_report.pdf": {
+      "bytes": 585312,
+      "sha256": "541059d99235a952745471762edcad2a641b22c1db267d441900cff04634842a",
+      "same_as_merged_baseline": true
+    }
+  },
+  "scope": {
+    "analysis_start": "2026-09-01T00:00:00+08:00",
+    "analysis_end": "2026-12-01T00:00:00+08:00",
+    "reference_date": "2026-12-01",
+    "history_only": true
+  }
+}

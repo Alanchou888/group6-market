@@ -1,0 +1,87 @@
+{
+  "analysis_unchanged_after_full_browser_suite": {
+    "Q01_market_performance.json": true,
+    "Q02_product_ranking.json": true,
+    "Q03_booth_utilization.json": true,
+    "Q04_hourly_orders.json": true,
+    "Q05_customer_rfm.json": true,
+    "Q06_search_demand.json": true,
+    "Q07_activity_time.json": true,
+    "Q08_order_view_ratio.json": true
+  },
+  "quality": {
+    "postgresql": {
+      "alembic_version": 1,
+      "app_user": 5391,
+      "auth_session": 38,
+      "booth": 2673,
+      "booth_application": 2153,
+      "booth_assignment": 2154,
+      "customer_order": 100005,
+      "equipment": 13,
+      "event_equipment": 1249,
+      "event_session": 114,
+      "event_sponsor": 311,
+      "inventory": 21484,
+      "market_event": 128,
+      "order_item": 199912,
+      "product": 3006,
+      "product_category": 8,
+      "sponsor": 25,
+      "staff_assignment": 626,
+      "user_role": 5698,
+      "vendor_profile": 304,
+      "venue": 12
+    },
+    "mongo": 350032,
+    "failures": {
+      "order_amount": 0,
+      "state_clock": 0,
+      "business_hours": 0,
+      "inventory": 0,
+      "vendor": 0,
+      "assignment": 0,
+      "duplicate_booths": 0,
+      "equipment": 0,
+      "unvalidated_fk": 0,
+      "mongo_market_id": 0,
+      "mongo_product_id": 0,
+      "mongo_vendor_id": 0,
+      "mongo_user_id": 0,
+      "mongo_category_id": 0
+    },
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "action": 1,
+          "timestamp": 1
+        },
+        "name": "action_1_timestamp_1"
+      },
+      {
+        "v": 2,
+        "key": {
+          "product_id": 1,
+          "timestamp": 1
+        },
+        "name": "product_id_1_timestamp_1"
+      },
+      {
+        "v": 2,
+        "key": {
+          "event_id": 1
+        },
+        "name": "event_id_1",
+        "unique": true
+      }
+    ]
+  }
+}

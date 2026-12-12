@@ -1,0 +1,315 @@
+[
+  {
+    "Q01_market_performance": {
+      "rows": 104,
+      "top": [
+        {
+          "market_id": 110,
+          "market_name": "北平東路好物集｜11月29日",
+          "venue_id": 7,
+          "start_date": "2026-11-29",
+          "status": "Finished",
+          "duration_seconds": "28800.000000",
+          "completed_orders": 1545,
+          "revenue": "868800.00",
+          "buyers": 1246,
+          "previous_comparable_revenue": "320710.00",
+          "basket": "562.33",
+          "venue_growth_pct": "170.90"
+        },
+        {
+          "market_id": 26,
+          "market_name": "北平東路好物集｜09月19日",
+          "venue_id": 7,
+          "start_date": "2026-09-19",
+          "status": "Finished",
+          "duration_seconds": "28800.000000",
+          "completed_orders": 1104,
+          "revenue": "704795.00",
+          "buyers": 949,
+          "previous_comparable_revenue": "674960.00",
+          "basket": "638.40",
+          "venue_growth_pct": "4.42"
+        },
+        {
+          "market_id": 18,
+          "market_name": "北平東路好物集｜09月12日",
+          "venue_id": 7,
+          "start_date": "2026-09-12",
+          "status": "Finished",
+          "duration_seconds": "28800.000000",
+          "completed_orders": 1439,
+          "revenue": "674960.00",
+          "buyers": 1178,
+          "previous_comparable_revenue": "447830.00",
+          "basket": "469.05",
+          "venue_growth_pct": "50.72"
+        }
+      ]
+    },
+    "Q02_product_ranking": {
+      "rows": 3000,
+      "top": [
+        {
+          "category_name": "生活陶器",
+          "category_id": 5,
+          "product_id": 822,
+          "product_name": "手捏茶杯",
+          "qty": 195,
+          "revenue": "133575.00",
+          "category_rank": 1,
+          "category_revenue": "15070240.00",
+          "category_share_pct": "37.9707",
+          "total_share_pct": "0.3366"
+        },
+        {
+          "category_name": "生活陶器",
+          "category_id": 5,
+          "product_id": 829,
+          "product_name": "陶土湯匙",
+          "qty": 183,
+          "revenue": "128100.00",
+          "category_rank": 2,
+          "category_revenue": "15070240.00",
+          "category_share_pct": "37.9707",
+          "total_share_pct": "0.3228"
+        },
+        {
+          "category_name": "生活陶器",
+          "category_id": 5,
+          "product_id": 2512,
+          "product_name": "手捏茶杯",
+          "qty": 204,
+          "revenue": "126480.00",
+          "category_rank": 3,
+          "category_revenue": "15070240.00",
+          "category_share_pct": "37.9707",
+          "total_share_pct": "0.3187"
+        }
+      ]
+    },
+    "Q03_booth_utilization": {
+      "rows": 104,
+      "top": [
+        {
+          "market_id": 7,
+          "physical_booths": 24,
+          "active_booths": 18,
+          "ever_allocated_booths": 19,
+          "current_allocated_pct": "75.00",
+          "historical_ever_allocated_pct": "79.17",
+          "revenue": "513665.00",
+          "revenue_per_ever_allocated_booth": "27035.00",
+          "zero_sales_booths": 1
+        },
+        {
+          "market_id": 8,
+          "physical_booths": 32,
+          "active_booths": 23,
+          "ever_allocated_booths": 24,
+          "current_allocated_pct": "71.88",
+          "historical_ever_allocated_pct": "75.00",
+          "revenue": "406200.00",
+          "revenue_per_ever_allocated_booth": "16925.00",
+          "zero_sales_booths": 1
+        },
+        {
+          "market_id": 9,
+          "physical_booths": 24,
+          "active_booths": 19,
+          "ever_allocated_booths": 20,
+          "current_allocated_pct": "79.17",
+          "historical_ever_allocated_pct": "83.33",
+          "revenue": "229575.00",
+          "revenue_per_ever_allocated_booth": "11478.75",
+          "zero_sales_booths": 1
+        }
+      ]
+    },
+    "Q04_hourly_orders": {
+      "rows": 16,
+      "top": [
+        {
+          "weekday": "6",
+          "hour": "10",
+          "orders": 2364,
+          "revenue": "956485.00",
+          "completed_pct": "92.09",
+          "cancelled_pct": "7.91"
+        },
+        {
+          "weekday": "6",
+          "hour": "11",
+          "orders": 6936,
+          "revenue": "2772085.00",
+          "completed_pct": "91.59",
+          "cancelled_pct": "8.41"
+        },
+        {
+          "weekday": "6",
+          "hour": "12",
+          "orders": 10751,
+          "revenue": "4303945.00",
+          "completed_pct": "92.08",
+          "cancelled_pct": "7.92"
+        }
+      ]
+    },
+    "Q05_customer_rfm": {
+      "rows": 4837,
+      "top": [
+        {
+          "user_id": 2244,
+          "frequency": 50,
+          "monetary": "30220.00",
+          "latest": "2026-11-29 09:00:31+00:00",
+          "days_since_last_in_dataset": 2,
+          "monetary_quartile": 4,
+          "frequency_quartile": 4,
+          "revenue_share_pct": "0.07614",
+          "segment": "近期高頻"
+        },
+        {
+          "user_id": 943,
+          "frequency": 46,
+          "monetary": "29555.00",
+          "latest": "2026-11-29 03:16:12+00:00",
+          "days_since_last_in_dataset": 2,
+          "monetary_quartile": 4,
+          "frequency_quartile": 4,
+          "revenue_share_pct": "0.07447",
+          "segment": "近期高頻"
+        },
+        {
+          "user_id": 1133,
+          "frequency": 48,
+          "monetary": "28505.00",
+          "latest": "2026-11-29 06:25:20+00:00",
+          "days_since_last_in_dataset": 2,
+          "monetary_quartile": 4,
+          "frequency_quartile": 4,
+          "revenue_share_pct": "0.07182",
+          "segment": "近期高頻"
+        }
+      ]
+    },
+    "Q06_search_demand": {
+      "rows": 12,
+      "top": [
+        {
+          "_id": {
+            "action": "search_product",
+            "keyword": "咖啡"
+          },
+          "searches": 9902,
+          "zero_results": 0,
+          "unique_sessions": 8936,
+          "zero_result_ratio": 0.0
+        },
+        {
+          "_id": {
+            "action": "search_product",
+            "keyword": "芭樂"
+          },
+          "searches": 7750,
+          "zero_results": 95,
+          "unique_sessions": 7151,
+          "zero_result_ratio": 0.012258064516129033
+        },
+        {
+          "_id": {
+            "action": "search_product",
+            "keyword": "司康"
+          },
+          "searches": 5879,
+          "zero_results": 37,
+          "unique_sessions": 5544,
+          "zero_result_ratio": 0.006293587344786528
+        }
+      ]
+    },
+    "Q07_activity_time": {
+      "rows": 122,
+      "top": [
+        {
+          "_id": {
+            "action": "place_order",
+            "weekday": 6,
+            "hour": 12
+          },
+          "events": 10751
+        },
+        {
+          "_id": {
+            "action": "place_order",
+            "weekday": 7,
+            "hour": 12
+          },
+          "events": 10016
+        },
+        {
+          "_id": {
+            "action": "place_order",
+            "weekday": 6,
+            "hour": 13
+          },
+          "events": 10004
+        }
+      ]
+    },
+    "Q08_order_view_ratio": {
+      "rows": 3000,
+      "top": [
+        {
+          "product_id": 2,
+          "completed_orders": 20,
+          "views": 8,
+          "orders_per_view": 2.5
+        },
+        {
+          "product_id": 3,
+          "completed_orders": 26,
+          "views": 5,
+          "orders_per_view": 5.2
+        },
+        {
+          "product_id": 4,
+          "completed_orders": 21,
+          "views": 8,
+          "orders_per_view": 2.625
+        }
+      ],
+      "window": "2026-09-01 <= Taipei time < 2026-12-01; history-v2; event-level denominator"
+    },
+    "metrics": {
+      "buyers": 4837,
+      "repurchase_buyers": 4389,
+      "repurchase_rate": 0.9073806078147613,
+      "segments": {
+        "近期高頻": {
+          "buyers": 2090,
+          "revenue": 27708110.0,
+          "revenue_share_pct": 69.8128429622922
+        },
+        "待喚回": {
+          "buyers": 474,
+          "revenue": 1360395.0,
+          "revenue_share_pct": 3.4276261535589216
+        },
+        "近期一般": {
+          "buyers": 1870,
+          "revenue": 10354250.0,
+          "revenue_share_pct": 26.088377346643778
+        },
+        "長期未回購": {
+          "buyers": 403,
+          "revenue": 266375.0,
+          "revenue_share_pct": 0.6711535375051053
+        }
+      },
+      "max_recency_days": 87,
+      "top10_product_revenue_share_pct": 2.761209429382806,
+      "top10pct_product_revenue_share_pct": 37.08844209988982
+    }
+  }
+]

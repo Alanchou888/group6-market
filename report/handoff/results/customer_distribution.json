@@ -1,0 +1,14 @@
+[
+  {
+    "min_orders": 1,
+    "max_orders": 61,
+    "mean_orders": "20.5212394828647650",
+    "percentiles": [
+      20,
+      40,
+      48,
+      55
+    ],
+    "customers": 4873
+  }
+]

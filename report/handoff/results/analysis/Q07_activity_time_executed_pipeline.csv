@@ -1,0 +1,4 @@
+﻿$match,$group,$sort
+"{'dataset': 'history-v2', 'timestamp': {'$gte': datetime.datetime(2026, 9, 1, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800))), '$lt': datetime.datetime(2026, 12, 1, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=28800)))}}",,
+,"{'_id': {'action': '$action', 'weekday': {'$isoDayOfWeek': {'date': '$timestamp', 'timezone': 'Asia/Taipei'}}, 'hour': {'$hour': {'date': '$timestamp', 'timezone': 'Asia/Taipei'}}}, 'events': {'$sum': 1}}",
+,,"{'events': -1, '_id.action': 1, '_id.weekday': 1, '_id.hour': 1}"

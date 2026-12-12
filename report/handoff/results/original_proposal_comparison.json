@@ -1,0 +1,22 @@
+{
+  "original_file": "DB115-1_project_proposal_group6_v4 (2).pdf",
+  "sha256": "28218431f1946e0f7f1d363da022303ba458cd571e4d69493e385f632c8abc44",
+  "pages": 12,
+  "evidence": [
+    {
+      "page": 5,
+      "fields": "ERD CUSTOMER_ORDER: Order_id, Order_time, Status, Total_amount, Request_token"
+    },
+    {
+      "page": 7,
+      "fields": "Relational CUSTOMER_ORDER: Order_id, User_id, Assignment_id, Order_time, Status, Total_amount, Request_token"
+    },
+    {
+      "page": 10,
+      "fields": "Table 13: 7 columns, no Completed_time or Cancelled_time"
+    }
+  ],
+  "changes": [
+    "v5 adds Completed_time and Cancelled_time as timestamptz with state checks. Request_token already existed in v4."
+  ]
+}

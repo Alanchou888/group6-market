@@ -1,0 +1,42 @@
+[
+  {
+    "name": "TimeZone",
+    "setting": "UTC",
+    "unit": null
+  },
+  {
+    "name": "default_transaction_isolation",
+    "setting": "read committed",
+    "unit": null
+  },
+  {
+    "name": "effective_cache_size",
+    "setting": "524288",
+    "unit": "8kB"
+  },
+  {
+    "name": "max_connections",
+    "setting": "100",
+    "unit": null
+  },
+  {
+    "name": "random_page_cost",
+    "setting": "4",
+    "unit": null
+  },
+  {
+    "name": "seq_page_cost",
+    "setting": "1",
+    "unit": null
+  },
+  {
+    "name": "shared_buffers",
+    "setting": "16384",
+    "unit": "8kB"
+  },
+  {
+    "name": "work_mem",
+    "setting": "4096",
+    "unit": "kB"
+  }
+]

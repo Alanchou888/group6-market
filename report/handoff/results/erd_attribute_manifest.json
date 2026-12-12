@@ -1,0 +1,606 @@
+[
+  {
+    "file": "er_accounts.tex",
+    "attributes": [
+      {
+        "owner": "APP_USER",
+        "field": "User_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "APP_USER",
+        "field": "User_name",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "APP_USER",
+        "field": "Email",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "APP_USER",
+        "field": "Password_hash",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "APP_USER",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "APP_USER",
+        "field": "Role",
+        "key": false,
+        "multi": true,
+        "derived": false
+      },
+      {
+        "owner": "VENDOR_PROFILE",
+        "field": "Vendor_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "VENDOR_PROFILE",
+        "field": "Brand_name",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "VENDOR_PROFILE",
+        "field": "Description",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "VENDOR_PROFILE",
+        "field": "Phone",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "VENDOR_PROFILE",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      }
+    ]
+  },
+  {
+    "file": "er_events.tex",
+    "attributes": [
+      {
+        "owner": "VENUE",
+        "field": "Venue_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "VENUE",
+        "field": "Venue_name",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "VENUE",
+        "field": "Postal_code",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "VENUE",
+        "field": "Address",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "VENUE",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "MARKET_EVENT",
+        "field": "Market_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "MARKET_EVENT",
+        "field": "Market_name",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "MARKET_EVENT",
+        "field": "Description",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "MARKET_EVENT",
+        "field": "Application_start",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "MARKET_EVENT",
+        "field": "Start_date",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "MARKET_EVENT",
+        "field": "End_date",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "MARKET_EVENT",
+        "field": "Application_end",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "MARKET_EVENT",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "EVENT_SESSION",
+        "field": "Session_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "EVENT_SESSION",
+        "field": "Session_date",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "EVENT_SESSION",
+        "field": "Start_time",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "EVENT_SESSION",
+        "field": "End_time",
+        "key": false,
+        "multi": false,
+        "derived": false
+      }
+    ]
+  },
+  {
+    "file": "er_registration.tex",
+    "attributes": [
+      {
+        "owner": "VENDOR_PROFILE",
+        "field": "Vendor_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "MARKET_EVENT",
+        "field": "Market_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH_APPLICATION",
+        "field": "Application_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH_APPLICATION",
+        "field": "Apply_time",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH_APPLICATION",
+        "field": "Application_note",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH_APPLICATION",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH",
+        "field": "Booth_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH",
+        "field": "Booth_no",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH",
+        "field": "Area",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH",
+        "field": "Rental_fee",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH_ASSIGNMENT",
+        "field": "Assignment_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH_ASSIGNMENT",
+        "field": "Assigned_time",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH_ASSIGNMENT",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      }
+    ]
+  },
+  {
+    "file": "er_products.tex",
+    "attributes": [
+      {
+        "owner": "PRODUCT_CATEGORY",
+        "field": "Category_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "PRODUCT_CATEGORY",
+        "field": "Category_name",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "PRODUCT",
+        "field": "Product_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "PRODUCT",
+        "field": "Product_name",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "PRODUCT",
+        "field": "Description",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "PRODUCT",
+        "field": "Base_price",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "PRODUCT",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "VENDOR_PROFILE",
+        "field": "Vendor_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      }
+    ]
+  },
+  {
+    "file": "er_sales.tex",
+    "attributes": [
+      {
+        "owner": "APP_USER",
+        "field": "User_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "CUSTOMER_ORDER",
+        "field": "Order_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "CUSTOMER_ORDER",
+        "field": "Order_time",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "CUSTOMER_ORDER",
+        "field": "Completed_time",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "CUSTOMER_ORDER",
+        "field": "Cancelled_time",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "CUSTOMER_ORDER",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "CUSTOMER_ORDER",
+        "field": "Total_amount",
+        "key": false,
+        "multi": false,
+        "derived": true
+      },
+      {
+        "owner": "CUSTOMER_ORDER",
+        "field": "Request_token",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "PRODUCT",
+        "field": "Product_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "BOOTH_ASSIGNMENT",
+        "field": "Assignment_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "ORDER_ITEM",
+        "field": "Unit_price",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "ORDER_ITEM",
+        "field": "Qty",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "INVENTORY",
+        "field": "Stocked_qty",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "INVENTORY",
+        "field": "Remaining_qty",
+        "key": false,
+        "multi": false,
+        "derived": true
+      },
+      {
+        "owner": "INVENTORY",
+        "field": "Selling_price",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "INVENTORY",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      }
+    ]
+  },
+  {
+    "file": "er_resources.tex",
+    "attributes": [
+      {
+        "owner": "SPONSOR",
+        "field": "Sponsor_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "SPONSOR",
+        "field": "Sponsor_name",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "SPONSOR",
+        "field": "Contact_name",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "SPONSOR",
+        "field": "Phone",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "SPONSOR",
+        "field": "Email",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "SPONSOR",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "EQUIPMENT",
+        "field": "Equipment_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "EQUIPMENT",
+        "field": "Equipment_name",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "EQUIPMENT",
+        "field": "Total_qty",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "EQUIPMENT",
+        "field": "Status",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "MARKET_EVENT",
+        "field": "Market_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "APP_USER",
+        "field": "User_id",
+        "key": true,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "EVENT_SPONSOR",
+        "field": "Sponsor_amount",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "EVENT_SPONSOR",
+        "field": "Sponsor_content",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "EVENT_EQUIPMENT",
+        "field": "Qty",
+        "key": false,
+        "multi": false,
+        "derived": false
+      },
+      {
+        "owner": "STAFF_ASSIGNMENT",
+        "field": "Duty",
+        "key": false,
+        "multi": false,
+        "derived": false
+      }
+    ]
+  }
+]

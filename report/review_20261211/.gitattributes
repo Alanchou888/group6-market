@@ -1,0 +1,3 @@
+# Preserve supplied manuscript bytes and its fixed-width Markdown tables.
+REPORT_BODY_CHATGPT_20261211.md -text -whitespace
+body_integrated.md -text -whitespace

@@ -1,0 +1,102 @@
+[
+  {
+    "commit": "5bbaeafe75380c64a1765e5f178329ffe12e6829",
+    "author": "Alanchou888",
+    "subject": "docs: link the final integration review"
+  },
+  {
+    "commit": "6a7cb2528ceaca3a5e5bf71753f1d8cb3c026042",
+    "author": "Alanchou888",
+    "subject": "test: verify clean restoration, concurrency and final delivery artifacts"
+  },
+  {
+    "commit": "9b7df606f5157562156d0a00f73c12a76d6d88ba",
+    "author": "Alanchou888",
+    "subject": "fix: exclude resource refreshes from behavior counts and stabilize analysis ordering"
+  },
+  {
+    "commit": "71127dceec7eb778d9b9a60abb939f13e2142cef",
+    "author": "Alanchou888",
+    "subject": "docs: add measured results, database backups and final presentation"
+  },
+  {
+    "commit": "c0aaee631bee4025eac86f8554735f8ac8fbf8cd",
+    "author": "Alanchou888",
+    "subject": "feat: add reproducible analytics datasets, experiments and database transfer"
+  },
+  {
+    "commit": "b48e6f7185116687840f3d9e35396279bb45eda0",
+    "author": "Alanchou888",
+    "subject": "feat: integrate non-critical MongoDB behavior tracking"
+  },
+  {
+    "commit": "c18aa6add4a30e45beecc3cb1e7185b50b3fabd1",
+    "author": "LeoChou2005",
+    "subject": "Disambiguate operations form controls on repeated browser runs"
+  },
+  {
+    "commit": "6d3e1a94520b0aabe6dde2d8535849c6855eed8c",
+    "author": "LeoChou2005",
+    "subject": "Implement module D operations, sales analytics and cross-module acceptance"
+  },
+  {
+    "commit": "35b5379aeaab36e620b7f6dba6b425c6f2957f33",
+    "author": "Lynn903221",
+    "subject": "Scope cancelled-assignment count in module B e2e to this run's booth"
+  },
+  {
+    "commit": "10d914a1a433b5d6307acdd596fd2d24b45f4f97",
+    "author": "wan",
+    "subject": "Create module C browser-test data through the A and B APIs"
+  },
+  {
+    "commit": "a31e8e7991bf38b2b322ffd98a078567e4e67b22",
+    "author": "wan",
+    "subject": "Test C callbacks through the served app with A and B APIs"
+  },
+  {
+    "commit": "0ab634f92a16c1ad38ff55264055072f75b48e90",
+    "author": "wan",
+    "subject": "Wire module C callbacks into the served app"
+  },
+  {
+    "commit": "c5aeddb9d67d7cd8d3bf9c4940dad416c9833c91",
+    "author": "wan",
+    "subject": "Add a Compose-based pytest procedure to the development guide"
+  },
+  {
+    "commit": "d94ceffa8bfb6a6524ae612e1c4845b85388d122",
+    "author": "wan",
+    "subject": "Document module C endpoints and callbacks in the API contract"
+  },
+  {
+    "commit": "e15e02e90d4ebfb161a722eeab627be48f7e0427",
+    "author": "Lynn903221",
+    "subject": "Module B: vendors, products, booths, applications and assignments"
+  },
+  {
+    "commit": "130d050591ecd034be13bb53371665ddd8cc6adf",
+    "author": "wan",
+    "subject": "Add module C pages for reservations, inventory and pickup"
+  },
+  {
+    "commit": "2ad5223655d6fd5f8fc7b0b0e8e48f7f229af571",
+    "author": "wan",
+    "subject": "Add scheduled expiry of overdue pickup orders"
+  },
+  {
+    "commit": "d3481e8e1f0c2795d98a6e498b8a0b02b8020766",
+    "author": "wan",
+    "subject": "Implement module C inventory and order API"
+  },
+  {
+    "commit": "737ae5765b3cb048e8884f66cd72806c44206296",
+    "author": "Alanchou888",
+    "subject": "Publish editorial homepage and shared paper theme"
+  },
+  {
+    "commit": "97dd34ddef4bc441e5bcd7f297f1ba681f7f3826",
+    "author": "Alanchou888",
+    "subject": "Publish Module A and team development handoff"
+  }
+]

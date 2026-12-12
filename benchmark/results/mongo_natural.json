@@ -5,7 +5,7 @@
       {
         "$cursor": {
           "queryPlanner": {
-            "namespace": "market_behavior.user_actions",
+            "namespace": "history_v2_behavior.user_actions",
             "parsedQuery": {
               "$and": [
                 {
@@ -14,21 +14,26 @@
                   }
                 },
                 {
-                  "timestamp": {
-                    "$lt": "2025-01-11 00:00:00"
+                  "dataset": {
+                    "$eq": "history-v2"
                   }
                 },
                 {
                   "timestamp": {
-                    "$gte": "2025-01-10 00:00:00"
+                    "$lt": "2026-10-10 16:00:00"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$gte": "2026-10-09 16:00:00"
                   }
                 }
               ]
             },
             "indexFilterSet": false,
-            "queryHash": "D0CCC488",
-            "planCacheShapeHash": "D0CCC488",
-            "planCacheKey": "D3C5F67E",
+            "queryHash": "D436BE4B",
+            "planCacheShapeHash": "D436BE4B",
+            "planCacheKey": "4723DDEC",
             "optimizationTimeMillis": 0,
             "maxIndexedOrSolutionsReached": false,
             "maxIndexedAndSolutionsReached": false,
@@ -50,13 +55,18 @@
                         }
                       },
                       {
-                        "timestamp": {
-                          "$lt": "2025-01-11 00:00:00"
+                        "dataset": {
+                          "$eq": "history-v2"
                         }
                       },
                       {
                         "timestamp": {
-                          "$gte": "2025-01-10 00:00:00"
+                          "$lt": "2026-10-10 16:00:00"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$gte": "2026-10-09 16:00:00"
                         }
                       }
                     ]
@@ -65,65 +75,65 @@
                 }
               },
               "slotBasedPlan": {
-                "slots": "$$RESULT=s10 env: {  }",
-                "stages": "[3] project [s10 = newObj(\"_id\", s7, \"count\", s9)] \n[3] project [s9 = (convert ( s8, int32) ?: s8)] \n[3] group [s7] [s8 = count()] spillSlots[s6] mergingExprs[sum(s6)] \n[3] project [s7 = (s1 ?: null)] \n[1] filter {(traverseF(s2, lambda(l4.0) { ((move(l4.0) == \"search_product\") ?: false) }, false) && (traverseF(s3, lambda(l5.0) { ((move(l5.0) < Date(1736553600000)) ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) >= Date(1736467200000)) ?: false) }, false)))} \n[1] scan s4 s5 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = timestamp] @\"89e4cc26-8793-4366-b768-16e025979c4e\" true false "
+                "slots": "$$RESULT=s11 env: {  }",
+                "stages": "[3] project [s11 = newObj(\"_id\", s8, \"count\", s10)] \n[3] project [s10 = (convert ( s9, int32) ?: s9)] \n[3] group [s8] [s9 = count()] spillSlots[s7] mergingExprs[sum(s7)] \n[3] project [s8 = (s1 ?: null)] \n[1] filter {((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false)))} \n[1] scan s5 s6 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = dataset, s4 = timestamp] @\"59078d5b-6067-442d-b05d-f6c86ac6a08d\" true false "
               }
             },
             "rejectedPlans": []
           },
           "executionStats": {
             "executionSuccess": true,
-            "nReturned": 5,
-            "executionTimeMillis": 88,
+            "nReturned": 7,
+            "executionTimeMillis": 68,
             "totalKeysExamined": 0,
-            "totalDocsExamined": 350004,
+            "totalDocsExamined": 350000,
             "executionStages": {
               "stage": "project",
               "planNodeId": 3,
-              "nReturned": 5,
-              "executionTimeMillisEstimate": 83,
+              "nReturned": 7,
+              "executionTimeMillisEstimate": 65,
               "opens": 1,
               "closes": 1,
-              "saveState": 5,
-              "restoreState": 5,
+              "saveState": 4,
+              "restoreState": 4,
               "isEOF": 1,
               "projections": {
-                "10": "newObj(\"_id\", s7, \"count\", s9) "
+                "11": "newObj(\"_id\", s8, \"count\", s10) "
               },
               "inputStage": {
                 "stage": "project",
                 "planNodeId": 3,
-                "nReturned": 5,
-                "executionTimeMillisEstimate": 83,
+                "nReturned": 7,
+                "executionTimeMillisEstimate": 65,
                 "opens": 1,
                 "closes": 1,
-                "saveState": 5,
-                "restoreState": 5,
+                "saveState": 4,
+                "restoreState": 4,
                 "isEOF": 1,
                 "projections": {
-                  "9": "(convert ( s8, int32) ?: s8) "
+                  "10": "(convert ( s9, int32) ?: s9) "
                 },
                 "inputStage": {
                   "stage": "group",
                   "planNodeId": 3,
-                  "nReturned": 5,
-                  "executionTimeMillisEstimate": 83,
+                  "nReturned": 7,
+                  "executionTimeMillisEstimate": 65,
                   "opens": 1,
                   "closes": 1,
-                  "saveState": 5,
-                  "restoreState": 5,
+                  "saveState": 4,
+                  "restoreState": 4,
                   "isEOF": 1,
                   "groupBySlots": [
-                    7
+                    8
                   ],
                   "expressions": {
-                    "8": "count() ",
+                    "9": "count() ",
                     "initExprs": {
-                      "8": null
+                      "9": null
                     }
                   },
                   "mergingExprs": {
-                    "6": "sum(s6) "
+                    "7": "sum(s7) "
                   },
                   "usedDisk": false,
                   "spills": 0,
@@ -133,50 +143,52 @@
                   "inputStage": {
                     "stage": "project",
                     "planNodeId": 3,
-                    "nReturned": 1471,
-                    "executionTimeMillisEstimate": 83,
+                    "nReturned": 1683,
+                    "executionTimeMillisEstimate": 65,
                     "opens": 1,
                     "closes": 1,
-                    "saveState": 5,
-                    "restoreState": 5,
+                    "saveState": 4,
+                    "restoreState": 4,
                     "isEOF": 1,
                     "projections": {
-                      "7": "(s1 ?: null) "
+                      "8": "(s1 ?: null) "
                     },
                     "inputStage": {
                       "stage": "filter",
                       "planNodeId": 1,
-                      "nReturned": 1471,
-                      "executionTimeMillisEstimate": 83,
+                      "nReturned": 1683,
+                      "executionTimeMillisEstimate": 65,
                       "opens": 1,
                       "closes": 1,
-                      "saveState": 5,
-                      "restoreState": 5,
+                      "saveState": 4,
+                      "restoreState": 4,
                       "isEOF": 1,
-                      "numTested": 350004,
-                      "filter": "(traverseF(s2, lambda(l4.0) { ((move(l4.0) == \"search_product\") ?: false) }, false) && (traverseF(s3, lambda(l5.0) { ((move(l5.0) < Date(1736553600000)) ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) >= Date(1736467200000)) ?: false) }, false))) ",
+                      "numTested": 350000,
+                      "filter": "((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false))) ",
                       "inputStage": {
                         "stage": "scan",
                         "planNodeId": 1,
-                        "nReturned": 350004,
-                        "executionTimeMillisEstimate": 54,
+                        "nReturned": 350000,
+                        "executionTimeMillisEstimate": 55,
                         "opens": 1,
                         "closes": 1,
-                        "saveState": 5,
-                        "restoreState": 5,
+                        "saveState": 4,
+                        "restoreState": 4,
                         "isEOF": 1,
-                        "numReads": 350004,
-                        "recordSlot": 4,
-                        "recordIdSlot": 5,
+                        "numReads": 350000,
+                        "recordSlot": 5,
+                        "recordIdSlot": 6,
                         "scanFieldNames": [
                           "keyword",
                           "action",
+                          "dataset",
                           "timestamp"
                         ],
                         "scanFieldSlots": [
                           1,
                           2,
-                          3
+                          3,
+                          4
                         ]
                       }
                     }
@@ -186,8 +198,8 @@
             }
           }
         },
-        "nReturned": 5,
-        "executionTimeMillisEstimate": 83
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 65
       },
       {
         "$sort": {
@@ -195,17 +207,17 @@
             "_id": 1
           }
         },
-        "totalDataSizeSortedBytesEstimate": 1265,
+        "totalDataSizeSortedBytesEstimate": 1771,
         "usedDisk": false,
         "spills": 0,
         "spilledDataStorageSize": 0,
-        "nReturned": 5,
-        "executionTimeMillisEstimate": 83
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 65
       }
     ],
-    "queryShapeHash": "588C2DFB122C5AAF5FDF21EFEC8D02AC0CA6192C4AE7D9426DB1F1ED863646F0",
+    "queryShapeHash": "0BABE8CEA5A54315FF20D3CEB152DF71D15B172A4C46E26E1336E3CDDE249EBC",
     "serverInfo": {
-      "host": "1816a4467f4c",
+      "host": "75b7b075429a",
       "port": 27017,
       "version": "8.0.17",
       "gitVersion": "b20e43625b72f4bb43cc15107f80ac966ae13b6d"
@@ -227,10 +239,11 @@
       "pipeline": [
         {
           "$match": {
+            "dataset": "history-v2",
             "action": "search_product",
             "timestamp": {
-              "$gte": "2025-01-10 00:00:00",
-              "$lt": "2025-01-11 00:00:00"
+              "$gte": "2026-10-09 16:00:00",
+              "$lt": "2026-10-10 16:00:00"
             }
           }
         },
@@ -252,7 +265,7 @@
       "hint": {
         "$natural": 1
       },
-      "$db": "market_behavior"
+      "$db": "history_v2_behavior"
     },
     "ok": 1.0
   },
@@ -262,7 +275,7 @@
       {
         "$cursor": {
           "queryPlanner": {
-            "namespace": "market_behavior.user_actions",
+            "namespace": "history_v2_behavior.user_actions",
             "parsedQuery": {
               "$and": [
                 {
@@ -271,21 +284,26 @@
                   }
                 },
                 {
-                  "timestamp": {
-                    "$lt": "2025-01-11 00:00:00"
+                  "dataset": {
+                    "$eq": "history-v2"
                   }
                 },
                 {
                   "timestamp": {
-                    "$gte": "2025-01-10 00:00:00"
+                    "$lt": "2026-10-10 16:00:00"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$gte": "2026-10-09 16:00:00"
                   }
                 }
               ]
             },
             "indexFilterSet": false,
-            "queryHash": "D0CCC488",
-            "planCacheShapeHash": "D0CCC488",
-            "planCacheKey": "D3C5F67E",
+            "queryHash": "D436BE4B",
+            "planCacheShapeHash": "D436BE4B",
+            "planCacheKey": "4723DDEC",
             "optimizationTimeMillis": 0,
             "maxIndexedOrSolutionsReached": false,
             "maxIndexedAndSolutionsReached": false,
@@ -307,13 +325,18 @@
                         }
                       },
                       {
-                        "timestamp": {
-                          "$lt": "2025-01-11 00:00:00"
+                        "dataset": {
+                          "$eq": "history-v2"
                         }
                       },
                       {
                         "timestamp": {
-                          "$gte": "2025-01-10 00:00:00"
+                          "$lt": "2026-10-10 16:00:00"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$gte": "2026-10-09 16:00:00"
                         }
                       }
                     ]
@@ -322,65 +345,65 @@
                 }
               },
               "slotBasedPlan": {
-                "slots": "$$RESULT=s10 env: {  }",
-                "stages": "[3] project [s10 = newObj(\"_id\", s7, \"count\", s9)] \n[3] project [s9 = (convert ( s8, int32) ?: s8)] \n[3] group [s7] [s8 = count()] spillSlots[s6] mergingExprs[sum(s6)] \n[3] project [s7 = (s1 ?: null)] \n[1] filter {(traverseF(s2, lambda(l4.0) { ((move(l4.0) == \"search_product\") ?: false) }, false) && (traverseF(s3, lambda(l5.0) { ((move(l5.0) < Date(1736553600000)) ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) >= Date(1736467200000)) ?: false) }, false)))} \n[1] scan s4 s5 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = timestamp] @\"89e4cc26-8793-4366-b768-16e025979c4e\" true false "
+                "slots": "$$RESULT=s11 env: {  }",
+                "stages": "[3] project [s11 = newObj(\"_id\", s8, \"count\", s10)] \n[3] project [s10 = (convert ( s9, int32) ?: s9)] \n[3] group [s8] [s9 = count()] spillSlots[s7] mergingExprs[sum(s7)] \n[3] project [s8 = (s1 ?: null)] \n[1] filter {((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false)))} \n[1] scan s5 s6 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = dataset, s4 = timestamp] @\"59078d5b-6067-442d-b05d-f6c86ac6a08d\" true false "
               }
             },
             "rejectedPlans": []
           },
           "executionStats": {
             "executionSuccess": true,
-            "nReturned": 5,
-            "executionTimeMillis": 84,
+            "nReturned": 7,
+            "executionTimeMillis": 65,
             "totalKeysExamined": 0,
-            "totalDocsExamined": 350004,
+            "totalDocsExamined": 350000,
             "executionStages": {
               "stage": "project",
               "planNodeId": 3,
-              "nReturned": 5,
-              "executionTimeMillisEstimate": 84,
+              "nReturned": 7,
+              "executionTimeMillisEstimate": 63,
               "opens": 1,
               "closes": 1,
-              "saveState": 5,
-              "restoreState": 5,
+              "saveState": 4,
+              "restoreState": 4,
               "isEOF": 1,
               "projections": {
-                "10": "newObj(\"_id\", s7, \"count\", s9) "
+                "11": "newObj(\"_id\", s8, \"count\", s10) "
               },
               "inputStage": {
                 "stage": "project",
                 "planNodeId": 3,
-                "nReturned": 5,
-                "executionTimeMillisEstimate": 84,
+                "nReturned": 7,
+                "executionTimeMillisEstimate": 63,
                 "opens": 1,
                 "closes": 1,
-                "saveState": 5,
-                "restoreState": 5,
+                "saveState": 4,
+                "restoreState": 4,
                 "isEOF": 1,
                 "projections": {
-                  "9": "(convert ( s8, int32) ?: s8) "
+                  "10": "(convert ( s9, int32) ?: s9) "
                 },
                 "inputStage": {
                   "stage": "group",
                   "planNodeId": 3,
-                  "nReturned": 5,
-                  "executionTimeMillisEstimate": 84,
+                  "nReturned": 7,
+                  "executionTimeMillisEstimate": 63,
                   "opens": 1,
                   "closes": 1,
-                  "saveState": 5,
-                  "restoreState": 5,
+                  "saveState": 4,
+                  "restoreState": 4,
                   "isEOF": 1,
                   "groupBySlots": [
-                    7
+                    8
                   ],
                   "expressions": {
-                    "8": "count() ",
+                    "9": "count() ",
                     "initExprs": {
-                      "8": null
+                      "9": null
                     }
                   },
                   "mergingExprs": {
-                    "6": "sum(s6) "
+                    "7": "sum(s7) "
                   },
                   "usedDisk": false,
                   "spills": 0,
@@ -390,50 +413,52 @@
                   "inputStage": {
                     "stage": "project",
                     "planNodeId": 3,
-                    "nReturned": 1471,
-                    "executionTimeMillisEstimate": 84,
+                    "nReturned": 1683,
+                    "executionTimeMillisEstimate": 63,
                     "opens": 1,
                     "closes": 1,
-                    "saveState": 5,
-                    "restoreState": 5,
+                    "saveState": 4,
+                    "restoreState": 4,
                     "isEOF": 1,
                     "projections": {
-                      "7": "(s1 ?: null) "
+                      "8": "(s1 ?: null) "
                     },
                     "inputStage": {
                       "stage": "filter",
                       "planNodeId": 1,
-                      "nReturned": 1471,
-                      "executionTimeMillisEstimate": 84,
+                      "nReturned": 1683,
+                      "executionTimeMillisEstimate": 63,
                       "opens": 1,
                       "closes": 1,
-                      "saveState": 5,
-                      "restoreState": 5,
+                      "saveState": 4,
+                      "restoreState": 4,
                       "isEOF": 1,
-                      "numTested": 350004,
-                      "filter": "(traverseF(s2, lambda(l4.0) { ((move(l4.0) == \"search_product\") ?: false) }, false) && (traverseF(s3, lambda(l5.0) { ((move(l5.0) < Date(1736553600000)) ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) >= Date(1736467200000)) ?: false) }, false))) ",
+                      "numTested": 350000,
+                      "filter": "((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false))) ",
                       "inputStage": {
                         "stage": "scan",
                         "planNodeId": 1,
-                        "nReturned": 350004,
-                        "executionTimeMillisEstimate": 64,
+                        "nReturned": 350000,
+                        "executionTimeMillisEstimate": 53,
                         "opens": 1,
                         "closes": 1,
-                        "saveState": 5,
-                        "restoreState": 5,
+                        "saveState": 4,
+                        "restoreState": 4,
                         "isEOF": 1,
-                        "numReads": 350004,
-                        "recordSlot": 4,
-                        "recordIdSlot": 5,
+                        "numReads": 350000,
+                        "recordSlot": 5,
+                        "recordIdSlot": 6,
                         "scanFieldNames": [
                           "keyword",
                           "action",
+                          "dataset",
                           "timestamp"
                         ],
                         "scanFieldSlots": [
                           1,
                           2,
-                          3
+                          3,
+                          4
                         ]
                       }
                     }
@@ -443,8 +468,8 @@
             }
           }
         },
-        "nReturned": 5,
-        "executionTimeMillisEstimate": 84
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 63
       },
       {
         "$sort": {
@@ -452,17 +477,17 @@
             "_id": 1
           }
         },
-        "totalDataSizeSortedBytesEstimate": 1265,
+        "totalDataSizeSortedBytesEstimate": 1771,
         "usedDisk": false,
         "spills": 0,
         "spilledDataStorageSize": 0,
-        "nReturned": 5,
-        "executionTimeMillisEstimate": 84
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 63
       }
     ],
-    "queryShapeHash": "588C2DFB122C5AAF5FDF21EFEC8D02AC0CA6192C4AE7D9426DB1F1ED863646F0",
+    "queryShapeHash": "0BABE8CEA5A54315FF20D3CEB152DF71D15B172A4C46E26E1336E3CDDE249EBC",
     "serverInfo": {
-      "host": "1816a4467f4c",
+      "host": "75b7b075429a",
       "port": 27017,
       "version": "8.0.17",
       "gitVersion": "b20e43625b72f4bb43cc15107f80ac966ae13b6d"
@@ -484,10 +509,11 @@
       "pipeline": [
         {
           "$match": {
+            "dataset": "history-v2",
             "action": "search_product",
             "timestamp": {
-              "$gte": "2025-01-10 00:00:00",
-              "$lt": "2025-01-11 00:00:00"
+              "$gte": "2026-10-09 16:00:00",
+              "$lt": "2026-10-10 16:00:00"
             }
           }
         },
@@ -509,7 +535,7 @@
       "hint": {
         "$natural": 1
       },
-      "$db": "market_behavior"
+      "$db": "history_v2_behavior"
     },
     "ok": 1.0
   },
@@ -519,7 +545,7 @@
       {
         "$cursor": {
           "queryPlanner": {
-            "namespace": "market_behavior.user_actions",
+            "namespace": "history_v2_behavior.user_actions",
             "parsedQuery": {
               "$and": [
                 {
@@ -528,21 +554,26 @@
                   }
                 },
                 {
-                  "timestamp": {
-                    "$lt": "2025-01-11 00:00:00"
+                  "dataset": {
+                    "$eq": "history-v2"
                   }
                 },
                 {
                   "timestamp": {
-                    "$gte": "2025-01-10 00:00:00"
+                    "$lt": "2026-10-10 16:00:00"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$gte": "2026-10-09 16:00:00"
                   }
                 }
               ]
             },
             "indexFilterSet": false,
-            "queryHash": "D0CCC488",
-            "planCacheShapeHash": "D0CCC488",
-            "planCacheKey": "D3C5F67E",
+            "queryHash": "D436BE4B",
+            "planCacheShapeHash": "D436BE4B",
+            "planCacheKey": "4723DDEC",
             "optimizationTimeMillis": 0,
             "maxIndexedOrSolutionsReached": false,
             "maxIndexedAndSolutionsReached": false,
@@ -564,13 +595,18 @@
                         }
                       },
                       {
-                        "timestamp": {
-                          "$lt": "2025-01-11 00:00:00"
+                        "dataset": {
+                          "$eq": "history-v2"
                         }
                       },
                       {
                         "timestamp": {
-                          "$gte": "2025-01-10 00:00:00"
+                          "$lt": "2026-10-10 16:00:00"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$gte": "2026-10-09 16:00:00"
                         }
                       }
                     ]
@@ -579,65 +615,65 @@
                 }
               },
               "slotBasedPlan": {
-                "slots": "$$RESULT=s10 env: {  }",
-                "stages": "[3] project [s10 = newObj(\"_id\", s7, \"count\", s9)] \n[3] project [s9 = (convert ( s8, int32) ?: s8)] \n[3] group [s7] [s8 = count()] spillSlots[s6] mergingExprs[sum(s6)] \n[3] project [s7 = (s1 ?: null)] \n[1] filter {(traverseF(s2, lambda(l4.0) { ((move(l4.0) == \"search_product\") ?: false) }, false) && (traverseF(s3, lambda(l5.0) { ((move(l5.0) < Date(1736553600000)) ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) >= Date(1736467200000)) ?: false) }, false)))} \n[1] scan s4 s5 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = timestamp] @\"89e4cc26-8793-4366-b768-16e025979c4e\" true false "
+                "slots": "$$RESULT=s11 env: {  }",
+                "stages": "[3] project [s11 = newObj(\"_id\", s8, \"count\", s10)] \n[3] project [s10 = (convert ( s9, int32) ?: s9)] \n[3] group [s8] [s9 = count()] spillSlots[s7] mergingExprs[sum(s7)] \n[3] project [s8 = (s1 ?: null)] \n[1] filter {((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false)))} \n[1] scan s5 s6 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = dataset, s4 = timestamp] @\"59078d5b-6067-442d-b05d-f6c86ac6a08d\" true false "
               }
             },
             "rejectedPlans": []
           },
           "executionStats": {
             "executionSuccess": true,
-            "nReturned": 5,
-            "executionTimeMillis": 83,
+            "nReturned": 7,
+            "executionTimeMillis": 66,
             "totalKeysExamined": 0,
-            "totalDocsExamined": 350004,
+            "totalDocsExamined": 350000,
             "executionStages": {
               "stage": "project",
               "planNodeId": 3,
-              "nReturned": 5,
-              "executionTimeMillisEstimate": 79,
+              "nReturned": 7,
+              "executionTimeMillisEstimate": 66,
               "opens": 1,
               "closes": 1,
               "saveState": 5,
               "restoreState": 5,
               "isEOF": 1,
               "projections": {
-                "10": "newObj(\"_id\", s7, \"count\", s9) "
+                "11": "newObj(\"_id\", s8, \"count\", s10) "
               },
               "inputStage": {
                 "stage": "project",
                 "planNodeId": 3,
-                "nReturned": 5,
-                "executionTimeMillisEstimate": 79,
+                "nReturned": 7,
+                "executionTimeMillisEstimate": 66,
                 "opens": 1,
                 "closes": 1,
                 "saveState": 5,
                 "restoreState": 5,
                 "isEOF": 1,
                 "projections": {
-                  "9": "(convert ( s8, int32) ?: s8) "
+                  "10": "(convert ( s9, int32) ?: s9) "
                 },
                 "inputStage": {
                   "stage": "group",
                   "planNodeId": 3,
-                  "nReturned": 5,
-                  "executionTimeMillisEstimate": 79,
+                  "nReturned": 7,
+                  "executionTimeMillisEstimate": 66,
                   "opens": 1,
                   "closes": 1,
                   "saveState": 5,
                   "restoreState": 5,
                   "isEOF": 1,
                   "groupBySlots": [
-                    7
+                    8
                   ],
                   "expressions": {
-                    "8": "count() ",
+                    "9": "count() ",
                     "initExprs": {
-                      "8": null
+                      "9": null
                     }
                   },
                   "mergingExprs": {
-                    "6": "sum(s6) "
+                    "7": "sum(s7) "
                   },
                   "usedDisk": false,
                   "spills": 0,
@@ -647,50 +683,52 @@
                   "inputStage": {
                     "stage": "project",
                     "planNodeId": 3,
-                    "nReturned": 1471,
-                    "executionTimeMillisEstimate": 79,
+                    "nReturned": 1683,
+                    "executionTimeMillisEstimate": 66,
                     "opens": 1,
                     "closes": 1,
                     "saveState": 5,
                     "restoreState": 5,
                     "isEOF": 1,
                     "projections": {
-                      "7": "(s1 ?: null) "
+                      "8": "(s1 ?: null) "
                     },
                     "inputStage": {
                       "stage": "filter",
                       "planNodeId": 1,
-                      "nReturned": 1471,
-                      "executionTimeMillisEstimate": 79,
+                      "nReturned": 1683,
+                      "executionTimeMillisEstimate": 66,
                       "opens": 1,
                       "closes": 1,
                       "saveState": 5,
                       "restoreState": 5,
                       "isEOF": 1,
-                      "numTested": 350004,
-                      "filter": "(traverseF(s2, lambda(l4.0) { ((move(l4.0) == \"search_product\") ?: false) }, false) && (traverseF(s3, lambda(l5.0) { ((move(l5.0) < Date(1736553600000)) ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) >= Date(1736467200000)) ?: false) }, false))) ",
+                      "numTested": 350000,
+                      "filter": "((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false))) ",
                       "inputStage": {
                         "stage": "scan",
                         "planNodeId": 1,
-                        "nReturned": 350004,
-                        "executionTimeMillisEstimate": 69,
+                        "nReturned": 350000,
+                        "executionTimeMillisEstimate": 40,
                         "opens": 1,
                         "closes": 1,
                         "saveState": 5,
                         "restoreState": 5,
                         "isEOF": 1,
-                        "numReads": 350004,
-                        "recordSlot": 4,
-                        "recordIdSlot": 5,
+                        "numReads": 350000,
+                        "recordSlot": 5,
+                        "recordIdSlot": 6,
                         "scanFieldNames": [
                           "keyword",
                           "action",
+                          "dataset",
                           "timestamp"
                         ],
                         "scanFieldSlots": [
                           1,
                           2,
-                          3
+                          3,
+                          4
                         ]
                       }
                     }
@@ -700,8 +738,8 @@
             }
           }
         },
-        "nReturned": 5,
-        "executionTimeMillisEstimate": 79
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 67
       },
       {
         "$sort": {
@@ -709,17 +747,17 @@
             "_id": 1
           }
         },
-        "totalDataSizeSortedBytesEstimate": 1265,
+        "totalDataSizeSortedBytesEstimate": 1771,
         "usedDisk": false,
         "spills": 0,
         "spilledDataStorageSize": 0,
-        "nReturned": 5,
-        "executionTimeMillisEstimate": 79
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 67
       }
     ],
-    "queryShapeHash": "588C2DFB122C5AAF5FDF21EFEC8D02AC0CA6192C4AE7D9426DB1F1ED863646F0",
+    "queryShapeHash": "0BABE8CEA5A54315FF20D3CEB152DF71D15B172A4C46E26E1336E3CDDE249EBC",
     "serverInfo": {
-      "host": "1816a4467f4c",
+      "host": "75b7b075429a",
       "port": 27017,
       "version": "8.0.17",
       "gitVersion": "b20e43625b72f4bb43cc15107f80ac966ae13b6d"
@@ -741,10 +779,11 @@
       "pipeline": [
         {
           "$match": {
+            "dataset": "history-v2",
             "action": "search_product",
             "timestamp": {
-              "$gte": "2025-01-10 00:00:00",
-              "$lt": "2025-01-11 00:00:00"
+              "$gte": "2026-10-09 16:00:00",
+              "$lt": "2026-10-10 16:00:00"
             }
           }
         },
@@ -766,7 +805,7 @@
       "hint": {
         "$natural": 1
       },
-      "$db": "market_behavior"
+      "$db": "history_v2_behavior"
     },
     "ok": 1.0
   },
@@ -776,7 +815,7 @@
       {
         "$cursor": {
           "queryPlanner": {
-            "namespace": "market_behavior.user_actions",
+            "namespace": "history_v2_behavior.user_actions",
             "parsedQuery": {
               "$and": [
                 {
@@ -785,21 +824,26 @@
                   }
                 },
                 {
-                  "timestamp": {
-                    "$lt": "2025-01-11 00:00:00"
+                  "dataset": {
+                    "$eq": "history-v2"
                   }
                 },
                 {
                   "timestamp": {
-                    "$gte": "2025-01-10 00:00:00"
+                    "$lt": "2026-10-10 16:00:00"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$gte": "2026-10-09 16:00:00"
                   }
                 }
               ]
             },
             "indexFilterSet": false,
-            "queryHash": "D0CCC488",
-            "planCacheShapeHash": "D0CCC488",
-            "planCacheKey": "D3C5F67E",
+            "queryHash": "D436BE4B",
+            "planCacheShapeHash": "D436BE4B",
+            "planCacheKey": "4723DDEC",
             "optimizationTimeMillis": 0,
             "maxIndexedOrSolutionsReached": false,
             "maxIndexedAndSolutionsReached": false,
@@ -821,13 +865,18 @@
                         }
                       },
                       {
-                        "timestamp": {
-                          "$lt": "2025-01-11 00:00:00"
+                        "dataset": {
+                          "$eq": "history-v2"
                         }
                       },
                       {
                         "timestamp": {
-                          "$gte": "2025-01-10 00:00:00"
+                          "$lt": "2026-10-10 16:00:00"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$gte": "2026-10-09 16:00:00"
                         }
                       }
                     ]
@@ -836,65 +885,65 @@
                 }
               },
               "slotBasedPlan": {
-                "slots": "$$RESULT=s10 env: {  }",
-                "stages": "[3] project [s10 = newObj(\"_id\", s7, \"count\", s9)] \n[3] project [s9 = (convert ( s8, int32) ?: s8)] \n[3] group [s7] [s8 = count()] spillSlots[s6] mergingExprs[sum(s6)] \n[3] project [s7 = (s1 ?: null)] \n[1] filter {(traverseF(s2, lambda(l4.0) { ((move(l4.0) == \"search_product\") ?: false) }, false) && (traverseF(s3, lambda(l5.0) { ((move(l5.0) < Date(1736553600000)) ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) >= Date(1736467200000)) ?: false) }, false)))} \n[1] scan s4 s5 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = timestamp] @\"89e4cc26-8793-4366-b768-16e025979c4e\" true false "
+                "slots": "$$RESULT=s11 env: {  }",
+                "stages": "[3] project [s11 = newObj(\"_id\", s8, \"count\", s10)] \n[3] project [s10 = (convert ( s9, int32) ?: s9)] \n[3] group [s8] [s9 = count()] spillSlots[s7] mergingExprs[sum(s7)] \n[3] project [s8 = (s1 ?: null)] \n[1] filter {((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false)))} \n[1] scan s5 s6 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = dataset, s4 = timestamp] @\"59078d5b-6067-442d-b05d-f6c86ac6a08d\" true false "
               }
             },
             "rejectedPlans": []
           },
           "executionStats": {
             "executionSuccess": true,
-            "nReturned": 5,
-            "executionTimeMillis": 84,
+            "nReturned": 7,
+            "executionTimeMillis": 67,
             "totalKeysExamined": 0,
-            "totalDocsExamined": 350004,
+            "totalDocsExamined": 350000,
             "executionStages": {
               "stage": "project",
               "planNodeId": 3,
-              "nReturned": 5,
-              "executionTimeMillisEstimate": 75,
+              "nReturned": 7,
+              "executionTimeMillisEstimate": 67,
               "opens": 1,
               "closes": 1,
-              "saveState": 6,
-              "restoreState": 6,
+              "saveState": 4,
+              "restoreState": 4,
               "isEOF": 1,
               "projections": {
-                "10": "newObj(\"_id\", s7, \"count\", s9) "
+                "11": "newObj(\"_id\", s8, \"count\", s10) "
               },
               "inputStage": {
                 "stage": "project",
                 "planNodeId": 3,
-                "nReturned": 5,
-                "executionTimeMillisEstimate": 75,
+                "nReturned": 7,
+                "executionTimeMillisEstimate": 67,
                 "opens": 1,
                 "closes": 1,
-                "saveState": 6,
-                "restoreState": 6,
+                "saveState": 4,
+                "restoreState": 4,
                 "isEOF": 1,
                 "projections": {
-                  "9": "(convert ( s8, int32) ?: s8) "
+                  "10": "(convert ( s9, int32) ?: s9) "
                 },
                 "inputStage": {
                   "stage": "group",
                   "planNodeId": 3,
-                  "nReturned": 5,
-                  "executionTimeMillisEstimate": 75,
+                  "nReturned": 7,
+                  "executionTimeMillisEstimate": 67,
                   "opens": 1,
                   "closes": 1,
-                  "saveState": 6,
-                  "restoreState": 6,
+                  "saveState": 4,
+                  "restoreState": 4,
                   "isEOF": 1,
                   "groupBySlots": [
-                    7
+                    8
                   ],
                   "expressions": {
-                    "8": "count() ",
+                    "9": "count() ",
                     "initExprs": {
-                      "8": null
+                      "9": null
                     }
                   },
                   "mergingExprs": {
-                    "6": "sum(s6) "
+                    "7": "sum(s7) "
                   },
                   "usedDisk": false,
                   "spills": 0,
@@ -904,50 +953,52 @@
                   "inputStage": {
                     "stage": "project",
                     "planNodeId": 3,
-                    "nReturned": 1471,
-                    "executionTimeMillisEstimate": 75,
+                    "nReturned": 1683,
+                    "executionTimeMillisEstimate": 67,
                     "opens": 1,
                     "closes": 1,
-                    "saveState": 6,
-                    "restoreState": 6,
+                    "saveState": 4,
+                    "restoreState": 4,
                     "isEOF": 1,
                     "projections": {
-                      "7": "(s1 ?: null) "
+                      "8": "(s1 ?: null) "
                     },
                     "inputStage": {
                       "stage": "filter",
                       "planNodeId": 1,
-                      "nReturned": 1471,
-                      "executionTimeMillisEstimate": 75,
+                      "nReturned": 1683,
+                      "executionTimeMillisEstimate": 67,
                       "opens": 1,
                       "closes": 1,
-                      "saveState": 6,
-                      "restoreState": 6,
+                      "saveState": 4,
+                      "restoreState": 4,
                       "isEOF": 1,
-                      "numTested": 350004,
-                      "filter": "(traverseF(s2, lambda(l4.0) { ((move(l4.0) == \"search_product\") ?: false) }, false) && (traverseF(s3, lambda(l5.0) { ((move(l5.0) < Date(1736553600000)) ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) >= Date(1736467200000)) ?: false) }, false))) ",
+                      "numTested": 350000,
+                      "filter": "((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false))) ",
                       "inputStage": {
                         "stage": "scan",
                         "planNodeId": 1,
-                        "nReturned": 350004,
-                        "executionTimeMillisEstimate": 32,
+                        "nReturned": 350000,
+                        "executionTimeMillisEstimate": 57,
                         "opens": 1,
                         "closes": 1,
-                        "saveState": 6,
-                        "restoreState": 6,
+                        "saveState": 4,
+                        "restoreState": 4,
                         "isEOF": 1,
-                        "numReads": 350004,
-                        "recordSlot": 4,
-                        "recordIdSlot": 5,
+                        "numReads": 350000,
+                        "recordSlot": 5,
+                        "recordIdSlot": 6,
                         "scanFieldNames": [
                           "keyword",
                           "action",
+                          "dataset",
                           "timestamp"
                         ],
                         "scanFieldSlots": [
                           1,
                           2,
-                          3
+                          3,
+                          4
                         ]
                       }
                     }
@@ -957,8 +1008,8 @@
             }
           }
         },
-        "nReturned": 5,
-        "executionTimeMillisEstimate": 75
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 67
       },
       {
         "$sort": {
@@ -966,17 +1017,17 @@
             "_id": 1
           }
         },
-        "totalDataSizeSortedBytesEstimate": 1265,
+        "totalDataSizeSortedBytesEstimate": 1771,
         "usedDisk": false,
         "spills": 0,
         "spilledDataStorageSize": 0,
-        "nReturned": 5,
-        "executionTimeMillisEstimate": 75
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 67
       }
     ],
-    "queryShapeHash": "588C2DFB122C5AAF5FDF21EFEC8D02AC0CA6192C4AE7D9426DB1F1ED863646F0",
+    "queryShapeHash": "0BABE8CEA5A54315FF20D3CEB152DF71D15B172A4C46E26E1336E3CDDE249EBC",
     "serverInfo": {
-      "host": "1816a4467f4c",
+      "host": "75b7b075429a",
       "port": 27017,
       "version": "8.0.17",
       "gitVersion": "b20e43625b72f4bb43cc15107f80ac966ae13b6d"
@@ -998,10 +1049,11 @@
       "pipeline": [
         {
           "$match": {
+            "dataset": "history-v2",
             "action": "search_product",
             "timestamp": {
-              "$gte": "2025-01-10 00:00:00",
-              "$lt": "2025-01-11 00:00:00"
+              "$gte": "2026-10-09 16:00:00",
+              "$lt": "2026-10-10 16:00:00"
             }
           }
         },
@@ -1023,7 +1075,7 @@
       "hint": {
         "$natural": 1
       },
-      "$db": "market_behavior"
+      "$db": "history_v2_behavior"
     },
     "ok": 1.0
   },
@@ -1033,7 +1085,7 @@
       {
         "$cursor": {
           "queryPlanner": {
-            "namespace": "market_behavior.user_actions",
+            "namespace": "history_v2_behavior.user_actions",
             "parsedQuery": {
               "$and": [
                 {
@@ -1042,21 +1094,26 @@
                   }
                 },
                 {
-                  "timestamp": {
-                    "$lt": "2025-01-11 00:00:00"
+                  "dataset": {
+                    "$eq": "history-v2"
                   }
                 },
                 {
                   "timestamp": {
-                    "$gte": "2025-01-10 00:00:00"
+                    "$lt": "2026-10-10 16:00:00"
+                  }
+                },
+                {
+                  "timestamp": {
+                    "$gte": "2026-10-09 16:00:00"
                   }
                 }
               ]
             },
             "indexFilterSet": false,
-            "queryHash": "D0CCC488",
-            "planCacheShapeHash": "D0CCC488",
-            "planCacheKey": "D3C5F67E",
+            "queryHash": "D436BE4B",
+            "planCacheShapeHash": "D436BE4B",
+            "planCacheKey": "4723DDEC",
             "optimizationTimeMillis": 0,
             "maxIndexedOrSolutionsReached": false,
             "maxIndexedAndSolutionsReached": false,
@@ -1078,13 +1135,18 @@
                         }
                       },
                       {
-                        "timestamp": {
-                          "$lt": "2025-01-11 00:00:00"
+                        "dataset": {
+                          "$eq": "history-v2"
                         }
                       },
                       {
                         "timestamp": {
-                          "$gte": "2025-01-10 00:00:00"
+                          "$lt": "2026-10-10 16:00:00"
+                        }
+                      },
+                      {
+                        "timestamp": {
+                          "$gte": "2026-10-09 16:00:00"
                         }
                       }
                     ]
@@ -1093,65 +1155,65 @@
                 }
               },
               "slotBasedPlan": {
-                "slots": "$$RESULT=s10 env: {  }",
-                "stages": "[3] project [s10 = newObj(\"_id\", s7, \"count\", s9)] \n[3] project [s9 = (convert ( s8, int32) ?: s8)] \n[3] group [s7] [s8 = count()] spillSlots[s6] mergingExprs[sum(s6)] \n[3] project [s7 = (s1 ?: null)] \n[1] filter {(traverseF(s2, lambda(l4.0) { ((move(l4.0) == \"search_product\") ?: false) }, false) && (traverseF(s3, lambda(l5.0) { ((move(l5.0) < Date(1736553600000)) ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) >= Date(1736467200000)) ?: false) }, false)))} \n[1] scan s4 s5 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = timestamp] @\"89e4cc26-8793-4366-b768-16e025979c4e\" true false "
+                "slots": "$$RESULT=s11 env: {  }",
+                "stages": "[3] project [s11 = newObj(\"_id\", s8, \"count\", s10)] \n[3] project [s10 = (convert ( s9, int32) ?: s9)] \n[3] group [s8] [s9 = count()] spillSlots[s7] mergingExprs[sum(s7)] \n[3] project [s8 = (s1 ?: null)] \n[1] filter {((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false)))} \n[1] scan s5 s6 none none none none none none lowPriority [s1 = keyword, s2 = action, s3 = dataset, s4 = timestamp] @\"59078d5b-6067-442d-b05d-f6c86ac6a08d\" true false "
               }
             },
             "rejectedPlans": []
           },
           "executionStats": {
             "executionSuccess": true,
-            "nReturned": 5,
-            "executionTimeMillis": 82,
+            "nReturned": 7,
+            "executionTimeMillis": 72,
             "totalKeysExamined": 0,
-            "totalDocsExamined": 350004,
+            "totalDocsExamined": 350000,
             "executionStages": {
               "stage": "project",
               "planNodeId": 3,
-              "nReturned": 5,
-              "executionTimeMillisEstimate": 79,
+              "nReturned": 7,
+              "executionTimeMillisEstimate": 71,
               "opens": 1,
               "closes": 1,
               "saveState": 5,
               "restoreState": 5,
               "isEOF": 1,
               "projections": {
-                "10": "newObj(\"_id\", s7, \"count\", s9) "
+                "11": "newObj(\"_id\", s8, \"count\", s10) "
               },
               "inputStage": {
                 "stage": "project",
                 "planNodeId": 3,
-                "nReturned": 5,
-                "executionTimeMillisEstimate": 79,
+                "nReturned": 7,
+                "executionTimeMillisEstimate": 71,
                 "opens": 1,
                 "closes": 1,
                 "saveState": 5,
                 "restoreState": 5,
                 "isEOF": 1,
                 "projections": {
-                  "9": "(convert ( s8, int32) ?: s8) "
+                  "10": "(convert ( s9, int32) ?: s9) "
                 },
                 "inputStage": {
                   "stage": "group",
                   "planNodeId": 3,
-                  "nReturned": 5,
-                  "executionTimeMillisEstimate": 79,
+                  "nReturned": 7,
+                  "executionTimeMillisEstimate": 71,
                   "opens": 1,
                   "closes": 1,
                   "saveState": 5,
                   "restoreState": 5,
                   "isEOF": 1,
                   "groupBySlots": [
-                    7
+                    8
                   ],
                   "expressions": {
-                    "8": "count() ",
+                    "9": "count() ",
                     "initExprs": {
-                      "8": null
+                      "9": null
                     }
                   },
                   "mergingExprs": {
-                    "6": "sum(s6) "
+                    "7": "sum(s7) "
                   },
                   "usedDisk": false,
                   "spills": 0,
@@ -1161,50 +1223,52 @@
                   "inputStage": {
                     "stage": "project",
                     "planNodeId": 3,
-                    "nReturned": 1471,
-                    "executionTimeMillisEstimate": 79,
+                    "nReturned": 1683,
+                    "executionTimeMillisEstimate": 71,
                     "opens": 1,
                     "closes": 1,
                     "saveState": 5,
                     "restoreState": 5,
                     "isEOF": 1,
                     "projections": {
-                      "7": "(s1 ?: null) "
+                      "8": "(s1 ?: null) "
                     },
                     "inputStage": {
                       "stage": "filter",
                       "planNodeId": 1,
-                      "nReturned": 1471,
-                      "executionTimeMillisEstimate": 79,
+                      "nReturned": 1683,
+                      "executionTimeMillisEstimate": 71,
                       "opens": 1,
                       "closes": 1,
                       "saveState": 5,
                       "restoreState": 5,
                       "isEOF": 1,
-                      "numTested": 350004,
-                      "filter": "(traverseF(s2, lambda(l4.0) { ((move(l4.0) == \"search_product\") ?: false) }, false) && (traverseF(s3, lambda(l5.0) { ((move(l5.0) < Date(1736553600000)) ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) >= Date(1736467200000)) ?: false) }, false))) ",
+                      "numTested": 350000,
+                      "filter": "((traverseF(s2, lambda(l5.0) { ((move(l5.0) == \"search_product\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) == \"history-v2\") ?: false) }, false)) && (traverseF(s4, lambda(l7.0) { ((move(l7.0) < Date(1791648000000)) ?: false) }, false) && traverseF(s4, lambda(l8.0) { ((move(l8.0) >= Date(1791561600000)) ?: false) }, false))) ",
                       "inputStage": {
                         "stage": "scan",
                         "planNodeId": 1,
-                        "nReturned": 350004,
-                        "executionTimeMillisEstimate": 51,
+                        "nReturned": 350000,
+                        "executionTimeMillisEstimate": 41,
                         "opens": 1,
                         "closes": 1,
                         "saveState": 5,
                         "restoreState": 5,
                         "isEOF": 1,
-                        "numReads": 350004,
-                        "recordSlot": 4,
-                        "recordIdSlot": 5,
+                        "numReads": 350000,
+                        "recordSlot": 5,
+                        "recordIdSlot": 6,
                         "scanFieldNames": [
                           "keyword",
                           "action",
+                          "dataset",
                           "timestamp"
                         ],
                         "scanFieldSlots": [
                           1,
                           2,
-                          3
+                          3,
+                          4
                         ]
                       }
                     }
@@ -1214,8 +1278,8 @@
             }
           }
         },
-        "nReturned": 5,
-        "executionTimeMillisEstimate": 80
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 71
       },
       {
         "$sort": {
@@ -1223,17 +1287,17 @@
             "_id": 1
           }
         },
-        "totalDataSizeSortedBytesEstimate": 1265,
+        "totalDataSizeSortedBytesEstimate": 1771,
         "usedDisk": false,
         "spills": 0,
         "spilledDataStorageSize": 0,
-        "nReturned": 5,
-        "executionTimeMillisEstimate": 80
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 71
       }
     ],
-    "queryShapeHash": "588C2DFB122C5AAF5FDF21EFEC8D02AC0CA6192C4AE7D9426DB1F1ED863646F0",
+    "queryShapeHash": "0BABE8CEA5A54315FF20D3CEB152DF71D15B172A4C46E26E1336E3CDDE249EBC",
     "serverInfo": {
-      "host": "1816a4467f4c",
+      "host": "75b7b075429a",
       "port": 27017,
       "version": "8.0.17",
       "gitVersion": "b20e43625b72f4bb43cc15107f80ac966ae13b6d"
@@ -1255,10 +1319,11 @@
       "pipeline": [
         {
           "$match": {
+            "dataset": "history-v2",
             "action": "search_product",
             "timestamp": {
-              "$gte": "2025-01-10 00:00:00",
-              "$lt": "2025-01-11 00:00:00"
+              "$gte": "2026-10-09 16:00:00",
+              "$lt": "2026-10-10 16:00:00"
             }
           }
         },
@@ -1280,7 +1345,7 @@
       "hint": {
         "$natural": 1
       },
-      "$db": "market_behavior"
+      "$db": "history_v2_behavior"
     },
     "ok": 1.0
   }

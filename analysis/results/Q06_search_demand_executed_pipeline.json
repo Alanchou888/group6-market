@@ -1,0 +1,93 @@
+[
+  {
+    "$match": {
+      "dataset": "history-v2",
+      "timestamp": {
+        "$gte": "2026-09-01 00:00:00+08:00",
+        "$lt": "2026-12-01 00:00:00+08:00"
+      }
+    }
+  },
+  {
+    "$match": {
+      "action": {
+        "$in": [
+          "search_product",
+          "search_market"
+        ]
+      },
+      "keyword": {
+        "$type": "string"
+      },
+      "result_count": {
+        "$type": "number"
+      }
+    }
+  },
+  {
+    "$set": {
+      "keyword": {
+        "$trim": {
+          "input": "$keyword"
+        }
+      }
+    }
+  },
+  {
+    "$match": {
+      "keyword": {
+        "$ne": ""
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "action": "$action",
+        "keyword": "$keyword"
+      },
+      "searches": {
+        "$sum": 1
+      },
+      "sessions": {
+        "$addToSet": "$session_id"
+      },
+      "zero_results": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                "$result_count",
+                0
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "$project": {
+      "searches": 1,
+      "unique_sessions": {
+        "$size": "$sessions"
+      },
+      "zero_results": 1,
+      "zero_result_ratio": {
+        "$divide": [
+          "$zero_results",
+          "$searches"
+        ]
+      }
+    }
+  },
+  {
+    "$sort": {
+      "searches": -1,
+      "_id.action": 1,
+      "_id.keyword": 1
+    }
+  }
+]

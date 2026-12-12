@@ -1,0 +1,47 @@
+% !TEX program = xelatex
+\RequirePackage{fix-cm}
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.45cm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,booktabs,longtable,tabularx,array,graphicx,tikz,hyperref,listings,enumitem,float,caption,calc,etoolbox,titlesec,fancyhdr,needspace}
+\usetikzlibrary{shapes.geometric,arrows.meta,calc,positioning}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{PMingLiU}{\setCJKmainfont{PMingLiU}[AutoFakeBold=2]}{\setCJKmainfont{FandolSong-Regular}[BoldFont=FandolSong-Bold]}
+\IfFontExistsTF{Microsoft JhengHei}{\setCJKsansfont{Microsoft JhengHei}}{\setCJKsansfont{FandolHei-Regular}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=.88]}{\setmonofont{Latin Modern Mono}[Scale=.88]}
+\IfFontExistsTF{Microsoft JhengHei}{\setCJKmonofont{Microsoft JhengHei}}{\setCJKmonofont{FandolHei-Regular}}
+\hypersetup{hidelinks,pdftitle={集日｜市集營運與攤商管理系統}}
+\setlength{\parindent}{1.8em}
+\setlength{\parskip}{1.8pt}
+\emergencystretch=3em
+\renewcommand{\baselinestretch}{1.0}
+\setlist{nosep,leftmargin=1.6em,topsep=2pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.02}
+\setlength{\LTpre}{3pt}\setlength{\LTpost}{3pt}
+\AtBeginEnvironment{longtable}{\setlength{\parskip}{0pt}\fontsize{9.1}{10.8}\selectfont}
+\renewcommand{\figurename}{圖}\captionsetup{font=small,skip=4pt}
+\lstset{basicstyle=\ttfamily\fontsize{8.3}{9.5}\selectfont,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{black!18},aboveskip=3pt,belowskip=3pt,xleftmargin=3pt,xrightmargin=3pt,framesep=3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{5pt}{2pt}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}\newcounter{none}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\begin{document}
+\begin{center}
+{\Large 資料庫管理（115-1）期末完整報告}\par\smallskip
+{\LARGE\bfseries 集日｜市集營運與攤商管理系統}\par\smallskip
+第6組\quad b13701136 周世倫\quad b13705051 周孟承\par
+b13705054 陳允直\quad b13705057 黃妍僖\par\smallskip
+{\IfFontExistsTF{Arial}{\fontspec{Arial}}{\fontspec{TeX Gyre Heros}}\href{https://github.com/Alanchou888/group6-market}{\detokenize{https://github.com/Alanchou888/group6-market}}}\par
+展示影片 YouTube 連結：【待補：由組員錄製並上傳後填入】\par
+資料與效能實驗日期：2026年12月11日
+\end{center}
+$body$
+\end{document}

@@ -1,0 +1,884 @@
+[
+  {
+    "table_name": "alembic_version",
+    "conname": "alembic_version_pkc",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (version_num)"
+  },
+  {
+    "table_name": "app_user",
+    "conname": "ck_app_user_email_trimmed",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (email::text = btrim(email::text) AND email::text <> ''::text)"
+  },
+  {
+    "table_name": "app_user",
+    "conname": "ck_app_user_password_hash_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (password_hash::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "app_user",
+    "conname": "ck_app_user_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['Active'::character varying, 'Inactive'::character varying]::text[]))"
+  },
+  {
+    "table_name": "app_user",
+    "conname": "ck_app_user_user_name_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (user_name::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "app_user",
+    "conname": "pk_app_user",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (user_id)"
+  },
+  {
+    "table_name": "auth_session",
+    "conname": "fk_auth_session_user_id_app_user",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES app_user(user_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "auth_session",
+    "conname": "pk_auth_session",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (token_digest)"
+  },
+  {
+    "table_name": "booth",
+    "conname": "ck_booth_booth_no_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (booth_no::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "booth",
+    "conname": "ck_booth_rental_fee_nonnegative",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (rental_fee >= 0::numeric AND rental_fee <> 'NaN'::numeric)"
+  },
+  {
+    "table_name": "booth",
+    "conname": "ck_booth_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['Open'::character varying, 'Closed'::character varying]::text[]))"
+  },
+  {
+    "table_name": "booth",
+    "conname": "fk_booth_market_id_market_event",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (market_id) REFERENCES market_event(market_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "booth",
+    "conname": "pk_booth",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (booth_id)"
+  },
+  {
+    "table_name": "booth",
+    "conname": "uq_booth_market_id_booth_no",
+    "contype": "u",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "UNIQUE (market_id, booth_no)"
+  },
+  {
+    "table_name": "booth_application",
+    "conname": "ck_booth_application_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['Pending'::character varying, 'Approved'::character varying, 'Waitlisted'::character varying, 'Rejected'::character varying, 'Cancelled'::character varying]::text[]))"
+  },
+  {
+    "table_name": "booth_application",
+    "conname": "fk_booth_application_market_id_market_event",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (market_id) REFERENCES market_event(market_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "booth_application",
+    "conname": "fk_booth_application_vendor_id_vendor_profile",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (vendor_id) REFERENCES vendor_profile(vendor_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "booth_application",
+    "conname": "pk_booth_application",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (application_id)"
+  },
+  {
+    "table_name": "booth_application",
+    "conname": "uq_booth_application_vendor_id_market_id",
+    "contype": "u",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "UNIQUE (vendor_id, market_id)"
+  },
+  {
+    "table_name": "booth_assignment",
+    "conname": "ck_booth_assignment_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['Active'::character varying, 'Cancelled'::character varying]::text[]))"
+  },
+  {
+    "table_name": "booth_assignment",
+    "conname": "fk_booth_assignment_application_id_booth_application",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (application_id) REFERENCES booth_application(application_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "booth_assignment",
+    "conname": "fk_booth_assignment_booth_id_booth",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (booth_id) REFERENCES booth(booth_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "booth_assignment",
+    "conname": "pk_booth_assignment",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (assignment_id)"
+  },
+  {
+    "table_name": "customer_order",
+    "conname": "ck_customer_order_state_timestamps",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK ((status::text = 'Completed'::text) = (completed_time IS NOT NULL) AND (status::text = 'Cancelled'::text) = (cancelled_time IS NOT NULL))"
+  },
+  {
+    "table_name": "customer_order",
+    "conname": "ck_customer_order_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['Pending'::character varying, 'Completed'::character varying, 'Cancelled'::character varying]::text[]))"
+  },
+  {
+    "table_name": "customer_order",
+    "conname": "ck_customer_order_timestamp_order",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK ((completed_time IS NULL OR completed_time >= order_time) AND (cancelled_time IS NULL OR cancelled_time >= order_time))"
+  },
+  {
+    "table_name": "customer_order",
+    "conname": "ck_customer_order_total_amount_nonnegative",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (total_amount >= 0::numeric AND total_amount <> 'NaN'::numeric)"
+  },
+  {
+    "table_name": "customer_order",
+    "conname": "fk_customer_order_assignment_id_booth_assignment",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (assignment_id) REFERENCES booth_assignment(assignment_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "customer_order",
+    "conname": "fk_customer_order_user_id_app_user",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES app_user(user_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "customer_order",
+    "conname": "pk_customer_order",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (order_id)"
+  },
+  {
+    "table_name": "customer_order",
+    "conname": "uq_customer_order_user_id_request_token",
+    "contype": "u",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "UNIQUE (user_id, request_token)"
+  },
+  {
+    "table_name": "equipment",
+    "conname": "ck_equipment_equipment_name_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (equipment_name::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "equipment",
+    "conname": "ck_equipment_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['Active'::character varying, 'Inactive'::character varying]::text[]))"
+  },
+  {
+    "table_name": "equipment",
+    "conname": "ck_equipment_total_nonnegative",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (total_qty >= 0)"
+  },
+  {
+    "table_name": "equipment",
+    "conname": "pk_equipment",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (equipment_id)"
+  },
+  {
+    "table_name": "event_equipment",
+    "conname": "ck_event_equipment_qty_positive",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (qty > 0)"
+  },
+  {
+    "table_name": "event_equipment",
+    "conname": "fk_event_equipment_equipment_id_equipment",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (equipment_id) REFERENCES equipment(equipment_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "event_equipment",
+    "conname": "fk_event_equipment_market_id_market_event",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (market_id) REFERENCES market_event(market_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "event_equipment",
+    "conname": "pk_event_equipment",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (market_id, equipment_id)"
+  },
+  {
+    "table_name": "event_session",
+    "conname": "ck_event_session_civil_time",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (end_time < '24:00:00'::time without time zone)"
+  },
+  {
+    "table_name": "event_session",
+    "conname": "ck_event_session_time_order",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (start_time < end_time)"
+  },
+  {
+    "table_name": "event_session",
+    "conname": "ex_event_session_market_time",
+    "contype": "x",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "EXCLUDE USING gist (market_id WITH =, tsrange(session_date + start_time, session_date + end_time, '[)'::text) WITH &&)"
+  },
+  {
+    "table_name": "event_session",
+    "conname": "fk_event_session_market_id_market_event",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (market_id) REFERENCES market_event(market_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "event_session",
+    "conname": "pk_event_session",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (session_id)"
+  },
+  {
+    "table_name": "event_session",
+    "conname": "uq_event_session_market_id_session_date_start_time",
+    "contype": "u",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "UNIQUE (market_id, session_date, start_time)"
+  },
+  {
+    "table_name": "event_sponsor",
+    "conname": "ck_event_sponsor_has_contribution",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (sponsor_amount > 0::numeric OR COALESCE(sponsor_content::text ~ '[^[:space:]]'::text, false))"
+  },
+  {
+    "table_name": "event_sponsor",
+    "conname": "ck_event_sponsor_sponsor_amount_nonnegative",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (sponsor_amount >= 0::numeric AND sponsor_amount <> 'NaN'::numeric)"
+  },
+  {
+    "table_name": "event_sponsor",
+    "conname": "fk_event_sponsor_market_id_market_event",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (market_id) REFERENCES market_event(market_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "event_sponsor",
+    "conname": "fk_event_sponsor_sponsor_id_sponsor",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (sponsor_id) REFERENCES sponsor(sponsor_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "event_sponsor",
+    "conname": "pk_event_sponsor",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (market_id, sponsor_id)"
+  },
+  {
+    "table_name": "inventory",
+    "conname": "ck_inventory_remaining_range",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (remaining_qty >= 0 AND remaining_qty <= stocked_qty)"
+  },
+  {
+    "table_name": "inventory",
+    "conname": "ck_inventory_selling_price_nonnegative",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (selling_price >= 0::numeric AND selling_price <> 'NaN'::numeric)"
+  },
+  {
+    "table_name": "inventory",
+    "conname": "ck_inventory_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['OnSale'::character varying, 'OffSale'::character varying]::text[]))"
+  },
+  {
+    "table_name": "inventory",
+    "conname": "ck_inventory_stocked_nonnegative",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (stocked_qty >= 0)"
+  },
+  {
+    "table_name": "inventory",
+    "conname": "fk_inventory_assignment_id_booth_assignment",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (assignment_id) REFERENCES booth_assignment(assignment_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "inventory",
+    "conname": "fk_inventory_product_id_product",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (product_id) REFERENCES product(product_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "inventory",
+    "conname": "pk_inventory",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (assignment_id, product_id)"
+  },
+  {
+    "table_name": "market_event",
+    "conname": "ck_market_event_application_order",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (application_start <= application_end)"
+  },
+  {
+    "table_name": "market_event",
+    "conname": "ck_market_event_date_order",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (start_date <= end_date)"
+  },
+  {
+    "table_name": "market_event",
+    "conname": "ck_market_event_market_name_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (market_name::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "market_event",
+    "conname": "ck_market_event_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['Planning'::character varying, 'Applying'::character varying, 'Ready'::character varying, 'Ongoing'::character varying, 'Finished'::character varying, 'Cancelled'::character varying]::text[]))"
+  },
+  {
+    "table_name": "market_event",
+    "conname": "ex_market_event_venue_dates",
+    "contype": "x",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "EXCLUDE USING gist (venue_id WITH =, daterange(start_date, end_date, '[]'::text) WITH &&) WHERE (status::text <> 'Cancelled'::text)"
+  },
+  {
+    "table_name": "market_event",
+    "conname": "fk_market_event_venue_id_venue",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (venue_id) REFERENCES venue(venue_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "market_event",
+    "conname": "pk_market_event",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (market_id)"
+  },
+  {
+    "table_name": "order_item",
+    "conname": "ck_order_item_qty_positive",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (qty > 0)"
+  },
+  {
+    "table_name": "order_item",
+    "conname": "ck_order_item_unit_price_nonnegative",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (unit_price >= 0::numeric AND unit_price <> 'NaN'::numeric)"
+  },
+  {
+    "table_name": "order_item",
+    "conname": "fk_order_item_order_id_customer_order",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES customer_order(order_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "order_item",
+    "conname": "fk_order_item_product_id_product",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (product_id) REFERENCES product(product_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "order_item",
+    "conname": "pk_order_item",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (order_id, product_id)"
+  },
+  {
+    "table_name": "product",
+    "conname": "ck_product_base_price_nonnegative",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (base_price >= 0::numeric AND base_price <> 'NaN'::numeric)"
+  },
+  {
+    "table_name": "product",
+    "conname": "ck_product_product_name_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (product_name::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "product",
+    "conname": "ck_product_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['Active'::character varying, 'Inactive'::character varying]::text[]))"
+  },
+  {
+    "table_name": "product",
+    "conname": "fk_product_category_id_product_category",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (category_id) REFERENCES product_category(category_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "product",
+    "conname": "fk_product_vendor_id_vendor_profile",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (vendor_id) REFERENCES vendor_profile(vendor_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "product",
+    "conname": "pk_product",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (product_id)"
+  },
+  {
+    "table_name": "product_category",
+    "conname": "ck_product_category_category_name_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (category_name::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "product_category",
+    "conname": "pk_product_category",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (category_id)"
+  },
+  {
+    "table_name": "product_category",
+    "conname": "uq_product_category_category_name",
+    "contype": "u",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "UNIQUE (category_name)"
+  },
+  {
+    "table_name": "sponsor",
+    "conname": "ck_sponsor_sponsor_name_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (sponsor_name::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "sponsor",
+    "conname": "ck_sponsor_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['Active'::character varying, 'Inactive'::character varying]::text[]))"
+  },
+  {
+    "table_name": "sponsor",
+    "conname": "pk_sponsor",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (sponsor_id)"
+  },
+  {
+    "table_name": "staff_assignment",
+    "conname": "ck_staff_assignment_duty_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (duty::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "staff_assignment",
+    "conname": "fk_staff_assignment_market_id_market_event",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (market_id) REFERENCES market_event(market_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "staff_assignment",
+    "conname": "fk_staff_assignment_user_id_app_user",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES app_user(user_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "staff_assignment",
+    "conname": "pk_staff_assignment",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (market_id, user_id)"
+  },
+  {
+    "table_name": "user_role",
+    "conname": "ck_user_role_role",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (role::text = ANY (ARRAY['Customer'::character varying, 'Vendor'::character varying, 'Staff'::character varying, 'Organizer'::character varying]::text[]))"
+  },
+  {
+    "table_name": "user_role",
+    "conname": "fk_user_role_user_id_app_user",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES app_user(user_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "user_role",
+    "conname": "pk_user_role",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (user_id, role)"
+  },
+  {
+    "table_name": "vendor_profile",
+    "conname": "ck_vendor_profile_brand_name_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (brand_name::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "vendor_profile",
+    "conname": "ck_vendor_profile_phone_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (phone::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "vendor_profile",
+    "conname": "ck_vendor_profile_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['Active'::character varying, 'Inactive'::character varying]::text[]))"
+  },
+  {
+    "table_name": "vendor_profile",
+    "conname": "fk_vendor_profile_user_id_app_user",
+    "contype": "f",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES app_user(user_id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "vendor_profile",
+    "conname": "pk_vendor_profile",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (vendor_id)"
+  },
+  {
+    "table_name": "vendor_profile",
+    "conname": "uq_vendor_profile_user_id",
+    "contype": "u",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "UNIQUE (user_id)"
+  },
+  {
+    "table_name": "venue",
+    "conname": "ck_venue_address_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (address::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "venue",
+    "conname": "ck_venue_status",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (status::text = ANY (ARRAY['Active'::character varying, 'Inactive'::character varying]::text[]))"
+  },
+  {
+    "table_name": "venue",
+    "conname": "ck_venue_venue_name_nonblank",
+    "contype": "c",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "CHECK (venue_name::text ~ '[^[:space:]]'::text)"
+  },
+  {
+    "table_name": "venue",
+    "conname": "pk_venue",
+    "contype": "p",
+    "condeferrable": false,
+    "condeferred": false,
+    "convalidated": true,
+    "definition": "PRIMARY KEY (venue_id)"
+  }
+]

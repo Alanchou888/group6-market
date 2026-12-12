@@ -1,0 +1,33 @@
+{
+  "equal": true,
+  "results": [
+    {
+      "_id": "\u53f8\u5eb7",
+      "count": 271
+    },
+    {
+      "_id": "\u5496\u5561",
+      "count": 445
+    },
+    {
+      "_id": "\u68c9",
+      "count": 191
+    },
+    {
+      "_id": "\u7121\u7cd6\u679c\u91ac",
+      "count": 83
+    },
+    {
+      "_id": "\u7121\u9ea9\u8cea",
+      "count": 189
+    },
+    {
+      "_id": "\u82ad\u6a02",
+      "count": 348
+    },
+    {
+      "_id": "\u9676",
+      "count": 156
+    }
+  ]
+}

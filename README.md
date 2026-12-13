@@ -2,6 +2,8 @@
 
 臺大資料庫管理期末專案，第 6 組。集日整合會員、場地、市集、攤商報名、攤位、商品庫存、現場取貨與營運資源。PostgreSQL 保存交易，MongoDB 保存搜尋、瀏覽與已提交交易的觀測。React 以 REST API 連接 FastAPI，主辦、攤商、顧客與工作人員使用相同網站的授權工作區。
 
+[v2 書面報告](report/final/final_report.pdf) · [23 頁簡報](report/final/demo_slides.pdf) · [13 分 20 秒錄影稿](docs/final/video-script.md) · [展示手冊](docs/final/demo-runbook.md)
+
 ## 本機啟動
 
 準備 Docker Desktop、Docker Compose v2，以及備份還原腳本所需的 Python 3.12。啟動 Docker Desktop 後，從 Repository 根目錄執行以下指令。
@@ -151,4 +153,6 @@ npm --prefix frontend exec -- playwright test operations-integration.spec.ts
 - 過去的歷史市集可查但無法下單，執行 `prepare_demo.py` 取得當日新場次。
 - Pytest 缺少 `TEST_DATABASE_URL` 時，依開發指南指定獨立測試資料庫。
 
-期末 [20 頁報告](report/final/final_report.pdf)、[LaTeX 原始檔](report/final/final_report.tex)、[12 頁展示投影片](report/final/demo_slides.pdf)、[展示手冊](docs/final/demo-runbook.md)、[影片腳本](docs/final/video-script.md)、[助教問答](docs/final/ta-questions.md)、[需求追蹤](FINAL_CHECKLIST.md) 均在 Repository。個別心得、B/C/D 的姓名對應及 YouTube 網址由組員最後確認。
+正式版本放在 [report/final](report/final/README.md)，含兩份可重新編譯的 LaTeX 原稿。[系統截圖](report/final/figures/system.png)、[百字內摘要](docs/final/summary.txt)、[助教問答](docs/final/ta-questions.md)、[需求追蹤](FINAL_CHECKLIST.md) 可搭配錄製及繳交。分工與心得已收錄於報告第 19、20 頁。錄影上傳後，請填入首頁和末頁的 YouTube 連結，再核對 PDF。
+
+備份版本為 history-v2-60061211。100,001 筆訂單含一筆展示訂單，199,907 筆明細，5,385 位會員，3,001 項商品。Q01 至 Q08 只分析 104 場歷史市集。詳見[新版驗收](docs/final/verification.md)。report/review_20261211 和 report/handoff 為先前審閱版及技術證據。

@@ -1,20 +1,28 @@
-# 期末報告與展示材料
+# 集日｜v2 正式報告與錄影素材
 
-`final_report.pdf` 為 20 頁 A4 的實際編譯結果，`final_report.tex` 是原稿。圖表沿用 `report/market_proposal/figures`，資料字典取自同目錄 schema_catalog.json，數字取自 analysis/results 與 benchmark/results。
+[20 頁報告](final_report.pdf) · [23 頁簡報](demo_slides.pdf) · [逐頁旁白](../../docs/final/video-script.md) · [當日操作](../../docs/final/demo-runbook.md) · [摘要](../../docs/final/summary.txt) · [系統截圖](figures/system.png)
+
+報告採用組員提供的 v2 PDF。分工在第 19 頁，四人心得在第 20 頁。實際影片上傳後，在 final_report.tex 找到兩處 YouTube 待補文字並換成網址，重新編譯後檢查首頁和末頁。錄影稿按 13 分 20 秒規劃，操作時請切到真實系統。
+
+## 編譯
+
+直接編輯此目錄的 final_report.tex 或 demo_slides.tex。使用 XeLaTeX 與 Windows 的 PMingLiU、Arial、Consolas、Microsoft JhengHei。從專案根目錄執行以下命令，各自會在暫存目錄編譯兩次再更新 PDF。
 
 ```powershell
 python scripts/build_final_report.py
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=report/final report/final/final_report.tex
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=report/final report/final/final_report.tex
-```
-
-需要 XeLaTeX、PMingLiU、Arial、Consolas 與 Microsoft JhengHei。其他作業系統可將字型改為已安裝的 CJK 字型，改後重驗頁數。額外分析保留在 GitHub，核心 19 表資料字典、五項 SQL 分析及 NoSQL pipeline 已在報告本文。
-
-`demo_slides.tex`、`demo_slides.pdf` 是可編輯的 12 頁橫式展示投影片。`figures/system.png` 可供 COOL 的正式系統截圖，另有首頁與實測效能圖。重新產生圖和投影片需 `scripts/requirements-report.txt`。
-
-```powershell
 python scripts/build_demo_materials.py
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=report/final report/final/demo_slides.tex
 ```
 
-心得與 YouTube 網址保留待本人補充，B/C/D 的 Git 帳號與姓名對應仍需全組確認。封面姓名學號依原正式提案取得，本文職責根據 Git 提交及已指定模組，不代寫個人經驗。
+也可以在兩份 tex 所在的目錄分別執行兩次 xelatex final_report.tex 和 xelatex demo_slides.tex。保留 figures 子目錄。封面圖、原始 ERD、Schema、架構圖和效能圖都在此處。
+
+## 頁面與證據
+
+| 投影片 | 展示內容 | 對照位置 |
+| --- | --- | --- |
+| 1 至 3 | 系統動機與雙前端操作 | 報告第 1 節、scripts/prepare_demo.py |
+| 4 至 12 | 系統架構、六張 ER 分圖、兩張關聯綱要 | 圖 7、圖 1 至 5 |
+| 13 至 14 | 正規化與限制 | 報告 2.4、2.5 |
+| 15 至 17 | 來源與 Q01 至 Q08 | backups/manifest.json、analysis/results |
+| 18 至 19 | 五次量測中位數 | 報告圖 8、benchmark/results |
+| 20 至 21 | 交易與驗收 | 報告 3.5、3.6、report/handoff/results |
+| 22 至 23 | 分工心得與未來規劃 | 報告第 4、5 節。第 23 頁為提案，尚未實作。 |

@@ -1,46 +1,126 @@
 % !TEX program = xelatex
-\documentclass[20pt]{extarticle}
-\usepackage[a4paper,landscape,margin=1.6cm]{geometry}
-\usepackage{fontspec,xeCJK,xcolor,graphicx,hyperref}
-\setmainfont{Arial}\setCJKmainfont{Microsoft JhengHei}
-\definecolor{ink}{HTML}{174743}
-\pagecolor[HTML]{F5F0E6}\color{ink}
-\setlength{\parindent}{0pt}\setlength{\parskip}{12pt}
-\pagestyle{plain}
+\RequirePackage{fix-cm}\documentclass{article}
+\usepackage[paperwidth=32cm,paperheight=18cm,margin=1.25cm]{geometry}
+\usepackage{lmodern,fontspec,xeCJK,graphicx,tikz,amsmath}
+\usetikzlibrary{shapes.geometric,arrows.meta,calc,positioning}
+\setmainfont{Arial}\setCJKmainfont{Microsoft JhengHei}[AutoFakeBold=2]
+\setCJKsansfont{Microsoft JhengHei}[AutoFakeBold=2]
+\definecolor{ink}{HTML}{153F39}\definecolor{rust}{HTML}{AC482A}
+\definecolor{paper}{HTML}{FAF7EF}\definecolor{mist}{HTML}{C4D7CA}
+\pagecolor{paper}\color{ink}\pagestyle{empty}\setlength\parindent{0pt}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\slide}[2]{\clearpage
+{\sz{14}{17}\bfseries\color{rust}集日\quad / \quad #1\hfill DB 115-1\quad GROUP 06\qquad \thepage\par}
+\vspace{.18cm}{\color{ink}\hrule height 1.2pt}\vspace{.45cm}
+{\sz{32}{39}\bfseries #2\par}\vspace{.48cm}\sz{19}{29}}
+\newcommand{\row}[2]{\noindent\begin{minipage}[c][2.75cm]{.245\linewidth}\sz{21}{26}\bfseries\color{rust}#1\end{minipage}\hfill
+\begin{minipage}[c]{.735\linewidth}\raggedright\sz{19}{28}#2\end{minipage}\par{\color{mist}\hrule}}
+\newcommand{\note}[1]{\vspace{.5cm}{\sz{16}{22}\color{rust}#1\par}}
+\newsavebox{\figurebox}\newcommand{\art}[3]{\begin{minipage}[c][11.8cm]{.685\linewidth}\centering
+\sbox{\figurebox}{\color{black}#1}\ifdim\dimexpr\ht\figurebox+\dp\figurebox\relax>11.65cm\resizebox*{!}{11.65cm}{\usebox{\figurebox}}\else\usebox{\figurebox}\fi\end{minipage}\hfill
+\begin{minipage}[c]{.285\linewidth}\raggedright{\sz{23}{32}\bfseries\color{rust}#2\par}\vspace{.55cm}\sz{18}{28}#3\end{minipage}}
+\newcommand{\diagram}[5]{\slide{#1}{#2}\art{\resizebox{20cm}{!}{\input{figures/#3.tex}}}{#4}{#5}}
+\newcommand{\metric}[2]{\begin{minipage}[t]{.32\linewidth}{\sz{36}{43}\color{rust}\bfseries #1\par}\sz{17}{24}#2\end{minipage}}
 \begin{document}
-{\Huge\bfseries 集日｜市集營運與攤商管理}\par\vspace{1cm}
-第 6 組\\ PostgreSQL 與 MongoDB 的交易、行為與營運分析。\\真實程式與可還原的合成資料集。\begin{center}\includegraphics[width=.88\linewidth,height=.46\textheight,keepaspectratio]{figures/home.png}\end{center}
-\clearpage
-{\Huge\bfseries 從報名到取貨}\par\vspace{1cm}
-主辦開場、攤商申請、核准與分配、上架、預訂、現場付款取貨。\\同一帳號可有多角色，後端重新驗證權限和所有權。
-\clearpage
-{\Huge\bfseries 資料庫如何分工}\par\vspace{1cm}
-PostgreSQL 保存 19 張業務表與登入技術表。\\MongoDB 保存搜尋、查看及已提交的交易觀測。\\FastAPI 透過 SQLAlchemy 與共用 PyMongo client 連接。\begin{center}\includegraphics[width=.88\linewidth,height=.46\textheight,keepaspectratio]{figures/architecture.png}\end{center}
-\clearpage
-{\Huge\bfseries 資料模型與歷史}\par\vspace{1cm}
-複合主鍵表示當場庫存、訂單明細及資源關係。\\FK RESTRICT 和狀態保留歷史。\\成交價快照、完成與取消時間由約束及交易維持。
-\clearpage
-{\Huge\bfseries 兩位顧客同時下單}\par\vspace{1cm}
-展示兩個獨立瀏覽器 context。\\鎖定市集、分配與庫存後重讀可售量。\\最後一件只有一筆成功，其餘 409。\\取消補回一次，付款取貨完成保留成交紀錄。\begin{center}\includegraphics[width=.88\linewidth,height=.46\textheight,keepaspectratio]{figures/system.png}\end{center}
-\clearpage
-{\Huge\bfseries 器材與跨模組交易}\par\vspace{1cm}
-以整場活動日期保留器材。\\活動改期沿用同一 Session 驗證容量。\\取消活動或攤位時，C 的待處理訂單和回補一起提交。
-\clearpage
-{\Huge\bfseries 行為紀錄的實際用途}\par\vspace{1cm}
-搜尋零結果、開商品資訊、成功下單及完成。\\BSON UTC 時間，分析轉臺北時間。\\event\_id 唯一去重，交易成功後才寫。\\MongoDB 離線時主要業務繼續。
-\clearpage
-{\Huge\bfseries 資料規模與真實性}\par\vspace{1cm}
-100,001 筆訂單、200,011 筆明細。\\3,003 商品、301 攤商、5,305 會員。\\350,000 筆合成行為及實際瀏覽事件。\\公開場地事實與合成交易明確標示。
-\clearpage
-{\Huge\bfseries 八項營運分析}\par\vspace{1cm}
-市集績效、商品排行、攤位效率、尖峰與取消。\\顧客活躍分群、搜尋缺口、行為時段。\\跨資料庫商品瀏覽成交比。\\所有查詢與 JSON、CSV 結果可重現。
-\clearpage
-{\Huge\bfseries 五次實測與查詢優化}\par\vspace{1cm}
-\begin{center}\includegraphics[width=.93\linewidth,height=.65\textheight,keepaspectratio]{figures/performance.png}\end{center}
-\clearpage
-{\Huge\bfseries 驗收與還原}\par\vspace{1cm}
-最終 86 項 PostgreSQL／MongoDB pytest 與 22 項瀏覽器測試通過。\\資料品質、八項分析與備份還原核對一致。\\pg\_dump、mongodump、SHA-256 與乾淨安裝。
-\clearpage
-{\Huge\bfseries 分工、心得與重現}\par\vspace{1cm}
-A 共用系統與市集，B 攤商與攤位，C 庫存與交易，D 營運與報表。\\請各組員補自己的學習與困難。\\github.com/Alanchou888/group6-market\\先讀 README，依 runbook 重現交易與效能。
+\slide{市集營運與攤商管理系統}{集日｜兩個人同時預訂最後一件商品，誰能取貨？}
+\art{\includegraphics[width=20cm]{figures/home.png}}{從報名到取貨}{主辦要分配攤位，攤商要掌握庫存，顧客希望到場時還拿得到商品。\par\bigskip 集日把三方的操作連到同一筆訂單。\par\bigskip{\sz{15}{23}周世倫、黃妍僖\\陳允直、周孟承}}
+\slide{現場操作}{一場市集，四種工作}
+\row{01\quad 主辦}{設定場地與營業時段，審核攤商申請，把核准的品牌分配到攤位。}
+\row{02\quad 攤商}{為這一場設定售價與備貨量。相同商品在不同場次可有不同價格。}
+\row{03\quad 顧客}{搜尋商品，在單一攤位預訂，十分鐘內到場付款取貨。}
+\row{04\quad 工作人員}{查看自己的場次與職務。主辦可另查器材、贊助及成交報表。}
+\slide{現場操作}{兩個獨立工作階段，共用一件庫存}
+\metric{1 件}{現場可售量}\metric{NT\$33}{展示商品單價}\metric{10 分鐘}{待取貨保留時間}
+\par\vspace{.75cm}
+\row{同時送出}{兩位顧客都從商品頁送出預訂，只有一張訂單能成立。}
+\row{取消再訂}{預訂成功的顧客取消，庫存回到一件，另一位顧客就能預訂。}
+\row{付款取貨}{攤商確認收款，顧客看到訂單完成，主辦可在報表核對成交金額。}
+\diagram{系統設計\quad / \quad 圖 7}{訂單與瀏覽紀錄分別寫入哪裡？}{system_architecture}{交易先提交}{PostgreSQL 保存角色、庫存與訂單。MongoDB 記錄搜尋、瀏覽及成功交易事件。\par\bigskip 行為庫離線時，訂單仍能成立，部分觀測可能遺失。}
+\diagram{ER Diagram\quad / \quad 圖 1A}{一個帳號可以擁有多種角色}{er_accounts}{帳號與品牌}{角色決定可執行的操作。後端還會核對資源擁有者，避免攤商改到別人的商品。}
+\diagram{ER Diagram\quad / \quad 圖 1B}{同一場市集可以有多個營業時段}{er_events}{場地與日期}{市集記錄活動起訖日，各營業時段個別記錄日期及開收攤時間。營業日期必須落在活動期間。}
+\diagram{ER Diagram\quad / \quad 圖 2A}{核准申請之後，才分配實體攤位}{er_registration}{保留撤銷歷史}{申請記錄審核結果，分配記錄品牌實際取得的攤位。撤銷後仍可追查原分配與訂單。}
+\diagram{ER Diagram\quad / \quad 圖 2B}{商品資料與當場庫存各有用途}{er_products}{同品不同價}{商品保留基本售價。選定攤位分配與商品後，才能查到當場售價、備貨量及剩餘量。}
+\diagram{ER Diagram\quad / \quad 圖 3A}{一筆訂單可以包含多項商品}{er_sales}{保留成交單價}{訂單主檔保存顧客、攤位分配與狀態時間。明細保留當時的單價和數量，日後調價不會改寫舊訂單。}
+\diagram{ER Diagram\quad / \quad 圖 3B}{人員、器材和贊助分開管理}{er_resources}{資源跨場共用}{同一種器材可供多場使用。主辦分配前要扣除日期重疊的場次已保留的數量。}
+\diagram{Relational Schema\quad / \quad 圖 4}{從會員與品牌，追到申請與攤位}{schema_registration}{沿外鍵追查}{從攤位分配往回查，可以找出核准的申請、攤商品牌與所屬市集。\par\bigskip 同一品牌在同場只能提出一筆申請。}
+\diagram{Relational Schema\quad / \quad 圖 5}{從訂單明細，追到商品與成交場次}{schema_sales_resources}{19 張業務表}{訂單與商品的組合識別一筆明細。訂單再透過分配連到攤位與市集。\par\bigskip 登入工作階段另存於技術表。}
+\slide{正規化\quad / \quad 報告 2.4}{為什麼角色、庫存與訂單要拆表？}
+\row{1NF\quad 原子值}{一個角色一列，每段營業時間也各占一列，避免把清單塞進單一欄位。}
+\row{2NF\quad 完整相依}{庫存的鍵是「分配、商品」。單看商品，無法決定某場的售價與可售量。}
+\row{3NF\quad 傳遞相依}{品牌名稱留在品牌表，申請只存品牌外鍵。品牌更名只需改一處。}
+\row{4NF\quad 多值相依}{若把角色與訂單合在一起，兩種角色和三筆訂單會產生六種組合。分開後能各自維護。}
+\slide{完整性限制\quad / \quad 報告 2.5}{資料庫怎麼擋住不合理的資料？}
+\row{PK 與 FK}{主鍵識別訂單。每筆明細的外鍵都必須指向存在的訂單及商品。}
+\row{部分唯一索引}{只對 Active 分配限制申請與攤位各自唯一，已撤銷的歷史紀錄可以保留。}
+\row{CHECK}{剩餘量介於零和備貨量之間。完成與取消時間須符合狀態，且不能早於下單。}
+\row{跨列限制}{同場地未取消活動的日期衝突由排除限制處理。器材跨場總量則在交易中鎖定後檢查。}
+
+\slide{資料來源}{先分清楚備份、歷史分析與現場展示}
+\metric{5,385}{會員帳號}\metric{3,001}{商品}\metric{199,907}{訂單明細}
+\par\vspace{.65cm}
+\row{公開場地}{以農業部與場館公開資訊核對名稱、地址。活動、品牌、帳號與交易均為合成資料。}
+\row{歷史分析}{2026 年 9 至 11 月共 104 場，100,000 筆訂單，350,000 筆行為。保留熱門品項與購買頻率的差異。}
+\row{展示與實驗}{備份另有一筆展示訂單，合計 100,001 筆。效能實驗使用獨立副本，現場操作不計入歷史分析。}
+\slide{營運分析\quad / \quad Q01 至 Q04}{午間訂單最多，下午取消率最高}
+\begin{minipage}[c][11.7cm]{.56\linewidth}
+{\sz{19}{25}\bfseries 週六各時段累計訂單量\par}\vspace{.4cm}
+\begin{tikzpicture}[x=1.94cm,y=.00061cm,font=\sz{14}{17}]
+\foreach \h/\v/\num/\c in {10/2364/2364/ink,11/6936/6936/ink,12/10751/10751/rust,13/10004/10004/ink,14/8835/8835/ink,15/7570/7570/ink,16/4459/4459/ink,17/871/871/ink}{
+\fill[\c] (\h-.33,0) rectangle (\h+.33,\v);
+\node[above,text=\c] at (\h,\v) {\num};
+\node[below] at (\h,0) {\h 時};}
+\draw (9.5,0)--(17.5,0);
+\end{tikzpicture}\par
+\note{週六取消率從 12 時的 7.92\% 升至 16 時的 17.20\%。}
+\end{minipage}\hfill
+\begin{minipage}[c]{.41\linewidth}\raggedright\sz{18}{27}
+\textbf{Q01、Q02\quad 成交與商品}\par
+89,767 筆完成訂單帶來 39,689,130 元營收，生活陶器占 37.97\%。104 場中有 96 場可比較成長率。\par\bigskip
+\textbf{Q03\quad 攤位分配}\par
+2,668 個攤位中，2,148 個曾分配，104 個曾分配卻零成交。場次都已結束，2,044 個攤位仍保留 Active 分配紀錄。\par\bigskip
+\textbf{Q04\quad 人力安排}\par
+午間增派取貨人力，下午可試行取貨提醒。
+\end{minipage}
+\slide{營運分析\quad / \quad Q05 至 Q08}{顧客回購了嗎？哪些搜尋找不到商品？}
+\row{Q05\quad 回購}{4,837 位購買者中有 4,389 位至少買兩次，回購率 90.74\%。依最近購買日與頻率分群，再以金額衡量貢獻。}
+\row{Q06\quad 搜尋}{49,428 次有效搜尋中有 7,135 次零結果，占 14.44\%。可先核對「無麩質」等詞的商品標示與供給。}
+\row{Q07\quad 尖峰}{MongoDB 的 UTC 時間轉為臺北時間後，週六 12 時有 10,751 次下單事件，與訂單統計一致。}
+\row{Q08\quad 跨庫}{用商品編號串接兩庫。2,994 項有瀏覽的商品，完成訂單數除以瀏覽次數的中位數為 2.45，不能解讀成顧客轉換率。}
+\slide{查詢效能\quad / \quad 圖 8}{把每人一次的重複查詢，改為先彙總再連接}
+\art{\includegraphics[width=20cm]{figures/performance-v2-vector.pdf}}{147.418 ms\\降至 20.407 ms}{原計畫對 5,385 位會員反覆彙總。改寫後先按會員分組，再用 LEFT JOIN 保留沒有訂單的會員。\par\bigskip 結果雜湊一致，五次中位時間相差 7.22 倍。}
+\slide{查詢效能}{哪些索引值得留在正式資料庫？}
+\row{顧客歷史}{按顧客找近期訂單，單欄索引 0.067 ms，複合索引 0.038 ms。正式版保留符合查詢條件及排序的複合索引。}
+\row{完成訂單}{基準 0.071 ms，部分涵蓋索引 0.032 ms。這組只用於實驗，避免為少量讀取收益增加日常寫入負擔。}
+\row{連接演算法}{同一查詢限制使用 Nested Loop、Hash、Merge 時，分別為 101.492、57.906、85.025 ms。正式環境由規劃器選擇。}
+\row{行為查詢}{MongoDB 按行為及時間建立索引，檢查文件從 350,000 降到 1,683，耗時中位數從 67 降到 1 ms。}
+\slide{交易與併行控制}{最後一件商品，第二筆交易會看到什麼？}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sz{17}{23},>=Stealth]
+\foreach \x/\t in {4/鎖定同一列,12/確認庫存,20/提交後重讀,27/結果}
+{\node[text=rust] at (\x,0) {\t};}
+\foreach \y/\who in {-1.6/顧客甲,-3.5/顧客乙}{
+\node[anchor=west,font=\bfseries\sz{19}{24}] at (0,\y) {\who};
+\draw[very thick,mist,->] (2.7,\y)--(28.6,\y);}
+\foreach \x/\y/\t in {5/-1.6/取得更新鎖,12/-1.6/餘量一件，扣庫存,20/-1.6/提交訂單並釋放鎖,27/-1.6/201 成功,5/-3.5/請求更新鎖,12/-3.5/等待甲提交,20/-3.5/取得鎖，餘量為零,27/-3.5/409 缺貨}
+{\node[fill=paper,inner sep=6pt] at (\x,\y) {\t};}
+\draw[->,rust,very thick] (20,-2.14)--(20,-2.95);
+\end{tikzpicture}\par
+\note{如果甲在提交前失敗，訂單與庫存一起回滾，乙取得鎖後仍可購買。}
+\row{取貨或取消}{先鎖訂單再檢查狀態與時間。完成、取消與逾時只能有一個結果，只有取消才回補庫存。}
+\row{跨場器材}{更改市集日期時，在同一筆交易內重新查核重疊場次。超量就回滾，原日期與配置一起保留。}
+\slide{驗證與還原}{如何確認資料還原後仍然一致？}
+\metric{89 項}{pytest 通過}\metric{22 項}{Playwright 通過}\metric{8 組}{還原前後分析結果相同}
+\par\vspace{.65cm}
+\row{交易測試}{以獨立連線驗證鎖等待、重複請求、最後一件商品及失敗回滾，再從瀏覽器核對訂單與報表。}
+\row{雙庫備份}{比對 SHA-256，將 PostgreSQL 與 MongoDB 分別還原到新資料庫，核對筆數與關聯。}
+\row{分析重現}{在還原環境重跑 Q01 至 Q08，逐一比對 JSON。測試使用隔離環境，數字取自 12 月 11 日驗收紀錄。}
+\slide{分工與心得}{四個人從同一張訂單學到什麼？}
+\row{周世倫\quad A、E}{共用架構、市集、分析與書面報告。調整欄位之前，要先查清楚哪些模組依賴它。}
+\row{黃妍僖\quad B}{攤商、攤位與影片剪輯。把申請和實際分配分開，才留得住撤銷和重新指派的歷史。}
+\row{陳允直\quad C}{庫存、訂單與影片錄製。訂單、明細和庫存必須一起成功，失敗也要一起回滾。}
+\row{周孟承\quad D}{營運資源與整合測試。要知道器材夠不夠，必須同時考慮其他場次的使用日期。}
+\slide{未來展望}{下一步，讓現場取貨更可靠}
+\row{取貨提醒}{在保留期限將至時通知顧客，分時段比較提醒前後的逾時比例。}
+\row{事件補送}{將待送事件與訂單一起寫入 PostgreSQL，再由背景工作者重送，以事件編號去重，降低行為庫離線時的遺失量。}
+\row{實地試辦}{邀請小型市集試用，記錄取貨等待時間、缺貨與取消原因，檢查合成資料中的午間尖峰是否也出現在現場。}
+\note{集日\quad / \quad 第六組\hfill github.com/Alanchou888/group6-market}
 \end{document}

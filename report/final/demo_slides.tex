@@ -24,6 +24,13 @@
 \begin{document}
 \slide{市集營運與攤商管理系統}{集日｜兩個人同時預訂最後一件商品，誰能取貨？}
 \art{\includegraphics[width=20cm]{figures/home.png}}{從報名到取貨}{主辦要分配攤位，攤商要掌握庫存，顧客希望到場時還拿得到商品。\par\bigskip 集日把三方的操作連到同一筆訂單。\par\bigskip{\sz{15}{23}周世倫、黃妍僖\\陳允直、周孟承}}
+\slide{專案動機與定位}{同一場市集，三份紀錄怎麼對得起來？}
+{\sz{21}{30}如果報名靠表單、預訂靠訊息、庫存靠手寫，一筆取消就可能讓三方看到不同的結果。\par}
+\vspace{.4cm}
+\row{主辦查攤位}{攤商退出後，主辦能查到哪些攤位可再分配，也能追查原紀錄。}
+\row{攤商查庫存}{同款商品按場次和攤位分開備貨，取消預訂就回補原攤庫存。}
+\row{顧客查訂單}{預訂後可查取貨攤位，商品保留十分鐘，到場付款取貨。}
+\vspace{.65cm}{\sz{21}{29}\bfseries 集日服務實體市集，把攤位分配、當場庫存與顧客預訂連成一條可追查的紀錄。\par}
 \slide{現場操作}{一場市集，四種工作}
 \row{01\quad 主辦}{設定場地與營業時段，審核攤商申請，把核准的品牌分配到攤位。}
 \row{02\quad 攤商}{為這一場設定售價與備貨量。相同商品在不同場次可有不同價格。}
@@ -36,6 +43,27 @@
 \row{取消再訂}{預訂成功的顧客取消，庫存回到一件，另一位顧客就能預訂。}
 \row{付款取貨}{攤商確認收款，顧客看到訂單完成，主辦可在報表核對成交金額。}
 \diagram{系統設計\quad / \quad 圖 7}{訂單與瀏覽紀錄分別寫入哪裡？}{system_architecture}{交易先提交}{PostgreSQL 保存角色、庫存與訂單。MongoDB 記錄搜尋、瀏覽及成功交易事件。\par\bigskip 行為庫離線時，訂單仍能成立，部分觀測可能遺失。}
+\slide{NoSQL 設計\quad / \quad 報告 2.7}{MongoDB 如何記錄顧客搜尋過什麼？}
+\begin{minipage}[t]{.45\linewidth}
+{\sz{19}{25}\bfseries\color{rust}搜尋「芭樂」的事件文件節錄\par}
+\vspace{.5cm}
+{\fontspec{Consolas}\sz{17}{27}
+\{\\
+\hspace*{1em}"action": "search\_product",\\
+\hspace*{1em}"market\_id": 7,\\
+\hspace*{1em}"keyword": "芭樂",\\
+\hspace*{1em}"result\_count": 6\\
+\}\par}
+\note{取自 history-v2 合成資料。6 是搜尋結果數，成交另查 PostgreSQL 訂單。}
+\end{minipage}\hfill
+\begin{minipage}[t]{.51\linewidth}\raggedright\sz{18}{26}
+{\bfseries\color{rust}一個行為，一份文件}\par
+user\_actions 收錄七種行為。搜尋多記關鍵字和結果數，瀏覽記商品編號，下單則記訂單編號。\par\bigskip
+{\bfseries\color{rust}下單事件在交易提交後寫入}\par
+後端以唯一的 event\_id 去重。時間存為 BSON Date，分析時換成臺北時間。\par\bigskip
+{\bfseries\color{rust}按查詢方式建立索引}\par
+行為與時間用來找搜尋尖峰。商品與時間用來統計瀏覽，再以商品編號串接成交資料。
+\end{minipage}
 \diagram{ER Diagram\quad / \quad 圖 1A}{一個帳號可以擁有多種角色}{er_accounts}{帳號與品牌}{角色決定可執行的操作。後端還會核對資源擁有者，避免攤商改到別人的商品。}
 \diagram{ER Diagram\quad / \quad 圖 1B}{同一場市集可以有多個營業時段}{er_events}{場地與日期}{市集記錄活動起訖日，各營業時段個別記錄日期及開收攤時間。營業日期必須落在活動期間。}
 \diagram{ER Diagram\quad / \quad 圖 2A}{核准申請之後，才分配實體攤位}{er_registration}{保留撤銷歷史}{申請記錄審核結果，分配記錄品牌實際取得的攤位。撤銷後仍可追查原分配與訂單。}

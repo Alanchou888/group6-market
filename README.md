@@ -2,7 +2,7 @@
 
 臺大資料庫管理期末專案，第 6 組。集日整合會員、場地、市集、攤商報名、攤位、商品庫存、現場取貨與營運資源。PostgreSQL 保存交易，MongoDB 保存搜尋、瀏覽與已提交交易的觀測。React 以 REST API 連接 FastAPI，主辦、攤商、顧客與工作人員使用相同網站的授權工作區。
 
-[v2 書面報告](report/final/final_report.pdf) · [23 頁簡報](report/final/demo_slides.pdf) · [13 分 20 秒錄影稿](docs/final/video-script.md) · [展示手冊](docs/final/demo-runbook.md)
+[v2 書面報告](report/final/final_report.pdf) · [25 頁簡報](report/final/demo_slides.pdf) · [14 分 25 秒錄影稿](docs/final/video-script.md) · [展示手冊](docs/final/demo-runbook.md)
 
 ## 本機啟動
 

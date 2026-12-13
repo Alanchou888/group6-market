@@ -38,7 +38,7 @@
 | 架構與 NoSQL 設計 | 完成 | 報告第 9 頁、`docs/final/nosql-design.md` | 兩庫、連線池、expirer、分析者、多瀏覽器 | 無 |
 | 報告原始檔與 PDF | 完成 | `report/final/final_report.tex`、PDF | XeLaTeX，實測數字 | 待確認心得與回填影片網址 |
 | 20 頁以內 | 通過 | `report/final/final_report.pdf` | 20 頁 A4，渲染與溢出檢查 | 無 |
-| 影片腳本、投影片 | 完成 | `docs/final/video-script.md`、23 頁 slides | 時間表、真人旁白與實測圖表 | 組員錄影上傳 |
+| 影片腳本、投影片 | 完成 | `docs/final/video-script.md`、25 頁 slides | 時間表、真人旁白與實測圖表 | 組員錄影上傳 |
 | 100 字摘要 | 完成 | `docs/final/summary.txt` | 簡短系統摘要 | 無 |
 | 系統截圖 | 完成 | `report/final/figures/system.png` | 真實 Chromium 頁面 | 無 |
 | 現場 Demo | 完成 | `docs/final/demo-runbook.md`、`scripts/prepare_demo.py` | 正式 API 建當日新場與 B/C/D 資源 | 錄製當日重建場次 |

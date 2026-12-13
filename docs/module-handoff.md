@@ -1,10 +1,10 @@
-# B、C、D 模組交接
+# 集日模組交接
 
-2026-12-11 更新。GitHub `main` 已整合 B、C、D，下文保留最初模組交接契約與開發提示作為歷史參考。最終整合分支 `feature/final-integration` 補上 E 模組與正式交付，最新實作和證據以根目錄 `FINAL_CHECKLIST.md` 為準。
+A 至 E 已整合至 `main`，Alembic 最新版本為 `0003`。後續維護從最新 `main` 建立分支，依 [README](../README.md) 啟動服務。期末展示請使用 [v2 報告與簡報](../report/final/README.md)、[錄影稿](final/video-script.md) 和 [驗收清單](../FINAL_CHECKLIST.md)。
 
-A 已提供 FastAPI、PostgreSQL 19 張業務表、會員角色、場地、市集與營業時段，以及 React 工作區。共用基礎來自 `feature/core-market`，Alembic 基準 head 是 `0002`。[A 模組驗收](acceptance-report.md)
+## 原始分工與開發沿革
 
-## 每位組員的起點
+下表保留初次分工的分支與提示，現行介面以程式及 [API 契約](api-contract.md) 為準。
 
 | 組員 | 開發分支 | Codex Prompt | 後端模組 |
 | --- | --- | --- | --- |
@@ -12,42 +12,12 @@ A 已提供 FastAPI、PostgreSQL 19 張業務表、會員角色、場地、市�
 | C | `feature/orders` | [prompt-C.md](prompt-C.md) | `backend/app/modules/orders` |
 | D | `feature/operations` | [prompt-D.md](prompt-D.md) | `backend/app/modules/operations` |
 
-1. 從公開的 GitHub Repository 取得 A 模組基準。沒有團隊 Repository 寫入權限的組員可先在 GitHub 建立 fork，並使用自己的 fork 網址。
-
-   ```powershell
-   git clone --branch feature/core-market https://github.com/Alanchou888/group6-market.git group6-market
-   Set-Location group6-market
-   ```
-
-2. 依表格建立自己的分支。以下以 B 為例。
-
-   ```powershell
-   git switch -c feature/vendor-booth
-   ```
-
-3. 從根目錄依 [README](../README.md) 建立本機 `.env`、啟動 Compose、執行 seed。先用 README 的 Organizer 帳號打開後台，確認活動可查。同一台電腦並行啟動時，採各自的 Compose 專案名稱與 volume。若本機 8080 已有服務，調整自己的 `WEB_PORT` 並同步設定 `APP_ORIGINS`。
-4. 在 Codex 開啟此 Repository 根目錄。讓 Codex 讀取 `AGENTS.md`，把上表對應 Prompt 整份交給它。先跑底層健康檢查和既有測試，再開始本模組。
-5. 提交前在實際 PostgreSQL 和瀏覽器驗證新增功能。把分支推到有寫入權限的遠端，再對團隊 Repository 的 `main` 開 PR。在 PR 描述列出測試、遷移、已接好的共用回呼與待其他分支的項目。
-
-   ```powershell
-   git push -u origin feature/vendor-booth
-   ```
-
-已在 GitHub 基準開好分支的組員，可以在自己的模組分支合併新版 `main`。以團隊 Repository 為 `origin` 的情況如下。若 `origin` 指向 fork，將命令中的 `origin` 換成團隊 Repository 的遠端名稱。
-
-```powershell
-git fetch origin
-git merge origin/main
-```
-
-如果先前使用本機 Git bundle，請另從 GitHub clone 公開版本。有模組成果時，將自己的模組提交移到新的開發分支。
-
 ## 共用介面
 
-- 後端在各自的 `router.py` 接手現有回應 501 的前綴。使用 `app.db.session.DB`、`CurrentUser`、`OrganizerUser`、`require_roles`、`require_owner`、`EntityId`、`ApiError` 與共用分頁。
-- 前端使用 `frontend/src/shared/api.ts`、`shared/hooks.ts`、`shared/ui.tsx` 及 `shared/layout.tsx`。目前待整合頁為 `features/extensions/pages.tsx`，從 `frontend/src/main.tsx` 為相關路由接入功能頁。以角色與後端所有權資料決定可用操作。
-- [資料字典](database-schema.md) 是資料表與欄位定義。本機 seed 含 5 個帳號、6 場活動及 1 筆已完成訂單。開發需要尚未整合的表時，可在自己的隔離 PostgreSQL 建立符合 FK 與狀態規則的測試資料。
-- [API 契約](api-contract.md) 定義目前的 JSON、錯誤格式、路由與 A 整合回呼。各 Prompt 中的端點表為本次要實作的契約。跨模組變更也要更新相關交接資訊。
+- 在各模組既有 Router 與 Service 中擴充，沿用共用 Session、角色及所有權檢查、錯誤格式與分頁。
+- 前端沿用 `frontend/src/shared` 的 API、hooks、表單與工作區版型。後端負責核對權限與資料擁有者。
+- [資料字典](database-schema.md) 說明 19 張業務表及技術表。開發用 seed、歷史備份及效能實驗副本分開使用。
+- E 模組的 [行為追蹤](final/nosql-design.md) 由 MongoDB 保存。分析與效能證據位於 `analysis/results` 和 `benchmark/results`。
 
 ## 跨模組整合順序
 
@@ -68,10 +38,5 @@ git merge origin/main
 1. 新增的 UI、API 和資料列可從正常操作入口重現，並驗證不同角色與擁有者。
 2. 在真實 PostgreSQL 執行 pytest，執行前端 build 與實際瀏覽器驗收。涉及鎖時，用兩條獨立連線並確認最後的資料值。
 3. 有資料庫變更時，驗證從空資料庫和現有基準到新 head 的遷移。平行開發導致多個 head 時，在整合分支建立 merge revision。
-4. A 的預留路由測試原先以 501 為預期。接手某功能時，將該處斷言更新為已實作的正向流程與權限驗證，尚未整合的項目繼續驗其待整合結果。瀏覽器的角色、導覽與拒絕存取測試亦應繼續覆蓋。
-5. 檢查提交內容包含原始碼與可重跑測試，憑證、`.env`、測試資料庫及產生的測試和建置產物留在本機。
-
-
-## 期末技術定稿與報告接手
-
-A、B、C、D及E已在PR #5整合。本輪以6d02084為基線，修正資料分布與分析，最新素材請讀根目錄REPORT_HANDOFF.md。historical history-v2與Demo分開，benchmark用副本，Migration仍0003。原B/C/D Prompt保留作開發沿革，後續Agent應在目前架構增量維護。正式報告正文交由書面Chat更新，本輪沒有改寫或合併main。
+4. 驗證正常流程、角色限制與拒絕存取，跨模組異動須涵蓋回滾與競爭測試。
+5. 檢查提交內容，憑證、環境檔、測試資料庫及暫存建置產物留在本機。

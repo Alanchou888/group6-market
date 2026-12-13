@@ -8,7 +8,7 @@ E 模組新增 `POST /api/v1/behavior/events`，成功回 204。可記錄公開�
 
 分頁用 `page`、`page_size`，起始頁為 1，預設每頁 12，最多 100。回應為 `{"items": [], "page": 1, "page_size": 12, "total": 0}`。
 
-錯誤回應統一為 `{"error": {"code": "venue_date_overlap", "message": "同一場地已有日期重疊的市集。"}}`。輸入驗證可附 `details` 陣列與 `field`、`message`。401 表示需要登入，403 表示角色或來源權限不足，404 表示資源不可見或不存在，409 表示資料衝突，422 表示輸入需修正，429 表示帳號操作頻率超限，501 表示該模組待整合。資源代號必須落在 PostgreSQL 正 bigint 範圍內。
+錯誤回應統一為 `{"error": {"code": "venue_date_overlap", "message": "同一場地已有日期重疊的市集。"}}`。輸入驗證可附 `details` 陣列與 `field`、`message`。401 表示需要登入，403 表示角色或來源權限不足，404 表示資源不可見或不存在，409 表示資料衝突，422 表示輸入需修正，429 表示帳號操作頻率超限。資源代號必須落在 PostgreSQL 正 bigint 範圍內。
 
 ## 認證與角色
 
@@ -106,12 +106,12 @@ E 模組新增 `POST /api/v1/behavior/events`，成功回 204。可記錄公開�
 
 `app.main.create_app(MarketIntegrations(...))` 接受 C、D 的同步服務。共用同一個 SQLAlchemy `Session`，回呼執行時由 A 持有市集的 `FOR UPDATE` 鎖。回呼可查詢、鎖定、寫入或 flush，提交與回滾由 A 端點處理。回呼自行提交時會以 `integration_transaction_boundary` 中止該操作。
 
-- `cancel_pending_orders(db, market_id)` 由 C 依分配代號排序鎖定資料，在同一交易取消 Pending 訂單、寫入 `cancelled_time` 並回補庫存。A 會驗證原本的待處理訂單均轉成 Cancelled，並按明細對帳回補量。結果不符時整筆回滾。仍有 Pending 且未掛接 C 時，API 回 409 與 `orders_integration_required`。C 的實作為 `app.modules.orders.service.cancel_pending_market_orders`，正式 app（`app.main.app`）已以 `MarketIntegrations(cancel_pending_orders=cancel_pending_market_orders)` 掛入，D 的 `validate_equipment_dates` 待 D 合併後補上。不帶參數的 `create_app()` 不掛任何回呼，供測試驗證未掛接的情形。
+- `cancel_pending_orders(db, market_id)` 由 C 依分配代號排序鎖定資料，在同一交易取消 Pending 訂單、寫入 `cancelled_time` 並回補庫存。A 會驗證原本的待處理訂單均轉成 Cancelled，並按明細對帳回補量。結果不符時整筆回滾。仍有 Pending 且未掛接 C 時，API 回 409 與 `orders_integration_required`。C 的實作為 `app.modules.orders.service.cancel_pending_market_orders`，正式 app（`app.main.app`）已透過 `MarketIntegrations` 同時掛入 C 的訂單取消回呼及 D 的 `validate_equipment_dates`。不帶參數的 `create_app()` 不掛任何回呼，供測試驗證未掛接的情形。
 - B 取消分配時呼叫 `app.modules.orders.service.cancel_pending_assignment_orders(db, assignment_id)`，回傳取消的訂單數。正式 app 已以 `VendorBoothIntegrations(cancel_pending_assignment_orders=cancel_pending_assignment_orders)` 掛入。B 須先鎖市集與分配，C 接著鎖該分配的 Pending 訂單與庫存，填入 `cancelled_time` 並回補一次。兩個 C 入口共用同一段取消邏輯，只 `flush` 不 `commit`，提交或回滾由 A、B 的外層交易決定。回補失敗時拋出 `ApiError(409, "order_inventory_inconsistent")`，讓外層整筆回滾。
 - `validate_equipment_dates(db, market, new_start, new_end)` 由 D 鎖定器材並依新的整場活動日期檢查容量。回呼執行時 `market` 仍是舊日期。有器材配置且未掛接 D 時，API 回 409 與 `equipment_integration_required`。
 - 市集編輯採市集 → 舊／新場地按主鍵 → 器材按主鍵。下單採市集 `FOR SHARE` → 分配 → 庫存按商品代號。補貨、取消與取貨確認採市集 → 分配 → 訂單 → 庫存。發現驗證錯誤時可拋出 `ApiError`，外層交易一起回滾。
 
-B 的 `/vendors`、`/products`、`/booths`、`/applications`、`/assignments` 已由 B 實作，C 的 `/inventory`、`/orders` 已由 C 實作，端點分別見上方兩節。D 的 `/sponsors`、`/staff`、`/equipment`、`/analytics` 已掛入 `router.py`，整合時由 D 在自己的 Router 替換相同前綴的待整合路由。
+B 的 `/vendors`、`/products`、`/booths`、`/applications`、`/assignments` 已由 B 實作，C 的 `/inventory`、`/orders` 已由 C 實作，端點分別見上方兩節。D 的 `/sponsors`、`/staff`、`/equipment`、`/analytics` 已實作，詳見下節。
 
 ## D 營運與報表
 
